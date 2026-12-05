@@ -425,7 +425,8 @@ function main() {
   const brandFiles = [
     ...walkFiles(path.join(docsSiteRoot, 'src'), ['.md', '.mdx', '.astro', '.ts', '.tsx', '.css', '.mjs', '.js']),
     ...walkFiles(path.join(docsSiteRoot, 'config'), ['.mjs', '.js', '.ts', '.json']),
-  ];
+    path.join(docsSiteRoot, 'README.md'),
+  ].filter((f) => fs.existsSync(f));
   const publishableFiles = [
     ...brandFiles,
     ...walkFiles(path.join(docsSiteRoot, 'content-packages'), ['.md', '.mdx', '.json']),

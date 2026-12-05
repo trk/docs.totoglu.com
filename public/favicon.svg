@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <style>
+    .logo-main, .logo-corner { fill: #39495c; }
+    .logo-corner { opacity: .5; }
+    @media (prefers-color-scheme: dark) {
+      .logo-main, .logo-corner { fill: #ffffff; }
+    }
+  </style>
+  <path class="logo-main" d="M56,56v450h450V56H56ZM262.8,437h-19.2v-251.2h-82.8v-19.2h102v270.4ZM401.2,185.8h-83.2v251.2h-19.2V166.6h102.4v19.2ZM401.2,144.2h-240.4v-19.2h240.4v19.2Z"/>
+  <polygon class="logo-corner" points="6 6 6 56 6 456 56 456 56 56 456 56 456 6 6 6"/>
+</svg>

@@ -31,9 +31,20 @@ export default defineConfig({
       enableLog: false,
     }),
     starlight({
-      title: 'ProcessWire Module Docs',
+      title: 'TOTOGLU STUDIO',
       description:
-        'End-user guides, Admin UI walkthroughs, and template recipes for trk/ ProcessWire 3 modules.',
+        'End-user guides, Admin UI walkthroughs, and template recipes for TOTOGLU STUDIO ProcessWire 3 modules and Composer packages.',
+      favicon: '/favicon.svg',
+      logo: {
+        light: './src/assets/totoglu-logo-light.svg',
+        dark: './src/assets/totoglu-logo-dark.svg',
+        alt: 'TOTOGLU STUDIO',
+        replacesTitle: false,
+      },
+      social: [
+        { icon: 'github', label: 'GitHub', href: 'https://github.com/trk' },
+        { icon: 'external', label: 'totoglu.com', href: 'https://totoglu.com' },
+      ],
       defaultLocale: 'root',
       locales: {
         root: {
@@ -44,6 +55,7 @@ export default defineConfig({
       customCss: ['./src/styles/custom.css'],
       components: {
         Sidebar: './src/components/Sidebar.astro',
+        Footer: './src/components/Footer.astro',
       },
       expressiveCode: {
         themes: ['github-dark-default', 'github-light-default'],

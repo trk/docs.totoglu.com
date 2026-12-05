@@ -5,6 +5,7 @@ import ModuleIcon from './ModuleIcon.astro';
 
 interface ModuleEntry {
   moduleDir: string;
+  sourceKind?: string;
   slug: string;
   title: string;
   packageName: string;
@@ -23,6 +24,11 @@ interface ModuleEntry {
 }
 
 const modules = manifest.modules as ModuleEntry[];
+const totalModuleCount = modules.filter((m) => m.sourceKind !== 'package').length;
+const totalPackageCount = modules.filter((m) => m.sourceKind === 'package').length;
+const documentedModuleCount = modules.filter((m) => m.documented && m.sourceKind !== 'package').length;
+const documentedPackageCount = modules.filter((m) => m.documented && m.sourceKind === 'package').length;
+
 const grouped = MODULE_CATEGORIES.map((category) => ({
   category,
   items: modules.filter((m) => m.category === category),
@@ -33,23 +39,36 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
   <div class="pw-catalog-toolbar-top">
     <div class="pw-catalog-summary">
       <span>
-        <strong>{manifest.documentedCount}</strong> of <strong>{manifest.totalModules}</strong> first-party
-        <code>trk/</code> modules documented
+        <strong>{documentedModuleCount}</strong> modules &amp; <strong>{documentedPackageCount}</strong> packages
+        documented across the <code>trk/</code> ecosystem
       </span>
     </div>
-    <label class="pw-catalog-search-wrap">
-      <span class="sr-only">Filter modules</span>
-      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <circle cx="11" cy="11" r="7" />
-        <path d="M21 21l-4.35-4.35" />
-      </svg>
-      <input
-        type="search"
-        class="pw-catalog-search"
-        placeholder="Filter modules by name, package, or capability..."
-        data-pw-catalog-search
-      />
-    </label>
+    <div class="pw-catalog-controls">
+      <div class="pw-catalog-kind-tabs" role="tablist" aria-label="Filter by product type">
+        <button type="button" class="pw-catalog-kind-tab is-active" data-pw-kind-pill="all" aria-pressed="true">
+          All ({manifest.totalModules})
+        </button>
+        <button type="button" class="pw-catalog-kind-tab" data-pw-kind-pill="module" aria-pressed="false">
+          Modules ({totalModuleCount})
+        </button>
+        <button type="button" class="pw-catalog-kind-tab" data-pw-kind-pill="package" aria-pressed="false">
+          Packages ({totalPackageCount})
+        </button>
+      </div>
+      <label class="pw-catalog-search-wrap">
+        <span class="sr-only">Filter modules and packages</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+        </svg>
+        <input
+          type="search"
+          class="pw-catalog-search"
+          placeholder="Filter modules or packages by name, capability..."
+          data-pw-catalog-search
+        />
+      </label>
+    </div>
   </div>
 
   <div class="pw-catalog-pills" role="tablist" aria-label="Filter modules by category">
@@ -75,11 +94,14 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
       <h3 class="pw-catalog-group-title">{group.category}</h3>
       <div class="pw-catalog-grid">
         {group.items.map((mod) => {
-          const searchHaystack = `${mod.title} ${mod.packageName} ${mod.category} ${mod.tagline} ${mod.requires.join(' ')}`.toLowerCase();
+          const kind = mod.sourceKind === 'package' ? 'package' : 'module';
+          const kindLabel = kind === 'package' ? 'Package' : 'Module';
+          const searchHaystack = `${mod.title} ${mod.packageName} ${mod.category} ${kindLabel} ${mod.tagline} ${mod.requires.join(' ')}`.toLowerCase();
           return mod.documented ? (
             <article
               class="pw-module-card pw-module-card--ready"
               data-pw-card
+              data-kind={kind}
               data-category={mod.category}
               data-search={searchHaystack}
             >
@@ -89,7 +111,10 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
                     <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon" />
                     <a href={mod.link} class="pw-module-card-link">{mod.title}</a>
                   </div>
-                  <span class="pw-badge pw-badge--ready">{mod.pageCount} pages</span>
+                  <div class="pw-module-badges">
+                    <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
+                    <span class="pw-badge pw-badge--ready">{mod.pageCount} pages</span>
+                  </div>
                 </div>
                 <span class="pw-module-pkg">{mod.packageName}</span>
               </div>
@@ -121,6 +146,7 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
             <div
               class="pw-module-card pw-module-card--upcoming"
               data-pw-card
+              data-kind={kind}
               data-category={mod.category}
               data-search={searchHaystack}
             >
@@ -130,7 +156,10 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
                     <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon pw-module-card-icon--muted" />
                     <span class="pw-module-title">{mod.title}</span>
                   </div>
-                  <span class="pw-badge pw-badge--upcoming">In Development</span>
+                  <div class="pw-module-badges">
+                    <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
+                    <span class="pw-badge pw-badge--upcoming">In Development</span>
+                  </div>
                 </div>
                 <span class="pw-module-pkg">{mod.packageName}</span>
               </div>
@@ -159,12 +188,23 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
     toolbar.dataset.pwBound = '1';
 
     const input = toolbar.querySelector<HTMLInputElement>('[data-pw-catalog-search]');
+    const kindPills = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-pw-kind-pill]'));
     const pills = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-pw-category-pill]'));
     const groups = Array.from(catalog.querySelectorAll<HTMLElement>('[data-pw-group]'));
     const emptyMsg = catalog.querySelector<HTMLElement>('[data-pw-catalog-empty]');
 
+    let activeKind = 'all';
     let activeCategory = 'all';
     let query = '';
+
+    const setCategoryPillUI = (targetCat: string) => {
+      activeCategory = targetCat;
+      pills.forEach((p) => {
+        const isCurrent = (p.dataset.pwCategoryPill || 'all') === targetCat;
+        p.classList.toggle('is-active', isCurrent);
+        p.setAttribute('aria-pressed', String(isCurrent));
+      });
+    };
 
     const apply = () => {
       let visibleCount = 0;
@@ -174,10 +214,11 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
         let groupVisible = 0;
 
         cards.forEach((card) => {
+          const matchesKind = activeKind === 'all' || (card.dataset.kind || 'module') === activeKind;
           const matchesCat = activeCategory === 'all' || groupCat === activeCategory;
           const haystack = card.dataset.search || '';
           const matchesQuery = query === '' || haystack.includes(query);
-          const show = matchesCat && matchesQuery;
+          const show = matchesKind && matchesCat && matchesQuery;
           card.hidden = !show;
           if (show) {
             groupVisible += 1;
@@ -193,14 +234,24 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
       }
     };
 
-    pills.forEach((pill) => {
+    kindPills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        activeCategory = pill.dataset.pwCategoryPill || 'all';
-        pills.forEach((p) => {
+        activeKind = pill.dataset.pwKindPill || 'all';
+        kindPills.forEach((p) => {
           const isCurrent = p === pill;
           p.classList.toggle('is-active', isCurrent);
           p.setAttribute('aria-pressed', String(isCurrent));
         });
+        if (activeCategory !== 'all') {
+          setCategoryPillUI('all');
+        }
+        apply();
+      });
+    });
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        setCategoryPillUI(pill.dataset.pwCategoryPill || 'all');
         apply();
       });
     });

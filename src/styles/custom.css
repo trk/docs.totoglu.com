@@ -44,6 +44,134 @@
 }
 
 /* Readable editorial typography */
+.site-title {
+  gap: 0.6rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+}
+
+.site-title img {
+  height: 1.55rem;
+  width: 1.55rem;
+}
+
+.pw-catalog-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.pw-catalog-kind-tabs {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem;
+  border-radius: 0.55rem;
+  background-color: var(--pw-card-bg);
+  border: 1px solid var(--pw-card-border);
+  gap: 0.15rem;
+}
+
+.pw-catalog-kind-tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--sl-color-gray-2);
+  font-size: 0.76rem;
+  font-weight: 600;
+  padding: 0.3rem 0.65rem;
+  border-radius: 0.4rem;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.pw-catalog-kind-tab:hover {
+  color: var(--sl-color-white);
+}
+
+.pw-catalog-kind-tab.is-active {
+  background-color: var(--sl-color-accent);
+  color: #ffffff;
+}
+
+.pw-module-badges {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  flex-shrink: 0;
+}
+
+.pw-badge--kind {
+  font-size: 0.66rem;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  background-color: var(--pw-badge-upcoming-bg);
+  color: var(--sl-color-gray-2);
+}
+
+.pw-badge--package {
+  background-color: rgba(59, 130, 246, 0.14);
+  color: #60a5fa;
+}
+
+:root[data-theme='light'] .pw-badge--package {
+  background-color: #eff6ff;
+  color: #1d4ed8;
+}
+
+.pw-studio-footer {
+  margin-top: 2rem;
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--sl-color-hairline-light);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.8rem;
+  color: var(--sl-color-gray-3);
+}
+
+.pw-studio-footer-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.pw-studio-footer-mark {
+  color: var(--sl-color-white);
+  flex-shrink: 0;
+}
+
+.pw-studio-footer-title {
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--sl-color-white);
+}
+
+.pw-studio-footer-sep {
+  opacity: 0.5;
+}
+
+.pw-studio-footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.pw-studio-footer-links a {
+  color: var(--sl-color-gray-2);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.15s ease;
+}
+
+.pw-studio-footer-links a:hover {
+  color: var(--sl-color-white);
+}
+
 .sl-markdown-content {
   font-size: 0.975rem;
   line-height: 1.72;

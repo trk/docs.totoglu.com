@@ -1,0 +1,22 @@
+---
+import Default from '@astrojs/starlight/components/Footer.astro';
+---
+
+<Default><slot /></Default>
+
+<div class="pw-studio-footer">
+  <div class="pw-studio-footer-brand">
+    <svg class="pw-studio-footer-mark" width="16" height="16" viewBox="0 0 512 512" aria-hidden="true">
+      <path fill="currentColor" d="M56,56v450h450V56H56ZM262.8,437h-19.2v-251.2h-82.8v-19.2h102v270.4ZM401.2,185.8h-83.2v251.2h-19.2V166.6h102.4v19.2ZM401.2,144.2h-240.4v-19.2h240.4v19.2Z"/>
+      <polygon fill="currentColor" opacity=".5" points="6 6 6 56 6 456 56 456 56 56 456 56 456 6 6 6"/>
+    </svg>
+    <span class="pw-studio-footer-title">TOTOGLU STUDIO</span>
+    <span class="pw-studio-footer-sep" aria-hidden="true">·</span>
+    <span>ProcessWire 3 Modules &amp; Packages</span>
+  </div>
+  <nav class="pw-studio-footer-links" aria-label="TOTOGLU STUDIO links">
+    <a href="/getting-started/">Getting Started</a>
+    <a href="https://github.com/trk" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <a href="https://totoglu.com" target="_blank" rel="noopener noreferrer">totoglu.com</a>
+  </nav>
+</div>
