@@ -1,0 +1,14 @@
+node_modules/
+dist/
+dist-next/
+dist-old/
+.astro/
+.DS_Store
+*.log
+/.env
+/.env.*
+/*.zip
+/*.pem
+/*.key
+/scripts/capture-*-screenshots.mjs
+/scripts/lib/

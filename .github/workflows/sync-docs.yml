@@ -1,0 +1,65 @@
+name: Sync Module Docs from GitHub
+
+on:
+  workflow_dispatch:
+  repository_dispatch:
+    types: [module-docs-updated]
+  schedule:
+    - cron: '0 4 * * 1'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-module-docs
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout docs.totoglu.com
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version-file: '.nvmrc'
+          cache: 'npm'
+
+      - name: Verify read-only sync token
+        env:
+          DOCS_SYNC_GITHUB_TOKEN: ${{ secrets.DOCS_SYNC_GITHUB_TOKEN }}
+        run: |
+          if [ -z "$DOCS_SYNC_GITHUB_TOKEN" ]; then
+            echo "::error::Missing repository secret DOCS_SYNC_GITHUB_TOKEN (fine-grained PAT with Contents: Read-only on trk/* module repos)."
+            exit 1
+          fi
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Sync allowlisted docs and live versions from GitHub
+        env:
+          DOCS_SYNC_GITHUB_TOKEN: ${{ secrets.DOCS_SYNC_GITHUB_TOKEN }}
+        run: npm run sync:github
+
+      - name: Run quality, security, typecheck, and production build gates
+        run: |
+          npm run audit
+          npx astro check
+          npx astro build
+
+      - name: Commit and push updated docs
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- src/content/docs public/images src/generated/modules-manifest.json
+          if git diff --cached --quiet; then
+            echo "No documentation or version changes detected."
+            exit 0
+          fi
+          git commit -m "docs: sync module guides and versions from GitHub"
+          git push origin main
