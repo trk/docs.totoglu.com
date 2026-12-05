@@ -45,6 +45,35 @@ export default defineConfig({
         { icon: 'github', label: 'GitHub', href: 'https://github.com/trk' },
         { icon: 'external', label: 'totoglu.com', href: 'https://totoglu.com' },
       ],
+      head: [
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image', content: 'https://docs.totoglu.com/og-image.png' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:width', content: '1200' },
+        },
+        {
+          tag: 'meta',
+          attrs: { property: 'og:image:height', content: '630' },
+        },
+        {
+          tag: 'meta',
+          attrs: {
+            property: 'og:image:alt',
+            content: 'TOTOGLU STUDIO — ProcessWire 3 Modules & Packages Documentation',
+          },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:card', content: 'summary_large_image' },
+        },
+        {
+          tag: 'meta',
+          attrs: { name: 'twitter:image', content: 'https://docs.totoglu.com/og-image.png' },
+        },
+      ],
       defaultLocale: 'root',
       locales: {
         root: {
