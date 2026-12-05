@@ -29,173 +29,231 @@ const totalPackageCount = modules.filter((m) => m.sourceKind === 'package').leng
 const documentedModuleCount = modules.filter((m) => m.documented && m.sourceKind !== 'package').length;
 const documentedPackageCount = modules.filter((m) => m.documented && m.sourceKind === 'package').length;
 
-const grouped = MODULE_CATEGORIES.map((category) => ({
-  category,
-  items: modules.filter((m) => m.category === category),
-})).filter((g) => g.items.length > 0);
+const grouped = MODULE_CATEGORIES.map((category) => {
+  const items = modules.filter((m) => m.category === category);
+  const kinds = Array.from(new Set(items.map((m) => (m.sourceKind === 'package' ? 'package' : 'module'))));
+  return { category, items, kinds };
+}).filter((g) => g.items.length > 0);
 ---
 
-<div class="pw-catalog-toolbar" data-pw-catalog-toolbar>
-  <div class="pw-catalog-toolbar-top">
-    <div class="pw-catalog-summary">
-      <span>
-        <strong>{documentedModuleCount}</strong> modules &amp; <strong>{documentedPackageCount}</strong> packages
-        documented across the <code>trk/</code> ecosystem
-      </span>
-    </div>
-    <div class="pw-catalog-controls">
+<div
+  class="pw-catalog-shell not-content"
+  data-pw-catalog-shell
+  data-total-items={manifest.totalModules}
+  data-doc-modules={documentedModuleCount}
+  data-doc-packages={documentedPackageCount}
+>
+  <div class="pw-catalog-toolbar" data-pw-catalog-toolbar>
+    <div class="pw-catalog-toolbar-main">
       <div class="pw-catalog-kind-tabs" role="tablist" aria-label="Filter by product type">
         <button type="button" class="pw-catalog-kind-tab is-active" data-pw-kind-pill="all" aria-pressed="true">
-          All ({manifest.totalModules})
+          All <span class="pw-pill-count">{manifest.totalModules}</span>
         </button>
         <button type="button" class="pw-catalog-kind-tab" data-pw-kind-pill="module" aria-pressed="false">
-          Modules ({totalModuleCount})
+          Modules <span class="pw-pill-count">{totalModuleCount}</span>
         </button>
         <button type="button" class="pw-catalog-kind-tab" data-pw-kind-pill="package" aria-pressed="false">
-          Packages ({totalPackageCount})
+          Packages <span class="pw-pill-count">{totalPackageCount}</span>
         </button>
       </div>
+
       <label class="pw-catalog-search-wrap">
         <span class="sr-only">Filter modules and packages</span>
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <svg class="pw-catalog-search-icon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
           <circle cx="11" cy="11" r="7" />
           <path d="M21 21l-4.35-4.35" />
         </svg>
         <input
           type="search"
           class="pw-catalog-search"
-          placeholder="Filter modules or packages by name, capability..."
+          placeholder="Search by name, package, or capability..."
+          autocomplete="off"
           data-pw-catalog-search
         />
+        <button
+          type="button"
+          class="pw-catalog-search-clear"
+          data-pw-catalog-clear
+          aria-label="Clear search"
+          hidden
+        >
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12" />
+          </svg>
+        </button>
       </label>
+    </div>
+
+    <div class="pw-catalog-pills" role="tablist" aria-label="Filter by category">
+      <button type="button" class="pw-catalog-pill is-active" data-pw-category-pill="all" data-kinds="module,package" aria-pressed="true">
+        All <span class="pw-pill-count">{manifest.totalModules}</span>
+      </button>
+      {grouped.map((group) => (
+        <button
+          type="button"
+          class="pw-catalog-pill"
+          data-pw-category-pill={group.category}
+          data-kinds={group.kinds.join(',')}
+          aria-pressed="false"
+        >
+          {group.category} <span class="pw-pill-count">{group.items.length}</span>
+        </button>
+      ))}
+    </div>
+
+    <div class="pw-catalog-toolbar-status">
+      <div class="pw-catalog-summary" data-pw-catalog-summary aria-live="polite">
+        <strong>{documentedModuleCount}</strong> modules &amp; <strong>{documentedPackageCount}</strong> packages
+        documented across the <code>trk/</code> ecosystem
+      </div>
+      <button type="button" class="pw-catalog-reset" data-pw-catalog-reset hidden>
+        Reset filters
+      </button>
     </div>
   </div>
 
-  <div class="pw-catalog-pills" role="tablist" aria-label="Filter modules by category">
-    <button type="button" class="pw-catalog-pill is-active" data-pw-category-pill="all" aria-pressed="true">
-      All ({manifest.totalModules})
-    </button>
+  <div class="pw-catalog" data-pw-catalog>
     {grouped.map((group) => (
-      <button
-        type="button"
-        class="pw-catalog-pill"
-        data-pw-category-pill={group.category}
-        aria-pressed="false"
-      >
-        {group.category} ({group.items.length})
-      </button>
-    ))}
-  </div>
-</div>
-
-<div class="pw-catalog" data-pw-catalog>
-  {grouped.map((group) => (
-    <section class="pw-catalog-group" aria-label={group.category} data-pw-group={group.category}>
-      <h3 class="pw-catalog-group-title">{group.category}</h3>
-      <div class="pw-catalog-grid">
-        {group.items.map((mod) => {
-          const kind = mod.sourceKind === 'package' ? 'package' : 'module';
-          const kindLabel = kind === 'package' ? 'Package' : 'Module';
-          const searchHaystack = `${mod.title} ${mod.packageName} ${mod.category} ${kindLabel} ${mod.tagline} ${mod.requires.join(' ')}`.toLowerCase();
-          return mod.documented ? (
-            <article
-              class="pw-module-card pw-module-card--ready"
-              data-pw-card
-              data-kind={kind}
-              data-category={mod.category}
-              data-search={searchHaystack}
-            >
-              <div class="pw-module-card-top">
-                <div class="pw-module-card-header">
-                  <div class="pw-module-title-wrap">
+      <section class="pw-catalog-group" aria-label={group.category} data-pw-group={group.category}>
+        <h3 class="pw-catalog-group-title">{group.category}</h3>
+        <div class="pw-catalog-grid">
+          {group.items.map((mod) => {
+            const kind = mod.sourceKind === 'package' ? 'package' : 'module';
+            const kindLabel = kind === 'package' ? 'Package' : 'Module';
+            const searchHaystack = `${mod.title} ${mod.packageName} ${mod.category} ${kindLabel} ${mod.tagline} ${mod.requires.join(' ')}`.toLowerCase();
+            return mod.documented ? (
+              <article
+                class="pw-module-card pw-module-card--ready"
+                data-pw-card
+                data-kind={kind}
+                data-category={mod.category}
+                data-search={searchHaystack}
+              >
+                <div class="pw-module-card-top">
+                  <div class="pw-module-card-eyebrow">
                     <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon" />
+                    <div class="pw-module-badges">
+                      <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
+                      <span class="pw-badge pw-badge--ready">{mod.pageCount} pages</span>
+                    </div>
+                  </div>
+                  <div class="pw-module-card-identity">
                     <a href={mod.link} class="pw-module-card-link">{mod.title}</a>
-                  </div>
-                  <div class="pw-module-badges">
-                    <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
-                    <span class="pw-badge pw-badge--ready">{mod.pageCount} pages</span>
+                    <span class="pw-module-pkg" title={mod.packageName}>{mod.packageName}</span>
                   </div>
                 </div>
-                <span class="pw-module-pkg">{mod.packageName}</span>
-              </div>
-              <p class="pw-module-tagline">{mod.tagline}</p>
-              <div class="pw-module-footer">
-                <div class="pw-module-footer-meta">
-                  <span class="pw-module-requires">
-                    {mod.version ? `v${mod.version}` : (mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone')}
-                  </span>
-                  {mod.repoUrl && (
-                    <a
-                      href={mod.repoUrl}
-                      class="pw-module-repo-link"
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      aria-label={`Open ${mod.title} repository on GitHub`}
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
-                      </svg>
-                      <span>GitHub</span>
-                    </a>
-                  )}
+                <p class="pw-module-tagline">{mod.tagline}</p>
+                <div class="pw-module-footer">
+                  <div class="pw-module-footer-meta">
+                    <span class="pw-module-requires">
+                      {mod.version ? `v${mod.version}` : (mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone')}
+                    </span>
+                    {mod.repoUrl && (
+                      <a
+                        href={mod.repoUrl}
+                        class="pw-module-repo-link"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        aria-label={`Open ${mod.title} repository on GitHub`}
+                      >
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                          <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                        </svg>
+                        <span>GitHub</span>
+                      </a>
+                    )}
+                  </div>
+                  <span class="pw-module-cta" aria-hidden="true">Open guide &rarr;</span>
                 </div>
-                <span class="pw-module-cta" aria-hidden="true">Open guide &rarr;</span>
-              </div>
-            </article>
-          ) : (
-            <div
-              class="pw-module-card pw-module-card--upcoming"
-              data-pw-card
-              data-kind={kind}
-              data-category={mod.category}
-              data-search={searchHaystack}
-            >
-              <div class="pw-module-card-top">
-                <div class="pw-module-card-header">
-                  <div class="pw-module-title-wrap">
+              </article>
+            ) : (
+              <div
+                class="pw-module-card pw-module-card--upcoming"
+                data-pw-card
+                data-kind={kind}
+                data-category={mod.category}
+                data-search={searchHaystack}
+              >
+                <div class="pw-module-card-top">
+                  <div class="pw-module-card-eyebrow">
                     <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon pw-module-card-icon--muted" />
-                    <span class="pw-module-title">{mod.title}</span>
+                    <div class="pw-module-badges">
+                      <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
+                      <span class="pw-badge pw-badge--upcoming">In Development</span>
+                    </div>
                   </div>
-                  <div class="pw-module-badges">
-                    <span class={`pw-badge pw-badge--kind pw-badge--${kind}`}>{kindLabel}</span>
-                    <span class="pw-badge pw-badge--upcoming">In Development</span>
+                  <div class="pw-module-card-identity">
+                    <span class="pw-module-title">{mod.title}</span>
+                    <span class="pw-module-pkg" title={mod.packageName}>{mod.packageName}</span>
                   </div>
                 </div>
-                <span class="pw-module-pkg">{mod.packageName}</span>
+                <p class="pw-module-tagline">{mod.tagline}</p>
+                <div class="pw-module-footer">
+                  <span class="pw-module-requires">
+                    {mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone'}
+                  </span>
+                </div>
               </div>
-              <p class="pw-module-tagline">{mod.tagline}</p>
-              <div class="pw-module-footer">
-                <span class="pw-module-requires">
-                  {mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone'}
-                </span>
-              </div>
-            </div>
-          );
-        })}
-      </div>
-    </section>
-  ))}
-  <p class="pw-catalog-empty" data-pw-catalog-empty hidden>
-    No modules match your filter. Try a broader search term or select "All".
-  </p>
+            );
+          })}
+        </div>
+      </section>
+    ))}
+
+    <div class="pw-catalog-empty" data-pw-catalog-empty hidden>
+      <p>No modules or packages match your current filter.</p>
+      <button type="button" class="pw-catalog-reset" data-pw-catalog-empty-reset>
+        Reset all filters
+      </button>
+    </div>
+  </div>
 </div>
 
 <script>
   function initCatalogFilter() {
-    const toolbar = document.querySelector<HTMLElement>('[data-pw-catalog-toolbar]');
-    const catalog = document.querySelector<HTMLElement>('[data-pw-catalog]');
-    if (!toolbar || !catalog || toolbar.dataset.pwBound === '1') return;
+    const shell = document.querySelector<HTMLElement>('[data-pw-catalog-shell]');
+    const toolbar = shell?.querySelector<HTMLElement>('[data-pw-catalog-toolbar]');
+    const catalog = shell?.querySelector<HTMLElement>('[data-pw-catalog]');
+    if (!shell || !toolbar || !catalog || toolbar.dataset.pwBound === '1') return;
     toolbar.dataset.pwBound = '1';
 
     const input = toolbar.querySelector<HTMLInputElement>('[data-pw-catalog-search]');
+    const clearBtn = toolbar.querySelector<HTMLButtonElement>('[data-pw-catalog-clear]');
+    const resetBtn = toolbar.querySelector<HTMLButtonElement>('[data-pw-catalog-reset]');
+    const emptyResetBtn = catalog.querySelector<HTMLButtonElement>('[data-pw-catalog-empty-reset]');
+    const summaryEl = toolbar.querySelector<HTMLElement>('[data-pw-catalog-summary]');
     const kindPills = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-pw-kind-pill]'));
     const pills = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-pw-category-pill]'));
     const groups = Array.from(catalog.querySelectorAll<HTMLElement>('[data-pw-group]'));
     const emptyMsg = catalog.querySelector<HTMLElement>('[data-pw-catalog-empty]');
 
+    const totalItems = Number(shell.dataset.totalItems || '0');
+    const docModules = Number(shell.dataset.docModules || '0');
+    const docPackages = Number(shell.dataset.docPackages || '0');
+    const defaultSummaryHtml = summaryEl ? summaryEl.innerHTML : '';
+
     let activeKind = 'all';
     let activeCategory = 'all';
     let query = '';
+
+    const setKindPillUI = (targetKind: string) => {
+      activeKind = targetKind;
+      kindPills.forEach((p) => {
+        const isCurrent = (p.dataset.pwKindPill || 'all') === targetKind;
+        p.classList.toggle('is-active', isCurrent);
+        p.setAttribute('aria-pressed', String(isCurrent));
+      });
+      pills.forEach((pill) => {
+        const cat = pill.dataset.pwCategoryPill || 'all';
+        if (cat === 'all') {
+          pill.hidden = false;
+          return;
+        }
+        const kinds = (pill.dataset.kinds || '').split(',');
+        const supportsKind = targetKind === 'all' || kinds.includes(targetKind);
+        pill.hidden = !supportsKind;
+      });
+    };
 
     const setCategoryPillUI = (targetCat: string) => {
       activeCategory = targetCat;
@@ -204,6 +262,31 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
         p.classList.toggle('is-active', isCurrent);
         p.setAttribute('aria-pressed', String(isCurrent));
       });
+    };
+
+    const updateSummary = (visibleCount: number) => {
+      const isFiltered = activeKind !== 'all' || activeCategory !== 'all' || query !== '';
+      if (resetBtn) {
+        resetBtn.hidden = !isFiltered;
+      }
+      if (clearBtn) {
+        clearBtn.hidden = query === '';
+      }
+      if (!summaryEl) return;
+
+      if (!isFiltered) {
+        summaryEl.innerHTML = defaultSummaryHtml || `<strong>${docModules}</strong> modules &amp; <strong>${docPackages}</strong> packages documented across the <code>trk/</code> ecosystem`;
+        return;
+      }
+
+      const parts: string[] = [];
+      if (activeKind === 'module') parts.push('Modules');
+      if (activeKind === 'package') parts.push('Packages');
+      if (activeCategory !== 'all') parts.push(activeCategory);
+
+      const scopeText = parts.length > 0 ? ` in ${parts.join(' · ')}` : '';
+      const queryText = query ? ` for “${input?.value.trim() || query}”` : '';
+      summaryEl.textContent = `Showing ${visibleCount} of ${totalItems} items${scopeText}${queryText}`;
     };
 
     const apply = () => {
@@ -232,17 +315,25 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
       if (emptyMsg) {
         emptyMsg.hidden = visibleCount > 0;
       }
+      updateSummary(visibleCount);
+    };
+
+    const resetAll = () => {
+      if (input) {
+        input.value = '';
+      }
+      query = '';
+      setKindPillUI('all');
+      setCategoryPillUI('all');
+      apply();
     };
 
     kindPills.forEach((pill) => {
       pill.addEventListener('click', () => {
-        activeKind = pill.dataset.pwKindPill || 'all';
-        kindPills.forEach((p) => {
-          const isCurrent = p === pill;
-          p.classList.toggle('is-active', isCurrent);
-          p.setAttribute('aria-pressed', String(isCurrent));
-        });
-        if (activeCategory !== 'all') {
+        const nextKind = pill.dataset.pwKindPill || 'all';
+        setKindPillUI(nextKind);
+        const currentCatPill = pills.find((p) => (p.dataset.pwCategoryPill || 'all') === activeCategory);
+        if (activeCategory !== 'all' && currentCatPill?.hidden) {
           setCategoryPillUI('all');
         }
         apply();
@@ -260,6 +351,18 @@ const grouped = MODULE_CATEGORIES.map((category) => ({
       query = (input.value || '').trim().toLowerCase();
       apply();
     });
+
+    clearBtn?.addEventListener('click', () => {
+      if (input) {
+        input.value = '';
+        input.focus();
+      }
+      query = '';
+      apply();
+    });
+
+    resetBtn?.addEventListener('click', resetAll);
+    emptyResetBtn?.addEventListener('click', resetAll);
   }
 
   initCatalogFilter();
