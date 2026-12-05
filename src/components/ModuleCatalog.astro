@@ -1,0 +1,216 @@
+---
+import manifest from '../generated/modules-manifest.json';
+import { MODULE_CATEGORIES } from '../../config/modules-catalog.mjs';
+import ModuleIcon from './ModuleIcon.astro';
+
+interface ModuleEntry {
+  moduleDir: string;
+  slug: string;
+  title: string;
+  packageName: string;
+  category: string;
+  tagline: string;
+  icon: string;
+  vectorIcon?: string;
+  iconSvg?: string;
+  requires: string[];
+  documented: boolean;
+  pageCount: number;
+  assetCount: number;
+  version: string | null;
+  repoUrl?: string | null;
+  link: string;
+}
+
+const modules = manifest.modules as ModuleEntry[];
+const grouped = MODULE_CATEGORIES.map((category) => ({
+  category,
+  items: modules.filter((m) => m.category === category),
+})).filter((g) => g.items.length > 0);
+---
+
+<div class="pw-catalog-toolbar" data-pw-catalog-toolbar>
+  <div class="pw-catalog-toolbar-top">
+    <div class="pw-catalog-summary">
+      <span>
+        <strong>{manifest.documentedCount}</strong> of <strong>{manifest.totalModules}</strong> first-party
+        <code>trk/</code> modules documented
+      </span>
+    </div>
+    <label class="pw-catalog-search-wrap">
+      <span class="sr-only">Filter modules</span>
+      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <circle cx="11" cy="11" r="7" />
+        <path d="M21 21l-4.35-4.35" />
+      </svg>
+      <input
+        type="search"
+        class="pw-catalog-search"
+        placeholder="Filter modules by name, package, or capability..."
+        data-pw-catalog-search
+      />
+    </label>
+  </div>
+
+  <div class="pw-catalog-pills" role="tablist" aria-label="Filter modules by category">
+    <button type="button" class="pw-catalog-pill is-active" data-pw-category-pill="all" aria-pressed="true">
+      All ({manifest.totalModules})
+    </button>
+    {grouped.map((group) => (
+      <button
+        type="button"
+        class="pw-catalog-pill"
+        data-pw-category-pill={group.category}
+        aria-pressed="false"
+      >
+        {group.category} ({group.items.length})
+      </button>
+    ))}
+  </div>
+</div>
+
+<div class="pw-catalog" data-pw-catalog>
+  {grouped.map((group) => (
+    <section class="pw-catalog-group" aria-label={group.category} data-pw-group={group.category}>
+      <h3 class="pw-catalog-group-title">{group.category}</h3>
+      <div class="pw-catalog-grid">
+        {group.items.map((mod) => {
+          const searchHaystack = `${mod.title} ${mod.packageName} ${mod.category} ${mod.tagline} ${mod.requires.join(' ')}`.toLowerCase();
+          return mod.documented ? (
+            <article
+              class="pw-module-card pw-module-card--ready"
+              data-pw-card
+              data-category={mod.category}
+              data-search={searchHaystack}
+            >
+              <div class="pw-module-card-top">
+                <div class="pw-module-card-header">
+                  <div class="pw-module-title-wrap">
+                    <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon" />
+                    <a href={mod.link} class="pw-module-card-link">{mod.title}</a>
+                  </div>
+                  <span class="pw-badge pw-badge--ready">{mod.pageCount} pages</span>
+                </div>
+                <span class="pw-module-pkg">{mod.packageName}</span>
+              </div>
+              <p class="pw-module-tagline">{mod.tagline}</p>
+              <div class="pw-module-footer">
+                <div class="pw-module-footer-meta">
+                  <span class="pw-module-requires">
+                    {mod.version ? `v${mod.version}` : (mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone')}
+                  </span>
+                  {mod.repoUrl && (
+                    <a
+                      href={mod.repoUrl}
+                      class="pw-module-repo-link"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${mod.title} repository on GitHub`}
+                    >
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                        <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.1.78-.25.78-.55 0-.27-.01-1.16-.02-2.11-3.2.7-3.87-1.36-3.87-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.04 0 0 .97-.31 3.17 1.18a11.03 11.03 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.58.23 2.75.11 3.04.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.39-5.25 5.67.41.36.78 1.06.78 2.13 0 1.54-.01 2.78-.01 3.16 0 .31.21.66.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
+                      </svg>
+                      <span>GitHub</span>
+                    </a>
+                  )}
+                </div>
+                <span class="pw-module-cta" aria-hidden="true">Open guide &rarr;</span>
+              </div>
+            </article>
+          ) : (
+            <div
+              class="pw-module-card pw-module-card--upcoming"
+              data-pw-card
+              data-category={mod.category}
+              data-search={searchHaystack}
+            >
+              <div class="pw-module-card-top">
+                <div class="pw-module-card-header">
+                  <div class="pw-module-title-wrap">
+                    <ModuleIcon svg={mod.iconSvg} class="pw-module-card-icon pw-module-card-icon--muted" />
+                    <span class="pw-module-title">{mod.title}</span>
+                  </div>
+                  <span class="pw-badge pw-badge--upcoming">In Development</span>
+                </div>
+                <span class="pw-module-pkg">{mod.packageName}</span>
+              </div>
+              <p class="pw-module-tagline">{mod.tagline}</p>
+              <div class="pw-module-footer">
+                <span class="pw-module-requires">
+                  {mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone'}
+                </span>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </section>
+  ))}
+  <p class="pw-catalog-empty" data-pw-catalog-empty hidden>
+    No modules match your filter. Try a broader search term or select "All".
+  </p>
+</div>
+
+<script>
+  function initCatalogFilter() {
+    const toolbar = document.querySelector<HTMLElement>('[data-pw-catalog-toolbar]');
+    const catalog = document.querySelector<HTMLElement>('[data-pw-catalog]');
+    if (!toolbar || !catalog || toolbar.dataset.pwBound === '1') return;
+    toolbar.dataset.pwBound = '1';
+
+    const input = toolbar.querySelector<HTMLInputElement>('[data-pw-catalog-search]');
+    const pills = Array.from(toolbar.querySelectorAll<HTMLButtonElement>('[data-pw-category-pill]'));
+    const groups = Array.from(catalog.querySelectorAll<HTMLElement>('[data-pw-group]'));
+    const emptyMsg = catalog.querySelector<HTMLElement>('[data-pw-catalog-empty]');
+
+    let activeCategory = 'all';
+    let query = '';
+
+    const apply = () => {
+      let visibleCount = 0;
+      groups.forEach((group) => {
+        const groupCat = group.dataset.pwGroup || '';
+        const cards = Array.from(group.querySelectorAll<HTMLElement>('[data-pw-card]'));
+        let groupVisible = 0;
+
+        cards.forEach((card) => {
+          const matchesCat = activeCategory === 'all' || groupCat === activeCategory;
+          const haystack = card.dataset.search || '';
+          const matchesQuery = query === '' || haystack.includes(query);
+          const show = matchesCat && matchesQuery;
+          card.hidden = !show;
+          if (show) {
+            groupVisible += 1;
+            visibleCount += 1;
+          }
+        });
+
+        group.hidden = groupVisible === 0;
+      });
+
+      if (emptyMsg) {
+        emptyMsg.hidden = visibleCount > 0;
+      }
+    };
+
+    pills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeCategory = pill.dataset.pwCategoryPill || 'all';
+        pills.forEach((p) => {
+          const isCurrent = p === pill;
+          p.classList.toggle('is-active', isCurrent);
+          p.setAttribute('aria-pressed', String(isCurrent));
+        });
+        apply();
+      });
+    });
+
+    input?.addEventListener('input', () => {
+      query = (input.value || '').trim().toLowerCase();
+      apply();
+    });
+  }
+
+  initCatalogFilter();
+  document.addEventListener('astro:after-swap', initCatalogFilter);
+</script>

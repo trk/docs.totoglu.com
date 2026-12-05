@@ -1,0 +1,228 @@
+---
+interface Props {
+  lightSrc: string;
+  darkSrc?: string;
+  alt: string;
+  caption?: string;
+  maxWidth?: string;
+}
+
+const { lightSrc, darkSrc, alt, caption, maxWidth } = Astro.props;
+const resolvedDarkSrc = darkSrc || lightSrc;
+---
+
+<figure
+  class="pw-screenshot"
+  style={maxWidth ? `max-width: ${maxWidth};` : undefined}
+  data-pw-screenshot
+  data-light-src={lightSrc}
+  data-dark-src={resolvedDarkSrc}
+  data-alt={alt}
+  data-caption={caption || ''}
+>
+  <div class="pw-screenshot-frame">
+    <div class="pw-screenshot-bar">
+      <div class="pw-screenshot-dots" aria-hidden="true">
+        <span class="pw-screenshot-dot"></span>
+        <span class="pw-screenshot-dot"></span>
+        <span class="pw-screenshot-dot"></span>
+      </div>
+      <button
+        type="button"
+        class="pw-screenshot-zoom-btn"
+        data-pw-lightbox-trigger
+        aria-label={`Open full-size zoomable view: ${alt}`}
+      >
+        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7" />
+          <path d="M21 21l-4.35-4.35" />
+          <path d="M11 8v6M8 11h6" />
+        </svg>
+        <span>Zoom</span>
+      </button>
+    </div>
+    <button
+      type="button"
+      class="pw-screenshot-trigger"
+      data-pw-lightbox-trigger
+      aria-label={`Inspect screenshot in zoomable lightbox: ${alt}`}
+    >
+      <img
+        src={lightSrc}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        class="pw-screenshot-img pw-screenshot-light"
+      />
+      <img
+        src={resolvedDarkSrc}
+        alt={alt}
+        loading="lazy"
+        decoding="async"
+        class="pw-screenshot-img pw-screenshot-dark"
+      />
+    </button>
+  </div>
+  {caption && <figcaption class="pw-screenshot-caption">{caption}</figcaption>}
+</figure>
+
+<script>
+  const LIGHTBOX_ID = 'pw-screenshot-lightbox';
+
+  function ensureLightbox(): HTMLDialogElement {
+    let dialog = document.getElementById(LIGHTBOX_ID) as HTMLDialogElement | null;
+    if (dialog) return dialog;
+
+    dialog = document.createElement('dialog');
+    dialog.id = LIGHTBOX_ID;
+    dialog.className = 'pw-lightbox';
+    dialog.setAttribute('aria-label', 'Zoomable screenshot viewer');
+    dialog.innerHTML = `
+      <div class="pw-lightbox-toolbar">
+        <div class="pw-lightbox-controls">
+          <button type="button" class="pw-lightbox-btn" data-action="zoom-out" aria-label="Zoom out" title="Zoom out (-)">&minus;</button>
+          <span class="pw-lightbox-scale" data-scale-label>100%</span>
+          <button type="button" class="pw-lightbox-btn" data-action="zoom-in" aria-label="Zoom in" title="Zoom in (+)">+</button>
+          <button type="button" class="pw-lightbox-btn" data-action="reset" aria-label="Reset zoom" title="Reset (0)">Reset</button>
+        </div>
+        <div class="pw-lightbox-hint">Scroll or double-click to zoom &middot; Drag to pan &middot; Esc to close</div>
+        <button type="button" class="pw-lightbox-btn pw-lightbox-close" data-action="close" aria-label="Close lightbox" title="Close (Esc)">&times;</button>
+      </div>
+      <div class="pw-lightbox-stage" data-stage>
+        <img class="pw-lightbox-img" data-img alt="" draggable="false" />
+      </div>
+      <div class="pw-lightbox-caption" data-caption></div>
+    `;
+    document.body.appendChild(dialog);
+
+    const stage = dialog.querySelector<HTMLElement>('[data-stage]')!;
+    const img = dialog.querySelector<HTMLImageElement>('[data-img]')!;
+    const scaleLabel = dialog.querySelector<HTMLElement>('[data-scale-label]')!;
+
+    let scale = 1;
+    let panX = 0;
+    let panY = 0;
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+
+    const applyTransform = () => {
+      if (scale <= 1) {
+        panX = 0;
+        panY = 0;
+      }
+      img.style.transform = `translate3d(${panX}px, ${panY}px, 0) scale(${scale})`;
+      scaleLabel.textContent = `${Math.round(scale * 100)}%`;
+      stage.classList.toggle('is-zoomed', scale > 1);
+    };
+
+    const setScale = (next: number) => {
+      scale = Math.min(3.5, Math.max(0.5, Math.round(next * 100) / 100));
+      applyTransform();
+    };
+
+    const reset = () => {
+      scale = 1;
+      panX = 0;
+      panY = 0;
+      applyTransform();
+    };
+
+    (dialog as unknown as { __pwReset?: () => void }).__pwReset = reset;
+
+    dialog.addEventListener('click', (event) => {
+      const target = event.target as HTMLElement | null;
+      const actionBtn = target?.closest<HTMLElement>('[data-action]');
+      if (actionBtn) {
+        const action = actionBtn.dataset.action;
+        if (action === 'zoom-in') setScale(scale + 0.25);
+        else if (action === 'zoom-out') setScale(scale - 0.25);
+        else if (action === 'reset') reset();
+        else if (action === 'close') dialog!.close();
+        return;
+      }
+      if (target === dialog || target === stage) {
+        dialog!.close();
+      }
+    });
+
+    stage.addEventListener('wheel', (event) => {
+      event.preventDefault();
+      const delta = event.deltaY < 0 ? 0.2 : -0.2;
+      setScale(scale + delta);
+    }, { passive: false });
+
+    img.addEventListener('dblclick', () => {
+      if (scale > 1.05) reset();
+      else setScale(1.8);
+    });
+
+    stage.addEventListener('pointerdown', (event) => {
+      if (scale <= 1 || event.button !== 0) return;
+      dragging = true;
+      startX = event.clientX - panX;
+      startY = event.clientY - panY;
+      stage.classList.add('is-dragging');
+      stage.setPointerCapture(event.pointerId);
+    });
+
+    stage.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      panX = event.clientX - startX;
+      panY = event.clientY - startY;
+      applyTransform();
+    });
+
+    const endDrag = () => {
+      dragging = false;
+      stage.classList.remove('is-dragging');
+    };
+    stage.addEventListener('pointerup', endDrag);
+    stage.addEventListener('pointercancel', endDrag);
+
+    dialog.addEventListener('keydown', (event) => {
+      if (event.key === '+' || event.key === '=') {
+        event.preventDefault();
+        setScale(scale + 0.25);
+      } else if (event.key === '-' || event.key === '_') {
+        event.preventDefault();
+        setScale(scale - 0.25);
+      } else if (event.key === '0') {
+        event.preventDefault();
+        reset();
+      }
+    });
+
+    return dialog;
+  }
+
+  function bindScreenshots() {
+    document.querySelectorAll<HTMLElement>('[data-pw-screenshot]').forEach((figure) => {
+      if (figure.dataset.pwBound === '1') return;
+      figure.dataset.pwBound = '1';
+
+      figure.querySelectorAll<HTMLElement>('[data-pw-lightbox-trigger]').forEach((trigger) => {
+        trigger.addEventListener('click', () => {
+          const dialog = ensureLightbox();
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          const src = (isDark ? figure.dataset.darkSrc : figure.dataset.lightSrc) || figure.dataset.lightSrc || '';
+          const alt = figure.dataset.alt || '';
+          const caption = figure.dataset.caption || '';
+
+          const img = dialog.querySelector<HTMLImageElement>('[data-img]')!;
+          const cap = dialog.querySelector<HTMLElement>('[data-caption]')!;
+          img.src = src;
+          img.alt = alt;
+          cap.textContent = caption || alt;
+          cap.hidden = !cap.textContent;
+
+          (dialog as unknown as { __pwReset?: () => void }).__pwReset?.();
+          if (!dialog.open) dialog.showModal();
+        });
+      });
+    });
+  }
+
+  bindScreenshots();
+  document.addEventListener('astro:after-swap', bindScreenshots);
+</script>

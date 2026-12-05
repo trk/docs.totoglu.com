@@ -1,0 +1,25 @@
+---
+import { CardGrid, LinkCard } from '@astrojs/starlight/components';
+
+interface NextStepItem {
+  title: string;
+  description: string;
+  href: string;
+}
+
+interface Props {
+  heading?: string;
+  items: NextStepItem[];
+}
+
+const { heading = 'Next steps', items } = Astro.props;
+---
+
+<section class="pw-next-steps" aria-label={heading}>
+  <h2>{heading}</h2>
+  <CardGrid>
+    {items.map((item) => (
+      <LinkCard title={item.title} description={item.description} href={item.href} />
+    ))}
+  </CardGrid>
+</section>
