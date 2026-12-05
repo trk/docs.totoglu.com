@@ -1,0 +1,92 @@
+---
+title: The Admin Workspace
+description: Tour every view inside Setup -> Packages across Distribution, Licensing & Ledger, and Configuration.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessPackages` provides a dedicated React + Inertia workspace at **Setup -> Packages** organized into three sidebar groups: **Distribution** (`Overview`, `Packages`, `Releases`, `License Tiers`, `Bundles & Passes`), **Licensing & Ledger** (`Licenses`, `Composer Tokens`, `Domain Activations`, `Billing Ledger`, `Download Log`), and **Configuration** (`Registry Settings`).
+
+## Overview & Endpoints
+
+**Overview** summarizes managed packages, published releases, active licenses, active domains, and total downloads, while providing copyable URLs for Composer v2, ZIP downloads, GitHub webhooks, and CI publishing plus one-click CI token rotation.
+
+<Screenshot
+  lightSrc="/images/packages/packages-overview-light.png"
+  darkSrc="/images/packages/packages-overview-dark.png"
+  alt="Packages Overview dashboard showing KPI cards, Composer v2 and webhook URLs, CI token rotation, and Quick Operations"
+  caption="Overview surfaces registry endpoints, recent releases, and quick actions to issue licenses, upload ZIPs, or sync GitHub repositories."
+/>
+
+## Catalog: Packages, License Tiers, Bundles & Releases
+
+**Packages** lists every distributed module or library with its Composer name, source mode, storefront visibility, and status.
+
+<Screenshot
+  lightSrc="/images/packages/packages-items-light.png"
+  darkSrc="/images/packages/packages-items-dark.png"
+  alt="Packages catalog showing Aegean Booking Kit and Aegean Charter Sync published in the public storefront and portal"
+  caption="Manage catalog metadata, per-package tier pricing, and ProcessWire page bindings under Setup -> Packages -> Packages."
+/>
+
+**License Tiers** and **Bundles & Passes** define reusable licensing templates and multi-package suites.
+
+<Screenshot
+  lightSrc="/images/packages/packages-tiers-light.png"
+  darkSrc="/images/packages/packages-tiers-dark.png"
+  alt="Packages License Tiers table showing Pro Commercial with 3 sites, 5 seats, 365 update days, and 30 percent renewal discount"
+  caption="Reusable license tiers keep site quotas, seat limits, and renewal discounts consistent across your catalog."
+/>
+
+<Screenshot
+  lightSrc="/images/packages/packages-bundles-light.png"
+  darkSrc="/images/packages/packages-bundles-dark.png"
+  alt="Packages Bundles and Passes list showing Aegean Complete Suite with One-Time plus Annual Updates model"
+  caption="Group multiple packages or enable All-Access Pass mode under Bundles & Passes."
+/>
+
+**Releases** tracks every published version with prerelease/yanked toggles, download counters, and release dates.
+
+<Screenshot
+  lightSrc="/images/packages/packages-releases-light.png"
+  darkSrc="/images/packages/packages-releases-dark.png"
+  alt="Packages Releases view showing Aegean Booking Kit v2.1.0 published with prerelease and yanked toggles"
+  caption="Inspect versioned archives, toggle prerelease or yanked flags, and monitor release download counts."
+/>
+
+## Licenses, Domain Activations & Registry Settings
+
+**Licenses** shows issued customer keys by masked hint (`PKG-...-XXXX`), model, status, and `updates_until` date.
+
+<Screenshot
+  lightSrc="/images/packages/packages-licenses-light.png"
+  darkSrc="/images/packages/packages-licenses-dark.png"
+  alt="Packages Licenses table showing an active Pro Commercial license for Claire Beaumont with masked key hint and update expiry"
+  caption="Issue, renew, upgrade, suspend, or revoke customer licenses without exposing sealed keys."
+/>
+
+**Domain Activations** queries `entries_tbl_packages_activations` to display live production and exempt staging/dev hosts.
+
+<Screenshot
+  lightSrc="/images/packages/packages-activations-light.png"
+  darkSrc="/images/packages/packages-activations-dark.png"
+  alt="Packages Domain Activations table displaying staging.aegeanvoyages.example and aegeanvoyages.example running version 2.1.0"
+  caption="Track production and staging activations with module version telemetry and last-seen timestamps."
+/>
+
+**Registry Settings** configures route prefixes (`/portal`, `/composer`, `/packages/download`, `/packages/api`, `/packages/webhooks`), default vendor namespace, portal rendering mode, default currency, and product/docs page template filters.
+
+<Screenshot
+  lightSrc="/images/packages/packages-settings-light.png"
+  darkSrc="/images/packages/packages-settings-dark.png"
+  alt="Packages Registry Settings showing brand title, vendor namespace, route prefixes, portal rendering mode, and template filters"
+  caption="Customize every registry prefix, portal mode, and ProcessWire template binding from Registry Settings."
+/>
+
+<NextSteps
+  items={[
+    { title: 'Tiers, Bundles & Licensing', href: '/packages/tiers-bundles-and-licensing/', description: 'Configure pricing matrices, bundles, license provisioning, and domain quotas.' },
+    { title: 'Composer v2, ZIPs & Mirroring', href: '/packages/composer-zip-and-mirroring/', description: 'Serve authenticated Composer feeds, ZIP checksums, and GitHub/CI releases.' },
+  ]}
+/>

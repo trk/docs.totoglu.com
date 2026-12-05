@@ -1,0 +1,36 @@
+---
+title: ProcessWire Module Documentation
+description: Practical user guides, Admin UI walkthroughs, and template recipes for the trk/ ProcessWire 3 module suite.
+template: splash
+hero:
+  title: ProcessWire Module Documentation
+  tagline: Step-by-step setup guides, Admin UI walkthroughs, and copy-paste template recipes for the trk/ ProcessWire 3 ecosystem.
+  actions:
+    - text: Getting Started Guide
+      link: /getting-started/
+      icon: right-arrow
+    - text: Browse All Modules
+      link: '#modules'
+      variant: minimal
+---
+
+import ModuleCatalog from '../../components/ModuleCatalog.astro';
+
+## Modules
+
+<ModuleCatalog />
+
+## Module Dependency Layers
+
+Every module in the `trk/` suite builds on a strict one-way hierarchy. Lower layers stay lightweight and independent, while upper domain modules compose on top of them.
+
+```mermaid
+flowchart TD
+    CORE["Core, Frontend & Standalone Fields (Vite, Htmx, InterventionImage, WireMailPHPMailer, Mystique, Inertia)"] --> UI["UI Runtime & Console (React, WireConsole, ProcessReactExportProfile)"]
+    UI --> ENTRIES["Content Engine (Entries)"]
+    ENTRIES --> ID["Identity & Contacts (Contacts, Account)"]
+    ENTRIES --> CM["Content & Marketing (Blocks, Media, Navigation, Seo, Forms, Campaign)"]
+    ENTRIES --> CP["Commerce & Payments (Currency, Payments + Gateways, Commerce)"]
+    ENTRIES --> BD["Booking & Distribution (Charter, Tour, Packages)"]
+    ENTRIES --> AI["AI & Headless APIs (Ai, Headless)"]
+```

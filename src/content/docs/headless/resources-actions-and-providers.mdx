@@ -1,0 +1,68 @@
+---
+title: Resources, Actions & Providers
+description: Expose declarative ResourceBlueprints, rate-limited HeadlessActions, custom HeadlessProviderInterface namespaces, and FieldTransformerInterface serializers.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Headless` is designed as an extensible API platform: sibling ProcessWire modules (`Forms`, `Navigation`, `Ai`, `Blocks`, `Media`, `Commerce`) and your own application code plug in through four clean contracts.
+
+<Screenshot
+  lightSrc="/images/headless/headless-providers-light.png"
+  darkSrc="/images/headless/headless-providers-dark.png"
+  alt="Setup Headless Providers and Routes screen listing 21 active API providers including pages, auth, schema, resources, actions, entries, forms, navigation, ai, mcp, blocks, media, and commerce with OpenAPI 3.1 badges"
+  caption="Providers & Routes displays every built-in and lazily discovered sibling provider, its URL prefix, and OpenAPI 3.1 schema support."
+/>
+
+## 1. Declarative `ResourceBlueprint` (`/api/v1/resources/{name}`)
+
+Expose any ProcessWire page selector with strict allowlists for `fields`, `filterable`, `searchable`, `computed` callbacks, `cacheTtl`, and per-verb auth:
+
+```php
+$headless->expose(new ResourceBlueprint(
+	name: 'yachts',
+	selector: 'template=yacht, sort=title',
+	fields: ['id', 'name', 'title', 'home_port', 'cabins', 'weekly_rate_eur'],
+	filterable: ['home_port', 'cabins'],
+	searchable: ['title', 'summary'],
+	readAuth: [AuthMode::Public],
+	writeAuth: [AuthMode::ApiKey, AuthMode::BearerJwt],
+	writeScopes: ['pages:write'],
+	writable: true,
+	cacheTtl: 120
+));
+```
+
+## 2. Custom `HeadlessAction` (`/api/v1/actions/{path}`)
+
+Register RPC-style endpoints (calculators, quote estimators, custom workflows) with dedicated scopes and per-action rate limits:
+
+```php
+$headless->action(new HeadlessAction(
+	method: 'POST',
+	path: 'charter-quote',
+	handler: static fn (HeadlessRequest $req): HeadlessResponse => new HeadlessResponse(200, ['ok' => true]),
+	auth: [AuthMode::ApiKey, AuthMode::BearerJwt],
+	scopes: ['charter:quote'],
+	rateLimit: 60,
+	summary: 'Estimate a charter rate'
+));
+```
+
+## 3. Custom `HeadlessProviderInterface` & `FieldTransformerInterface`
+
+- Implement `HeadlessProviderInterface` (`namespace()`, `handle()`, `schema()`) or `HeadlessSchemaProviderInterface` (`componentSchemas()`, `resourceSchema()`, `typeScript()`) and register via `$headless->registerProvider(...)` inside `Headless::registerProviders`.
+- Implement `FieldTransformerInterface` (`supports()`, `transform()`) and register via `$headless->registerTransformer(...)` to customize serialization for specific ProcessWire `Fieldtype` classes alongside built-in `ScalarFieldTransformer`, `MediaFieldTransformer`, and `PageReferenceTransformer`.
+
+<Aside type="tip" title="Lazy Sibling Provider Discovery">
+  First-party modules advertise `'headlessProviders' => ['namespace']` in `getModuleInfo()`. `Headless::ensureProvidersPulled()` loads a sibling provider only when a request hits its namespace or when schemas are inspected, keeping normal requests fast.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Webhooks & Queued Delivery', href: '/headless/webhooks-and-delivery/', description: 'Deliver signed event payloads with SSRF protection and DeliverHeadlessWebhookQueue.' },
+    { title: 'PHP API, Hooks & CLI', href: '/headless/api-hooks-and-cli/', description: 'Review Headless::registerProviders, Headless::clearCache, and all 4 headless:* commands.' },
+  ]}
+/>

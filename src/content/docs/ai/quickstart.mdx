@@ -1,0 +1,71 @@
+---
+title: 5-Minute Quickstart
+description: Connect an AI provider, generate grounded Aegean Voyages yacht copy, localize a page with a protected glossary, and index content for RAG in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart walks through the **Aegean Voyages** (`aegeanvoyages.example`) workflow from `site/modules/Ai/examples/real-world/`.
+
+## End-to-End Setup
+
+<Steps>
+1. **Add a Provider & Enable Models in Setup -> AI:**
+
+   - Open **Setup -> AI -> Providers** and click **+ New Provider**.
+   - Choose a driver (for example `openrouter`, `gemini`, `anthropic`, `openai`, or local `ollama`) and add an encrypted key or `$env:OPENROUTER_API_KEY`.
+   - Open **Models**, click **Fetch Live Models (/models)**, enable at least one model, and assign default routes in **Routing & Governance**.
+
+2. **Generate Grounded Editorial Copy in PHP:**
+
+   ```php
+   <?php declare(strict_types=1);
+
+   namespace ProcessWire;
+
+   $ai = Ai::requireInstance($wire);
+
+   $result = $ai->generate(
+   	'Write a 3-sentence charter overview for M/Y Aegean Horizon departing Gocek Marina.',
+   	[
+   		'tier' => 'balanced',
+   		'voice' => 'aegean-editorial',
+   		'rules' => ['aegean-yacht-rule'],
+   	]
+   );
+
+   echo $result->text();
+   ```
+
+3. **Localize a Multi-Language Page With a Protected Glossary:**
+
+   ```bash
+   php vendor/bin/wire ai:translate 1042 --to=tr --glossary=maritime-terms --dry-run --json
+   ```
+
+   Remove `--dry-run` (or add `--queue` for background execution via `BulkTranslateQueue`) to apply the localized fields while keeping terms like `APA`, `Gulet`, and `Gocek` consistent.
+
+4. **Index Content for Semantic Search & Visitor Chat:**
+
+   ```bash
+   php vendor/bin/wire ai:index --type=pages --template=yacht --limit=100 --json
+   ```
+
+5. **Run a Pre-Publish Editorial Audit:**
+
+   ```bash
+   php vendor/bin/wire ai:audit --template=yacht --limit=20 --format=table --json
+   ```
+</Steps>
+
+<Aside type="tip" title="Test Routes Before Publishing">
+  Run `php vendor/bin/wire ai:eval --dry-run --json` or open **Setup -> AI -> Editorial Sandbox** to inspect latency, token counts, and rule grounding before rolling out a new assistant or model route.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/ai/admin-workspace/', description: 'Tour every section of Setup -> AI.' },
+    { title: 'Providers, Connections & Routing', href: '/ai/providers-connections-and-routing/', description: 'Configure failover key pools, 7 model tiers, and backup chains.' },
+  ]}
+/>

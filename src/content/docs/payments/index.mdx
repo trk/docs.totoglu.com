@@ -1,0 +1,55 @@
+---
+title: Payments for ProcessWire
+description: Multi-gateway financial ledger, one-time authorize/capture/refund/void, hosted payment links, vaulted sources, recurring subscriptions, metered usage, marketplace splits, and webhook reconciliation for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Payments** (`trk/processwire-payments`) is the multi-gateway payment orchestration and financial ledger layer for ProcessWire 3. Process one-time authorizations, captures, refunds, and voids, issue signed `/pay/{token}` hosted payment links, vault customer payment methods, run recurring and usage-based subscriptions, orchestrate marketplace sub-merchant transfers, and reconcile signed inbound webhooks from **Setup -> Payments**.
+
+<Screenshot
+  lightSrc="/images/payments/payments-overview-light.png"
+  darkSrc="/images/payments/payments-overview-dark.png"
+  alt="Setup Payments Overview dashboard showing captured transactions, MRR, active gateways, recent ledger transactions, active billing plans, and CLI operations"
+  caption="Setup -> Payments centralizes multi-gateway ledger totals, recurring billing plans, configured gateways, and operational CLI commands."
+/>
+
+## What You Can Build With Payments
+
+<CardGrid>
+  <Card title="Idempotent Financial Ledger" icon="approve-check-circle">
+    Execute `authorize()`, `purchase()`, `capture()`, `refund()`, and `void()` with `Money::fromMajor()` / `fromMinor()`, strict idempotency fingerprinting, `SELECT ... FOR UPDATE` row locks, and priority/currency gateway routing.
+  </Card>
+  <Card title="Hosted Links & Saved Sources" icon="external">
+    Create SHA-256 `/pay/{token}` hosted checkout links (`rawToken` returned once) and manage vaulted customer cards or payment sources via `listSavedSources()`, `saveSource()`, and `revokeSavedSource()`.
+  </Card>
+  <Card title="Subscriptions, Usage & Marketplace" icon="rocket">
+    Manage recurring `payments-plans`, full subscription lifecycles, metered usage metering (`recordUsage()`), customer billing portals, PDF invoices, and marketplace sub-merchant splits (`platformFeeMinor`, `splits`).
+  </Card>
+  <Card title="Pluggable Drivers & Encrypted Vault" icon="setting">
+    Mix built-in drivers (`Manual`, `Dummy`, `Stripe`, `PayPal`, `Paddle`, `iyzico`) or custom `paymentsDriver` modules with `SecretBox` (`$env:VAR`, `$config:key`, `enc:v1:`) and verified inbound webhooks.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Strict typed value objects (`Money`, `PaymentIntentRequest`) and `sodium` encryption. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; zero overhead on non-payment requests. |
+| Required Modules | `Inertia`, `React`, `Entries`, `Contacts`, `Currency` | Combines `Entries` blueprints with transactional `entries_tbl_payments_*` managed SQL tables. |
+| Companion Module | `ProcessPayments` | Installed automatically at **Setup -> Payments** (10 views across 4 groups). |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every checkout flow, subscription plan, custom driver skeleton, and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) yacht charter and club membership examples in `site/modules/Payments/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Payments?', href: '/payments/why-payments/', description: 'Compare Payments against calling individual payment gateway SDKs directly from templates.' },
+    { title: 'Installation & Requirements', href: '/payments/installation/', description: 'Install Payments, configure SecretBox credentials, and verify with payments:doctor.' },
+    { title: '5-Minute Quickstart', href: '/payments/quickstart/', description: 'Authorize and capture a charter deposit, issue a /pay/{token} balance link, and launch a subscription.' },
+  ]}
+/>

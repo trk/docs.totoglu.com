@@ -1,0 +1,55 @@
+---
+title: Contacts for ProcessWire
+description: Shared People and Organizations directory with pivot memberships, multi-channel communication, address books, follow-up timelines, deduplication, GDPR compliance, and vCard/CSV exchange.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Contacts** (`trk/processwire-contacts`) provides a single, canonical CRM directory for ProcessWire 3. Manage people, organizations, pivot memberships, E.164 normalized channels, billing/shipping addresses, interaction timelines with follow-ups, duplicate merging, purpose-scoped GDPR consent ledgers, automated retention policies, and multi-platform CSV/JSON/vCard 4.0 exchange from **Setup -> Contacts**.
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-overview-light.png"
+  darkSrc="/images/contacts/contacts-overview-dark.png"
+  alt="Setup Contacts Overview dashboard showing directory KPIs, recent contacts, upcoming follow-ups, and sidebar navigation across Directory and Manage groups"
+  caption="Setup -> Contacts centralizes people, organizations, interaction follow-ups, duplicate clusters, roles, tags, and privacy settings."
+/>
+
+## What You Can Build With Contacts
+
+<CardGrid>
+  <Card title="Shared Directory & Pivot Memberships" icon="comment-alt">
+    Store normalized People (`ContactEntry`) and Organizations (`OrganizationEntry`) with many-to-many pivot memberships, parent company hierarchies, roles, and canonical segmentation tags.
+  </Card>
+  <Card title="Channels, Address Books & Timelines" icon="document">
+    Track multiple phone/email/messaging channels with automatic E.164 normalization, billing/shipping default addresses, and chronological interaction notes with scheduled staff follow-ups.
+  </Card>
+  <Card title="Deduplication, Merging & GDPR" icon="approve-check-circle">
+    Detect exact, secondary-channel, and fuzzy duplicate clusters, merge records atomically with `contactsParticipant` UUID repointing, track purpose-scoped consents, and run UUID-preserving GDPR erasure.
+  </Card>
+  <Card title="Multi-Platform Exchange & Relations" icon="rocket">
+    Import and export CSV, JSON, and vCard 4.0 across 5 built-in profiles (`contacts`, `google`, `microsoft`, `apple`, `zoho`), attach composable `@fieldset:contacts-*` profiles to Users/Pages, and expose `/api/v1/contacts/*`.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Typed enums, readonly settings, and `EntryItem` subclasses. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; zero overhead on unrelated requests. |
+| Required Modules | `Inertia`, `React`, `Entries` | Backed by 13 `Entries` blueprints with zero custom SQL tables. |
+| Companion Module | `ProcessContacts` | Installed automatically at **Setup -> Contacts**. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every CSV, vCard 4.0, PHP workflow, and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) yacht charter directory in `site/modules/Contacts/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Contacts?', href: '/contacts/why-contacts/', description: 'Compare Contacts against storing CRM data in ProcessWire pages or scattered tables.' },
+    { title: 'Installation & Requirements', href: '/contacts/installation/', description: 'Install Contacts via Composer or ProcessWire Admin and verify with contacts:doctor.' },
+    { title: '5-Minute Quickstart', href: '/contacts/quickstart/', description: 'Set up Aegean Voyages organizations, brokers, addresses, consent, and follow-ups.' },
+  ]}
+/>

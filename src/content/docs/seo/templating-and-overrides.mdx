@@ -1,0 +1,133 @@
+---
+title: Templating & Overrides
+description: Render metadata, Open Graph, JSON-LD, and analytics scripts in ProcessWire templates, apply fluent request overrides, and inspect SeoBag containers.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+In ProcessWire templates (`site/templates/*.php`), `Seo` is available directly via `$seo` (or `wire()->seo`). All rendering and fluent override methods accept either a `Page` or an `Entries` `EntryItem`.
+
+## Standard Layout Integration
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+/** @var Page $page */
+/** @var Seo $seo */
+$seo = wire()->seo;
+?>
+<!doctype html>
+<html lang="en">
+<head>
+	<meta charset="utf-8">
+	<?= $seo->render($page) ?>
+</head>
+<body>
+	<?= $seo->renderBodyOpen($page) ?>
+	<main><!-- Page content --></main>
+	<?= $seo->renderBodyClose($page) ?>
+</body>
+</html>
+```
+
+### Rendering Head Scripts Separately
+
+If your layout places `<head>` analytics scripts in a different partial than meta tags, pass `includeHeadScripts: false` to avoid emitting scripts twice:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+echo $seo->render($page, includeHeadScripts: false);
+// Later in <head>:
+echo $seo->renderScripts('head', $page);
+```
+
+## Request-Scoped Fluent Overrides
+
+Call fluent setters **before** `$seo->render($page)` to adjust metadata dynamically for virtual routes, paginated listings, search results, or detail views:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+use Totoglu\Seo\Schema\MissingOfferPolicy;
+
+/** @var Page $page */
+/** @var Pages $pages */
+/** @var Seo $seo */
+$seo = wire()->seo;
+
+$yachts = $pages->find('template=yacht, sort=sort, limit=24');
+
+$seo->setTitle('2026 Private Yacht Fleet | Aegean Voyages')
+	->setDescription('Browse 24 crewed Turkish gulets and catamarans available for weekly charter from Gocek and Bodrum.')
+	->setCanonical($page->httpUrl)
+	->setRobots(noIndex: false, noFollow: false)
+	->setImage('https://aegeanvoyages.example/site/assets/files/1024/fleet-og.jpg')
+	->setSchemaMode('list')
+	->setSchemaItems($yachts)
+	->setSchemaMeta(['region' => 'Aegean'])
+	->setMissingOfferPolicy(MissingOfferPolicy::Fallback)
+	->jsonLd()
+	->add([
+		'@type' => 'TouristTrip',
+		'name' => 'Gocek 12 Islands 7-Day Voyage',
+	]);
+
+echo $seo->render($page);
+```
+
+## Inspecting `SeoBag` and `toArray()`
+
+When rendering an Inertia/React frontend or custom JSON response, call `$seo->resolve($page)` or `$seo->toArray($page)`:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$bag = $seo->resolve($page);
+
+// Access individual containers
+$resolvedTitle = $bag->meta()->getTitle();
+$ogImage = $bag->social()->getImageUrl();
+$graphNodes = $bag->jsonLd()->graph();
+$diagnostics = $bag->schemaDiagnostics();
+
+// Or serialize everything to an associative array
+$payload = $seo->toArray($page);
+```
+
+## Multi-Language Templates (`LanguageSupport`)
+
+When `LanguageSupport` and `LanguageSupportPageNames` are active, `SeoResolver` automatically resolves:
+
+- Localized `meta_title`, `meta_description`, `og_title`, `og_description`, and `site_name` for the active `$user->language` (with `inheritLanguage` fallback).
+- Canonical URLs normalized with `canonical_base_url` and `trailing_slash_policy`.
+- `<link rel="alternate" hreflang="...">` tags for every active guest-viewable language plus `x-default`.
+- `og:locale` and `og:locale:alternate` tags derived from each language's BCP-47 code.
+
+<Aside type="caution" title="Always Apply Overrides Before render()">
+  Fluent setters (`setTitle()`, `setDescription()`, `setSchemaItems()`, `jsonLd()->add()`) affect only subsequent `resolve()` / `render()` calls on the current request. Calling them after `$seo->render($page)` has no effect on already-emitted HTML.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Ecosystem Integrations', href: '/seo/integrations/', description: 'Connect Seo with Ai, Currency, Headless, Media, and pull-discovery hooks.' },
+    { title: 'PHP API, Hooks & CLI', href: '/seo/api-hooks-and-cli/', description: 'Hook into Seo::resolve, Seo::render, and Seo::resolveBlueprint.' },
+  ]}
+/>

@@ -1,0 +1,89 @@
+---
+title: The Admin Workspace
+description: Tour all 8 sections of Setup -> Contacts, manage Roles and Tags taxonomies, use ContactActionBar and TimelineFeed islands, and configure all 9 ContactsSettings fields.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessContacts` mounts a categorized React workspace at **Setup -> Contacts** (`Contacts/Workspace`, `Contacts/Duplicates`, and `Entries/RecordEditor`).
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-overview-light.png"
+  darkSrc="/images/contacts/contacts-overview-dark.png"
+  alt="Setup Contacts Overview dashboard showing total Contacts, Organizations, Notes, Duplicates cards, Recent Contacts table, and Recent Notes"
+  caption="The Overview dashboard summarizes directory totals, portal-linked and opt-in counts, open follow-ups, recent contacts, and recent notes."
+/>
+
+## Sidebar Navigation & Routes
+
+| Group | View | Route | Required Permission |
+| --- | --- | --- | --- |
+| **Directory** | **Overview** | `Setup -> Contacts` (`./`) | `contacts-view` |
+| **Directory** | **Contacts** | `./contacts/` | `contacts-view` (`contacts-manage` to edit) |
+| **Directory** | **Organizations** | `./organizations/` | `contacts-view` (`contacts-manage` to edit) |
+| **Directory** | **Notes** | `./notes/` | `contacts-view` (`contacts-manage` to edit) |
+| **Manage** | **Duplicates** | `./duplicates/` | `contacts-admin` |
+| **Manage** | **Roles** | `./roles/` | `contacts-admin` |
+| **Manage** | **Tags** | `./tags/` | `contacts-admin` |
+| **Manage** | **Settings** | `./settings/` | `contacts-admin` |
+
+Inside every Contact and Organization editor (`./edit/`), `ContactsEditorExtensions` mounts two specialized islands alongside `EntryEditorTabs` (Info, Revisions, Referenced By, Danger Zone Delete):
+
+- **`Contacts/ContactActionBar` (`headerActions` slot)**: Quick actions to export a vCard, download a GDPR privacy bundle (`?privacy=1`), invite the contact to the customer portal (`./invite-portal/` when `Account` is installed), or anonymize the contact.
+- **`Contacts/TimelineFeed` (`afterForm` slot)**: Unified chronological feed combining native `contacts-notes` with external module events returned by `Contacts::collectTimelineItems`.
+
+## Roles (`contacts-roles`) & Tags (`contacts-tags`)
+
+Open **Setup -> Contacts -> Roles** to manage vertical directory roles (such as `client`, `broker`, `agency`, `owner`, `captain`, `crew`, `lead`, `supplier`, `vip`) scoped to Contacts Only or Contacts & Organizations.
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-roles-light.png"
+  darkSrc="/images/contacts/contacts-roles-dark.png"
+  alt="Setup Contacts Roles table showing Client, Broker, Agency, Yacht Owner, Captain, Yacht Crew, Lead, Partner, Supplier, and VIP roles with unique codes and scope"
+  caption="Roles classify contacts and organizations by business relationship and can filter React relation pickers across modules."
+/>
+
+Open **Setup -> Contacts -> Tags** to manage canonical segmentation tags with color swatches. Tags map bidirectionally to platform groups/labels/categories during CSV and vCard imports and exports.
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-tags-light.png"
+  darkSrc="/images/contacts/contacts-tags-dark.png"
+  alt="Setup Contacts Tags table showing canonical tags with Scope, Color swatch, Status, Export, and New Tag controls"
+  caption="Tags power directory filtering, CLI exports (--tag=vip), and two-way syncing with Google, Microsoft, Apple, and Zoho contact groups."
+/>
+
+## Global Settings (`contacts-settings`)
+
+Open **Setup -> Contacts -> Settings** (requires `contacts-admin`) to configure all 9 `ContactsSettings` fields across two tabs (`General` and `Privacy & Sync`, with `revisions: 10`):
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-settings-light.png"
+  darkSrc="/images/contacts/contacts-settings-dark.png"
+  alt="Setup Contacts Settings screen displaying General tab with Default Country TR, Default Currency EUR, Default Language en, and Duplicate Matching strategy"
+  caption="Global Settings defines phone normalization defaults, currency/language fallbacks, duplicate matching rules, sync toggles, and retention days."
+/>
+
+| Tab | Field Key | Default | Purpose |
+| --- | --- | --- | --- |
+| **General** | `default_country_code` | `US` | Fallback ISO country code used to normalize local phone numbers into E.164. |
+| **General** | `default_currency` | `EUR` | Default currency preselected on newly created organizations (hydrated from `Currency` when installed). |
+| **General** | `default_language` | `en` | Fallback preferred language for contacts without an explicit locale. |
+| **General** | `dedupe_strategy` | `email_then_phone` | `email_then_phone` (email first, E.164 phone fallback) or `email_only`. |
+| **Privacy & Sync** | `forms_auto_capture` | `1` | Automatically upsert contacts and log timeline notes from valid `Forms` submissions. |
+| **Privacy & Sync** | `account_sync_enabled` | `1` | Keep contact profiles synced with `Account` registrations and profile updates. |
+| **Privacy & Sync** | `account_anonymize_on_delete` | `0` | Anonymize (rather than simply unlink) a contact when its linked ProcessWire/Account user is deleted. |
+| **Privacy & Sync** | `forward_headless_webhooks` | `1` | Dispatch `contacts.contact.*` and `contacts.organization.*` lifecycle events to `Headless` webhooks. |
+| **Privacy & Sync** | `retention_days` | `0` (disabled) | Inactivity window in days used by `ContactRetentionService` and the daily `ContactsRetentionTask`. |
+
+<Aside type="tip" title="Quick Jump Across Contacts">
+  Press `Cmd/Ctrl+K` anywhere in **Setup -> Contacts** to search people, organizations, or jump directly to Duplicates, Roles, Tags, or Settings.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Contacts & Organizations', href: '/contacts/contacts-and-organizations/', description: 'Work with the 7-tab editors, pivot memberships, and lookup/upsert API.' },
+    { title: 'Channels, Addresses & Timeline', href: '/contacts/channels-addresses-and-timeline/', description: 'Manage communication channels, billing/shipping addresses, and follow-up notes.' },
+  ]}
+/>

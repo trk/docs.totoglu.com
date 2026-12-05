@@ -1,0 +1,73 @@
+---
+title: Core Concepts & Architecture
+description: Understand Blocks' layered architecture, zero custom SQL tables, 5 hidden governance blueprints, 2 engine primitives, and canonical project file paths.
+---
+
+import { Aside, FileTree } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Blocks` sits in the `Entries`-dependent domain layer directly above `Inertia`, `React`, and `Entries`. It ships **zero custom SQL tables** and **zero built-in content blocks**: every layout and content block lives in your project's `./site/blocks/*.yaml` directory or in a lazy module block pack (`'blocksPack' => true`).
+
+```mermaid
+flowchart TD
+    INERTIA["Inertia (Protocol Layer)"] --> REACT["React (AppShell, SchemaForm, DataViewport)"]
+    REACT --> ENTRIES["Entries (Blueprints, EntryRepository, IndexManager)"]
+    ENTRIES --> BLOCKS["Blocks ($wire->blocks, BlockOntology, BlockTreeResolver)"]
+    BLOCKS --> WORKSPACE["ProcessBlocks (Setup > Blocks)"]
+    BLOCKS --> STUDIO["InputfieldBlocks (3-Zone Visual Studio)"]
+    BLOCKS --> RUNTIME["Dual Runtime (React/Inertia, PhpBlockRenderer, Headless)"]
+    BLOCKS -. Optional Boot .-> INTEGRATIONS["Sibling Integrations (Ai, Navigation, Forms, Seo, Media, Vite, Headless)"]
+```
+
+## Five Hidden Governance Blueprints (`BlocksBlueprints`)
+
+All governance records are stored as hidden `Entries` collections enforcing `permission: blocks-admin` and `sluggable: false` (using explicit `handle` keys):
+
+| Blueprint | Revisions | Role |
+|---|---|---|
+| `blocks-layouts` | `15` | Stores **Template**, **Page**, **Global**, and **Panel** Layouts with `blocks_page_slot`, header/footer bindings, and allowlists. |
+| `blocks-reusable` | `15` | Stores centrally governed **Reusable Blocks** with cycle validation, delete usage guards, and optional `allow_overrides`. |
+| `blocks-presets` | `15` | Stores visual **Block Presets** bound to a `target_block` (`snapshot` or centrally synced `linked` overlay). |
+| `blocks-defaults` | `0` | Stores `1:1` project-wide **Block Defaults** per `target_block` cached in `WireCache` (`Blocks.DefaultsMap`). |
+| `blocks-categories` | `0` | Stores managed Category taxonomy (`title`, `handle`, `icon`, `sort`) organizing Block Types, Reusables, and Presets. |
+
+## Engine Primitives & Root Fieldset
+
+`BlocksBlueprints` also registers two system primitives and one root embedded fieldset:
+
+- **`blocks_page_slot` (`role: slot`):** Marks where a page's own `blocks` stream injects inside a Template or Page Layout (`closesScope: true`, `slotTargetField: target_field`).
+- **`blocks_reusable_ref` (`role: reference`):** Locked reference pointer (`isLockedRef: true`) embedded on pages or layouts pointing to a `blocks-reusable` entry.
+- **`blocks` (`FieldtypeBlocks` / `BlocksField`):** Root embedded block container attached to ProcessWire templates (locks `bindingMode` to `'embedded'` and rejects Managed Table bindings). Plain `Entries` `type: blocks` collections stay on the lean core `InputfieldEntriesBlocks` editor.
+
+## Canonical Project File Paths
+
+Keep `Blocks` blueprints separate from `site/entries/blocks/`:
+
+<FileTree>
+- site/
+  - blocks/
+    - _tokens.yaml
+    - fieldsets/
+      - content_heading.yaml
+      - settings_surface.yaml
+    - feature_banner.yaml
+  - templates/
+    - blocks/
+      - feature_banner.php
+    - assets/
+      - js/
+        - blocks/
+          - BlockRenderer.tsx
+          - FeatureBannerBlock.tsx
+</FileTree>
+
+<Aside type="caution" title="Always Resolve Through $blocks">
+  Always render or serialize blocks via `$blocks->forPage($page)`, `$blocks->toInertiaProps($page)`, or `$blocks->renderPage($page)` rather than reading raw `$page->blocks`. Going through `$blocks` ensures Layouts, Reusables, Presets, Dynamic/Smart Content, visibility guards, and `BlockCacheManager` tags execute consistently.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Installation & Requirements', description: 'Install trk/processwire-blocks and attach FieldtypeBlocks.', href: '/blocks/installation/' },
+    { title: 'Authoring Block Blueprints, Tokens & Packs', description: 'Design custom blocks, ontology rules, and _tokens.yaml.', href: '/blocks/authoring-blueprints/' },
+  ]}
+/>

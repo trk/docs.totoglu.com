@@ -1,0 +1,184 @@
+---
+title: Blocks & Reusable Fieldsets
+description: Build nested repeatable content blocks with InputfieldEntriesBlocks and share reusable field groups with @fieldset imports, prefixes, sections, and tabs.
+---
+
+import { Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Blocks and Fieldsets solve two different reuse problems:
+- **Blocks** are repeatable child items that editors add, reorder, duplicate, and nest inside a record (such as itinerary days, phone numbers, or pricing tiers).
+- **Fieldsets** are reusable groups of field definitions expanded directly into a blueprint (such as SEO metadata or contact details).
+
+## Defining and using Blocks
+
+Create a block blueprint in `site/entries/blocks/`:
+
+```yaml title="site/entries/blocks/itinerary_day.yaml"
+title: Itinerary Day
+kind: block
+icon: map-pin
+summaryFormat: "Day {day_number}: {headline}"
+
+fields:
+  day_number:
+    type: integer
+    label: Day #
+    required: true
+    min: 1
+    index: true
+    columnWidth: 25
+
+  headline:
+    type: text
+    label: Route Headline
+    required: true
+    index: true
+    columnWidth: 75
+
+  overnight:
+    type: toggle
+    label: Overnight Anchor
+    index: true
+
+  description:
+    type: richtext
+    label: Daily Overview
+```
+
+Reference one or more blocks inside any Single, Collection, or Page-embedded blueprint using `type: blocks`:
+
+```yaml title="site/entries/collections/routes.yaml"
+fields:
+  itinerary:
+    type: blocks
+    label: Day-by-Day Itinerary
+    allowedBlocks: [itinerary_day]
+    viewMode: blocks       # 'blocks' (collapsible list), 'cards' (grid), or 'table' (compact rows)
+    cardColumns: 2         # 1..4 columns when viewMode: cards
+    initState: first       # 'collapsed' (default), 'open', or 'first'
+    accordion: true        # Expanding one block collapses its siblings
+    lazyLoad: true         # Defers rendering collapsed block bodies until opened
+    minItems: 1
+    maxItems: 14
+    addLabel: Add Itinerary Day
+```
+
+Editors get drag-and-drop sorting, undo/redo history, live `summaryFormat` headers, and cross-entry copy/paste via the built-in block clipboard.
+
+<Screenshot
+  lightSrc="/images/entries/record-editor-light.png"
+  darkSrc="/images/entries/record-editor-dark.png"
+  alt="Voyage Routes record editor for Gocek 12 Islands Classic showing Departure Port picker and Day-by-Day Itinerary blocks"
+  caption="Editing Gocek 12 Islands Classic in Voyage Routes with Departure Port selection and repeatable Itinerary Day blocks."
+/>
+
+## Creating, reading, and querying nested blocks in PHP
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$entries = wire()->entries;
+
+// Add child blocks programmatically
+$route = $entries->create('routes', ['title' => 'Gocek 12 Islands Classic']);
+$day1 = $entries->create('itinerary_day', [
+	'day_number' => 1,
+	'headline' => 'Gocek Marina to Yassica Islands',
+	'overnight' => true,
+]);
+$route->addChild('itinerary', $day1);
+$entries->save($route);
+
+// Query collections by nested block subfields (same-row @ correlation)
+$overnightRoutes = $entries->find(
+	'type=routes, status=published, @itinerary.headline%=Gocek, @itinerary.overnight=1, itinerary.count>=1'
+);
+
+foreach ($overnightRoutes->of(true) as $item) {
+	foreach ($item->getChildren('itinerary') as $day) {
+		$num = (int) $day->get('day_number');
+		$headline = $sanitizer->entities((string) $day->get('headline'));
+		echo "<h3>Day {$num}: {$headline}</h3>";
+	}
+}
+```
+
+## Reusable Fieldsets (`@fieldset:*`), Sections, and Tabs
+
+Define a fieldset once in `site/entries/fieldsets/seo.yaml`:
+
+```yaml title="site/entries/fieldsets/seo.yaml"
+title: SEO Metadata
+kind: fieldset
+
+fields:
+  meta_title:
+    type: text
+    label: Meta Title
+    useLanguages: true
+    inheritLanguage: true
+  meta_description:
+    type: textarea
+    label: Meta Description
+    useLanguages: true
+    inheritLanguage: true
+```
+
+Entries supports three import styles depending on whether you need key prefixing or visual grouping:
+
+<Tabs>
+  <TabItem label="Direct Shorthand">
+    ```yaml
+    fields:
+      seo: '@fieldset:seo'
+      # Expands to: meta_title, meta_description
+    ```
+  </TabItem>
+  <TabItem label="Auto-Prefixed Shorthand">
+    ```yaml
+    fields:
+      social: '@fieldset:_seo'
+      # Leading underscore prefixes keys with the field name:
+      # social_meta_title, social_meta_description
+    ```
+  </TabItem>
+  <TabItem label="Section or Tab Wrapper">
+    ```yaml
+    fields:
+      seo_tab:
+        type: tab
+        label: SEO
+        children:
+          seo_group:
+            type: section
+            label: Search Metadata
+            import: seo
+            prefix: 'seo_'
+    ```
+  </TabItem>
+</Tabs>
+
+<Aside type="tip">
+  You can attach any reusable fieldset directly to a ProcessWire page template from the CLI with `php vendor/bin/wire entries:attach-fieldset --blueprint=seo --template=page --field=seo --dry-run --json`.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'Pivot References & Dynamic Schemas',
+      description: 'Store extra attributes on each referenced item with @target bindings.',
+      href: '/entries/pivot-references/',
+    },
+    {
+      title: 'Views: Table, Cards, Kanban & Calendar',
+      description: 'Configure visual collection layouts, saved views, and inline editing.',
+      href: '/entries/views-and-layouts/',
+    },
+  ]}
+/>

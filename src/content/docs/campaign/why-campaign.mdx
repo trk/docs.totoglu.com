@@ -1,0 +1,28 @@
+---
+title: Why Campaign?
+description: Compare external SaaS newsletter tools with self-hosted ProcessWire email marketing built directly on Contacts, Entries, Blocks, Forms, and Account.
+---
+
+import NextSteps from '../../../components/NextSteps.astro';
+
+Connecting ProcessWire sites to third-party email marketing platforms usually requires brittle contact sync scripts, duplicate user databases, per-subscriber pricing tiers, and separate template builders.
+
+`Campaign` keeps your subscriber ledger, segmentation rules, email authoring, compliance state, and analytics inside ProcessWire while letting you send through any `WireMail` or transactional ESP transport.
+
+## Comparing External SaaS Tools vs `trk/processwire-campaign`
+
+| Capability | External SaaS Email Platform | `trk/processwire-campaign` |
+|---|---|---|
+| **Subscriber Data Ownership** | Synced copy hosted by a third party | Single source of truth inside ProcessWire `Contacts` with bidirectional merge, export, and GDPR anonymization |
+| **Pricing & Scaling** | Escalating monthly per-contact tiers | Pay only your SMTP/API transport cost (Amazon SES, Postmark, Mailgun, SendGrid, Resend, Brevo, MailerSend) |
+| **Template Authoring** | Proprietary drag-and-drop builder only | Four modes: Rich Text + Brand Layout, confined PHP templates, modular `Blocks` layouts, or Raw HTML |
+| **Segmentation** | Requires syncing custom fields externally | Live `SegmentEvaluator` queries `Contacts` fields, tags, roles, list subscriptions, and campaign engagement natively |
+| **Compliance & Privacy** | Third-party tracking pixels by default | Built-in Double Opt-In, RFC 8058 One-Click Unsubscribe, anonymous tracking mode, and `campaign:anonymize` |
+| **Database Portability** | Vendor lock-in | Portable `Entries` Managed SQL Tables across MySQL/MariaDB, SQLite, and PostgreSQL with `schema_only` site-profile export |
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts & Data Model', description: 'Explore the 7 blueprints, 5 Managed SQL Tables, and inheritance hierarchy.', href: '/campaign/concepts/' },
+    { title: 'Installation & Quickstart', description: 'Install Campaign and seed demo records in minutes.', href: '/campaign/getting-started/' },
+  ]}
+/>

@@ -1,0 +1,72 @@
+---
+title: Installation & Requirements
+description: Install ProcessWire Account via Composer or the Modules manager, verify dependencies, and optionally scaffold user-template profiles.
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Prerequisites
+
+- **PHP 8.4+** with `openssl` and `sodium` extensions enabled.
+- **ProcessWire 3.0.271+** with `Inertia`, `React`, and `Entries` installed and active.
+- **HTTPS** in production (required by browsers for WebAuthn Passkeys, `Secure` session cookies, and OAuth callbacks).
+
+## Install the Module
+
+<Tabs>
+  <TabItem label="Composer">
+    ```bash
+    composer require trk/processwire-account
+    php vendor/bin/wire module:install Account --json
+    ```
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Log in as a superuser and navigate to **Modules -> New**.
+    2. Use **Add Module from Directory** (enter `Account`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    3. Click **Modules -> Refresh**, locate **Account** under the **Site** tab, and click **Install**. ProcessWire automatically installs `ProcessAccount` under **Setup -> Account**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Download and extract the release directory into `site/modules/Account/`.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`).
+    3. Click **Install** next to **Account** under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+During installation, Account automatically provisions its 9 internal `Entries` blueprints, creates the 3 managed SQL tables (`entries_tbl_account_deliveries`, `entries_tbl_account_inbox`, `entries_tbl_account_saved_items`), seeds the 12 starter notification templates, and creates the `account-admin` permission.
+
+## Verify Your Setup
+
+Run the built-in diagnostic command to confirm blueprints, managed tables, routes, and starter templates are healthy:
+
+```bash
+php vendor/bin/wire account:doctor --json
+```
+
+## Optional: Switch to User-Template Profiles
+
+By default, Account stores member profiles in the `account-profiles` Entries collection without touching the core `user` template. If your project prefers storing profile fields directly on ProcessWire `User` pages, run the explicit opt-in scaffolder:
+
+```bash
+# Preview the field attachment without modifying the user template
+php vendor/bin/wire account:scaffold:user --allow-user-template --dry-run --json
+
+# Attach @fieldset:account-profile to the user template and activate user-template mode
+php vendor/bin/wire account:scaffold:user --allow-user-template --activate --json
+```
+
+<Aside type="note" title="Optional Background Queue & Scheduler">
+  For high-volume transactional notifications and daily log pruning, ensure `trk/processwire-console` queue workers (`SendNotificationQueue`) and the scheduler (`AccountPruneTask` at `03:30` daily) are active on your server.
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/account/quickstart/', description: 'Walk through the Aegean Voyages member portal setup from start to finish.' },
+    { title: 'The Admin Workspace', href: '/account/admin-workspace/', description: 'Tour Setup -> Account across Overview, Members, Sessions, Templates, Deliveries, Audit, and Settings.' },
+  ]}
+/>

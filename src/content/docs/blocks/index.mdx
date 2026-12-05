@@ -1,0 +1,47 @@
+---
+title: Introduction
+description: Structured page and layout block engine for ProcessWire 3 with a full-screen 3-Zone Visual Studio, Template/Page/Global/Panel Layouts, Reusable Blocks, Presets, Block Defaults, Dynamic Content, and tag-indexed caching.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Blocks** (`trk/processwire-blocks`) is a structured page and layout composition engine for ProcessWire 3 (`$this->wire()->blocks`). It pairs declarative YAML block blueprints in `site/blocks/` with a full-screen **3-Zone Visual Studio** (`Layers Tree`, focused `Inspector`, and responsive `Desktop` / `Tablet` / `Mobile` live preview), rendering consistently across React 19 / Inertia v3, native PHP templates, and headless JSON endpoints with zero custom SQL tables.
+
+<Screenshot
+  lightSrc="/images/blocks/blocks-visual-studio-light.png"
+  darkSrc="/images/blocks/blocks-visual-studio-dark.png"
+  alt="ProcessWire Blocks 3-Zone Visual Studio showing Layers Tree, focused Inspector, and responsive Live Preview canvas"
+  caption="The full-screen 3-Zone Visual Studio combines a WAI-ARIA Layers Tree, focused Inspector, and zero-DB-write responsive Live Preview."
+/>
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="Four Scoped Layout Systems" icon="laptop">
+    Govern page shells with Template Layouts (`1:1` per template), Page Layouts (direct or rule-based), Global Layouts (`header` and `footer` regions), and Panel Layouts (mega-menus, modals, drawers, sidebars).
+  </Card>
+  <Card title="Reusable Blocks, Presets & Defaults" icon="puzzle">
+    Author centrally governed Reusable Blocks with optional per-page Content Overrides, apply `Snapshot` or synced `Linked` Presets, and configure `1:1` project-wide Block Defaults.
+  </Card>
+  <Card title="Dynamic, Smart & Dependent Blocks" icon="setting">
+    Bind single blocks or repeating item templates to ProcessWire Pages and Entries via type-safe field mapping, signed `/_blocks/smart` pagination, and output-based `_blocks_depends_on` pruning.
+  </Card>
+  <Card title="Dual-Runtime & Tag-Indexed Caching" icon="rocket">
+    Deliver the exact same block tree through React 19 / Inertia v3 (`OnceProp` shared regions), native PHP templates (`PhpBlockRenderer` + keyed per-block assets), and Headless JSON with surgical `BlockCacheManager` tags.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  Installing `Blocks` creates the `blocks` and `blocks-admin` permissions, installs `ProcessBlocks` (**Setup > Blocks**), `FieldtypeBlocks` (`BlocksField`), and `InputfieldBlocks`, and registers the **Blocks** workspace inside `React`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Blocks?', description: 'Compare hardcoded templates and Repeaters with governed block composition.', href: '/blocks/why-blocks/' },
+    { title: 'Core Concepts & Architecture', description: 'Explore the 5 governance blueprints, 2 engine primitives, and layered architecture.', href: '/blocks/core-concepts/' },
+    { title: 'Installation & Requirements', description: 'Install trk/processwire-blocks and verify with blocks:doctor.', href: '/blocks/installation/' },
+    { title: '5-Minute Quickstart', description: 'Author a custom block blueprint and render it in React and native PHP.', href: '/blocks/quickstart/' },
+  ]}
+/>

@@ -1,0 +1,73 @@
+---
+title: 5-Minute Quickstart
+description: Issue a scoped whk_ Personal Access Token, query ProcessWire pages and entries over REST, expose a custom yacht ResourceBlueprint, and fetch OpenAPI 3.1 schemas in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart configures the **Aegean Voyages** (`aegeanvoyages.example`) REST API using the files in `site/modules/Headless/examples/real-world/`.
+
+## Connect Your First Headless Client
+
+<Steps>
+1. **Issue a scoped Personal Access Token (`whk_*`) via CLI (or Setup -> Headless):**
+
+   ```bash
+   php vendor/bin/wire headless:key:create "Aegean Frontend Storefront" \
+     --scopes=pages:read,entries:read \
+     --rate-limit=240 \
+     --json
+   ```
+
+   Copy the one-time `whk_...` plaintext secret returned in the output (only its hash is stored in `headless-keys`).
+
+2. **Query ProcessWire Pages & Entries Over REST:**
+
+   ```bash
+   curl -H "X-Api-Key: whk_your_token_here" \
+     "https://aegeanvoyages.example/api/v1/pages?template=yacht&limit=12&fields=id,title,home_port,weekly_rate_eur"
+   ```
+
+3. **Download Live OpenAPI 3.1 & TypeScript `.d.ts` Contracts:**
+
+   ```bash
+   curl "https://aegeanvoyages.example/api/v1/schema/openapi.json" -o openapi.json
+   curl "https://aegeanvoyages.example/api/v1/schema/typescript" -o src/types/processwire.d.ts
+   ```
+
+4. **Expose a Declarative `ResourceBlueprint` in `site/ready.php`:**
+
+   ```php
+   use Totoglu\Headless\Auth\AuthMode;
+   use Totoglu\Headless\Resource\ResourceBlueprint;
+
+   $wire->addHookAfter('Headless::registerProviders', static function (HookEvent $event): void {
+   	/** @var Headless $headless */
+   	$headless = $event->object;
+
+   	$headless->expose(new ResourceBlueprint(
+   		name: 'yachts',
+   		selector: 'template=yacht, sort=title',
+   		fields: ['id', 'name', 'title', 'home_port', 'cabins', 'weekly_rate_eur'],
+   		filterable: ['home_port', 'cabins'],
+   		searchable: ['title', 'summary'],
+   		readAuth: [AuthMode::Public],
+   		cacheTtl: 120
+   	));
+   });
+   ```
+
+   Your resource is immediately live at `GET /api/v1/resources/yachts?filter[home_port][eq]=gocek`.
+</Steps>
+
+<Aside type="tip" title="Inspect Everything Visually">
+  Open **Setup -> Headless -> Providers & Routes** to see all active providers (built-in + sibling modules) and click **Schemas** to preview live OpenAPI 3.1 and TypeScript definitions directly in the browser.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/headless/admin-workspace/', description: 'Tour Setup -> Headless and its 4 hidden Entries blueprints.' },
+    { title: 'Authentication & Tokens', href: '/headless/authentication-and-tokens/', description: 'Configure API keys, JWT + refresh token rotation, HMAC signatures, and preview tokens.' },
+  ]}
+/>

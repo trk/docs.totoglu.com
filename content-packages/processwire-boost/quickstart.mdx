@@ -1,0 +1,58 @@
+---
+title: 5-Minute Quickstart
+description: Set up ProcessWire Boost, generate .agents/map.json, validate module skills, and verify the live JSON-RPC MCP server in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+<Steps>
+1. **Install and run `boost:install`:**
+
+   ```bash
+   composer require --dev trk/processwire-boost
+   php vendor/bin/wire boost:install --guidelines --skills --mcp --modules --agents=Antigravity,Cursor,ClaudeCode --json
+   ```
+
+   Boost writes your saved configuration to `.agents/boost.json`, generates the live schema snapshot in `.agents/map.json`, copies core and module `pw-*` skills into `.agents/skills/`, and configures MCP server entries for each selected agent.
+
+2. **Inspect your validation report:**
+
+   ```bash
+   php vendor/bin/wire boost:validate --json
+   ```
+
+   Expected JSON output:
+
+   ```json
+   {
+     "ok": true,
+     "checkedModules": 23,
+     "errors": [],
+     "warnings": []
+   }
+   ```
+
+3. **Keep schemas and skills fresh after migrations:**
+
+   ```bash
+   php vendor/bin/wire boost:update --json
+   ```
+
+4. **Start the MCP server (normally launched automatically by your coding agent):**
+
+   ```bash
+   php vendor/bin/wire boost:mcp
+   ```
+</Steps>
+
+<Aside type="tip" title="Manage Boost From Setup -> Console">
+  If you also install the optional [`WireConsole`](/wire-console/) module, the **Boost & MCP** tab under **Setup -> Console** lets you inspect installed agents, sync Boost, and test read-only MCP tools directly in the browser.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'MCP Server & 28 Tools', href: '/processwire-boost/mcp-server-and-tools/', description: 'Inspect all 28 MCP JSON-RPC tools and security guardrails.' },
+    { title: 'Module Authors, CLI & Troubleshooting', href: '/processwire-boost/module-authors-and-cli/', description: 'Bundle .agents/skills/ and FieldSchemaExtender in your own modules.' },
+  ]}
+/>

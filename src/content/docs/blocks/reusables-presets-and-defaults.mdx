@@ -1,0 +1,74 @@
+---
+title: Reusable Blocks, Presets & Defaults
+description: Govern centrally synced Reusable Blocks with Content Overrides, configure Snapshot and Linked Block Presets, and set 1:1 project-wide Block Defaults.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Blocks` separates **shared content** (Reusable Blocks), **visual design templates** (Block Presets), and **project-wide baseline settings** (Block Defaults) so teams never confuse structural reuse with styling reuse.
+
+## Reusable Blocks (`blocks-reusable`)
+
+Create centrally authored block compositions under **Setup > Blocks > Reusable Blocks** and insert them across pages and layouts as locked `blocks_reusable_ref` pointers:
+
+- **Cycle Prevention (`ReusableCycleValidator`):** Blocks recursive or deeply nested Reusable references beyond `MAX_DEPTH = 8`.
+- **Delete Usage Guard (`ReusableManager::assertCanDelete()`):** Prevents deleting any Reusable Block still referenced by non-trashed Pages, Layouts, or other Reusables, and displays live usage links in `ReusableUsageBanner`.
+- **Detach to Editable Copy (`detachReference()`):** Editors can detach any placed Reusable reference into independent editable blocks (safely cloning attached media files with fresh UUIDs).
+- **Per-Page Content Overrides (`allow_overrides`):** Enable **Allow Overrides** on a Reusable Block so editors can override eligible `Content`-tab fields per placement (`discoverOverridableSlots()` / `sanitizeOverrides()`) while keeping layout and visual settings centrally locked.
+
+<Screenshot
+  lightSrc="/images/blocks/blocks-reusable-light.png"
+  darkSrc="/images/blocks/blocks-reusable-dark.png"
+  alt="Setup Blocks Reusable Blocks list showing table and cards switch, Overrides column, and status badges"
+  caption="Setup > Blocks > Reusable Blocks manages centrally synced sections with usage protection and optional per-page Content Overrides."
+/>
+
+## Block Presets (`blocks-presets`)
+
+Define reusable visual configurations and starter content for any presettable `target_block` under **Setup > Blocks > Presets**:
+
+- **`Snapshot` Mode:** Copies the Preset's `Settings` and starter `Content` onto the block at insertion time (`PresetManager::applySnapshot()`); subsequent edits are completely local.
+- **`Linked` Mode:** Syncs the Preset's visual `Settings` centrally on every render (`PresetManager::resolveEffectiveValues()`) while preserving each page's local `Content`.
+- **Visual Configurator & Live Preview:** The Preset editor embeds `PresetValuesConfigurator` (3-state boolean controls, tab-only grouping, **Visual Settings**, **Starter Content**, and **Advanced JSON**) alongside `PresetLivePreviewPanel` for real-time responsive preview. Revision inspection enforces `PresetManager::canViewRevisions()` to protect restricted fields.
+
+<Screenshot
+  lightSrc="/images/blocks/blocks-presets-light.png"
+  darkSrc="/images/blocks/blocks-presets-dark.png"
+  alt="Setup Blocks Presets list showing Editorial Featured Preset and Catalog Grid Preset bound to target block types"
+  caption="Block Presets package repeatable visual settings and starter content per block type."
+/>
+
+<Screenshot
+  lightSrc="/images/blocks/blocks-preset-editor-light.png"
+  darkSrc="/images/blocks/blocks-preset-editor-dark.png"
+  alt="Block Preset Editor displaying PresetValuesConfigurator Visual Settings, Starter Content, Advanced JSON tabs, and Live Preview panel"
+  caption="The Preset Editor pairs PresetValuesConfigurator with an interactive responsive Live Preview."
+/>
+
+## Project-Wide Block Defaults (`blocks-defaults`)
+
+Configure a `1:1` baseline default record per `target_block` under **Setup > Blocks > Defaults**:
+
+- Cached in `WireCache` (`Blocks.DefaultsMap`) with zero runtime SQL queries.
+- Automatically seeds newly created blocks (`$blocks->createBlock($type)` and editor insertions) with configured `Settings` and eligible `Content` defaults without overwriting explicit values.
+- **One-Shot `apply_to_existing`:** Optionally check **Apply to Existing Blocks** on save to update configured `Settings` and fill only unset/empty `Content` keys across existing non-`linked` blocks in a single database transaction (populated editorial content is never overwritten).
+
+<Screenshot
+  lightSrc="/images/blocks/blocks-defaults-light.png"
+  darkSrc="/images/blocks/blocks-defaults-dark.png"
+  alt="Setup Blocks Defaults table showing 1:1 project-wide Block Defaults per block type"
+  caption="Setup > Blocks > Defaults enforces a 1:1 baseline default configuration per block type."
+/>
+
+<Aside type="tip">
+  Need to turn a carefully styled block on a live page into a Preset or Reusable Block? Open **Visual Studio** and use **Save as Preset** or **Save as Reusable** (`/_blocks/studio-create`).
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Dynamic, Smart Content & Dependencies', description: 'Bind blocks to ProcessWire Pages and Entries with field mapping.', href: '/blocks/dynamic-and-smart-content/' },
+    { title: 'Visibility Rules & Scheduling', description: 'Target blocks by device, role, language, schedule, or page condition.', href: '/blocks/visibility-and-scheduling/' },
+  ]}
+/>

@@ -1,0 +1,184 @@
+---
+title: Pivot References & Dynamic Schemas
+description: Attach per-selection attributes to entry and page references with pivot schemas, @target dynamic bindings, and same-row @ correlation queries.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+When linking records together, a plain reference list is often not enough. For example, a yacht may include several amenities from an `amenities` collection, and each selected amenity needs its own extra metadata: how many units are onboard (`quantity`), where it is placed (`locations`), or a custom editorial note.
+
+**Annotated Pivot References** turn every selected reference into a structured pivot row (`kind = 'pivot'`) that stores both the link to the target (`$row->target()`) and its per-selection fields.
+
+## Defining a pivot reference in YAML
+
+Attach a `pivot:` block to any `type: entry` or `type: page` field (or set `$field->pivotBlueprint` on `FieldtypeEntries` for ProcessWire pages):
+
+```yaml title="site/entries/collections/routes.yaml"
+fields:
+  amenities:
+    type: entry
+    target: amenities
+    multiple: true
+    label: Included Onboard Amenities
+    pivot:
+      display: inline           # 'inline' (picker + detail cards), 'table', or 'cards'
+      groupBy: category         # Target field used to group picker options into filter tabs
+      columns: 3                # 0 = auto-wrap pills; 1..6 = aligned grid
+      searchable: true          # Shows search and "Unselected only" filter toolbar
+      uniqueTarget: true        # Set false to allow selecting the same target multiple times
+      orderMode: manual         # 'manual' (drag sortable) or 'target' (follow target sort)
+      pruneHidden: false        # Set true to clear hidden conditional values on save
+      blueprint: amenity_details # Optional shared fieldset or block blueprint
+      fields:
+        quantity:
+          type: integer
+          label: Quantity
+          min: 1
+          index: true
+          showIf: '@target:has_quantity=1'
+          requiredIf: '@target:requires_quantity=1'
+
+        locations:
+          type: select
+          label: Placement
+          index: true
+          options: '@target:available_options.key:label'
+          multiple: '@target:allow_multiple=1'
+
+        note:
+          type: '@target:custom_input_type'
+          label: Crew Note
+          useLanguages: true
+          showIf: '@target:has_note=1'
+```
+
+<Screenshot
+  lightSrc="/images/entries/pivot-editor-light.png"
+  darkSrc="/images/entries/pivot-editor-dark.png"
+  alt="Included Onboard Amenities pivot picker showing category filter tabs and selected Deck Jacuzzi detail card"
+  caption="Annotated pivot picker on Voyage Routes with category tabs (Comfort & Deck, Water Toys, Connectivity) and dynamic per-item fields."
+/>
+
+## Dynamic `@target:<path>` bindings
+
+Pivot fields can adapt automatically to properties on the selected target `EntryItem` or `Page`:
+
+- **Conditions:** Use `@target:` inside `showIf`, `hideIf`, `requiredIf`, `enableIf`, `disableIf`, and `readOnlyIf` with operators (`=`, `!=`, `<`, `<=`, `>`, `>=`, `*=`, `%=`), truthy checks (`@target:flag`), negations (`!@target:flag`), or dot-paths (`@target:parent.code=CABIN`).
+- **Dynamic options:** Point `options: '@target:available_options.key:label'` at a `keyvalue`, `blocks`, or scalar field on the target record. If a previously selected option is later removed from the target, Entries preserves the stored value and displays a warning badge instead of losing data.
+- **Dynamic properties and field types:** Bind `multiple`, `default`, `min`, `max`, `minLength`, `maxLength`, `prefix`, `suffix`, `placeholder`, `label`, or `type: '@target:<field>'` (allowlisted safe types: `text`, `textarea`, `integer`, `float`, `checkbox`, `toggle`, `select`, `date`, `datetime`, `email`, `url`, `color`).
+
+## Working with pivot rows in PHP
+
+Create, inspect, and eager-load pivot rows cleanly in templates or services:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$entries = wire()->entries;
+$jacuzzi = $entries->findOne('type=amenities, name=jacuzzi');
+$yacht = $entries->findOne('type=yachts, name=ocean-star');
+
+if ($jacuzzi !== null && $yacht !== null) {
+	// Create an annotated pivot row
+	$pivotRow = $entries->createPivotRow($jacuzzi, [
+		'quantity' => 2,
+		'locations' => ['deck'],
+	], 'amenity_details');
+
+	$yacht->addChild('amenities', $pivotRow);
+	$entries->save($yacht);
+}
+
+// Eager-load pivot targets in batch to avoid N+1 queries
+$yachts = $entries->find('type=yachts, status=published, limit=12')->with('amenities.target');
+foreach ($yachts->of(true) as $item) {
+	foreach ($item->getChildren('amenities') as $row) {
+		$target = $row->target();
+		if ($target !== null) {
+			$label = $sanitizer->entities((string) $target->get('title'));
+			$qty = (int) $row->get('quantity');
+			echo "<li>{$label} (x{$qty})</li>";
+		}
+	}
+}
+```
+
+## Same-row correlation queries (`@`, `a@`, `b@`)
+
+A standard selector like `amenities.target.name=jacuzzi, amenities.quantity>=2` matches independently across all rows, so a yacht with 1 Jacuzzi and 2 Jet Skis would match. Prefix correlated clauses with `@` (or named groups `a@` and `b@`) so conditions apply to the exact same pivot row:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$entries = wire()->entries;
+
+// Same-row match: the Jacuzzi row itself must have quantity >= 2
+$doubleJacuzzi = $entries->find(
+	'type=yachts, @amenities.target.name=jacuzzi, @amenities.quantity>=2, limit=20'
+);
+
+// Named groups: require BOTH Jacuzzi (qty=1) AND Jet Ski (qty>=2) on distinct rows
+$multiCriteria = $entries->find(
+	'type=yachts, a@amenities.target.name=jacuzzi, a@amenities.quantity=1, b@amenities.target.name=jet-ski, b@amenities.quantity>=2, limit=20'
+);
+
+// Identical syntax works on ProcessWire pages connected via FieldtypeEntries
+$matchingPages = wire()->pages->find(
+	'template=yacht, @amenities.target.name=jacuzzi, @amenities.quantity>=2, limit=20'
+);
+```
+
+## Customizing pivot fields via PHP hook
+
+Hook `Entries::resolvePivotFields` in `site/ready.php` to reshape pivot fields dynamically based on the selected target:
+
+```php title="site/ready.php"
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$wire->addHookAfter('Entries::resolvePivotFields', function (HookEvent $event): void {
+	$target = $event->arguments(0);
+	$fields = (array) $event->return;
+
+	if ($target !== null && $target->get('category') === 'water_toys') {
+		$fields['requires_license'] = [
+			'type' => 'toggle',
+			'label' => 'Operator License Required',
+		];
+	}
+
+	$event->return = $fields;
+});
+```
+
+<Aside type="note">
+  Pivot rows also work directly on ProcessWire pages when you set `pivotBlueprint` (or inline pivot settings) on a `FieldtypeEntries` reference field.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'Views: Table, Cards, Kanban & Calendar',
+      description: 'Configure collection viewports, saved filter views, and inline editing.',
+      href: '/entries/views-and-layouts/',
+    },
+    {
+      title: 'Connecting Entries to Pages',
+      description: 'Use FieldtypeEntries in Embedded, Reference, Pivot, or Table mode.',
+      href: '/entries/page-connector/',
+    },
+  ]}
+/>

@@ -1,0 +1,104 @@
+---
+title: 5-Minute Quickstart
+description: Launch virtual /auth/* and /account/* portals, invite a member, send a test notification, and wire saved items in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart walks through the **Aegean Voyages** (`aegeanvoyages.example`) charter member portal from `site/modules/Account/examples/real-world/`.
+
+<Steps>
+  1. **Verify the virtual routes are active**
+
+     Open **Setup -> Account -> Settings** and confirm **Frontend Rendering Engine** is set to **Interactive App Views (Default)** (`inertia`), with **Authentication Route Prefix** set to `/auth` and **Account Hub Route Prefix** set to `/account`.
+
+     Visit `/auth/login` in an incognito browser window to confirm the sign-in screen renders with zero custom template files.
+
+  2. **Invite your first member via CLI**
+
+     Issue a single-use invitation link for Claire Beaumont at Riviera Yacht Brokerage:
+
+     ```bash
+     php vendor/bin/wire account:invite claire@riviera-brokerage.example \
+       --role=member \
+       --ttl=86400 \
+       --json
+     ```
+
+     Pass `--dry-run` first to preview the payload or `--no-mail` to print the invitation URL without dispatching email.
+
+  3. **Dispatch a real notification from PHP or CLI**
+
+     Test the built-in `account-activity` template from the terminal:
+
+     ```bash
+     php vendor/bin/wire account:notify-test account-activity \
+       --email=claire@riviera-brokerage.example \
+       --channel=email \
+       --data='{"member_name":"Claire Beaumont","activity":"New passkey enrolled on Safari 18"}' \
+       --sync \
+       --json
+     ```
+
+     Or call `$account->notifications()->send()` inside your application code (see `site/modules/Account/examples/real-world/notifications-and-flow.php`):
+
+     ```php
+     <?php namespace ProcessWire;
+
+     $account = Account::requireInstance($wire);
+
+     $result = $account->notifications()->send('account-activity', [
+         'user' => $user,
+         'email' => $user->email,
+         'data' => [
+             'member_name' => 'Claire Beaumont',
+             'activity' => 'Charter berth confirmed in Gocek Marina',
+             'ip' => $input->ip(),
+         ],
+     ]);
+     ```
+
+  4. **Add a declarative Save / Favorite toggle button**
+
+     Enqueue Account's classic frontend assets and add `data-account-save-toggle` to any yacht card (works for both signed-in members and guests via the signed `account_saved` cookie):
+
+     ```php
+     <?php namespace ProcessWire;
+
+     $account = Account::requireInstance($wire);
+     foreach ($account->getFrontendStyleAssets() as $css) {
+         echo '<link rel="stylesheet" href="' . $sanitizer->entities($css) . '">';
+     }
+     foreach ($account->getFrontendScriptAssets() as $js) {
+         echo '<script type="module" src="' . $sanitizer->entities($js) . '"></script>';
+     }
+     ?>
+
+     <button
+       type="button"
+       data-account-save-toggle
+       data-account-list="favorites"
+       data-account-type="page"
+       data-account-key="<?= (int) $yacht->id ?>"
+     >
+       Save Yacht
+     </button>
+     ```
+
+  5. **Inspect live telemetry in Setup -> Account**
+
+     Open **Setup -> Account -> Delivery Log** and **Audit Log** to see the dispatched notification and security trail immediately.
+</Steps>
+
+<Aside type="tip" title="Starter Pack Files">
+  Copy or adapt the complete Aegean Voyages examples from `site/modules/Account/examples/real-world/classic-auth-and-saved.php` and `site/modules/Account/examples/real-world/notifications-and-flow.php`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/account/admin-workspace/', description: 'Explore every screen inside Setup -> Account.' },
+    { title: 'Authentication, Sessions & MFA', href: '/account/authentication-and-security/', description: 'Configure Magic Links, Passkeys, TOTP MFA, OAuth/OIDC, and session theft protection.' },
+    { title: 'Notifications & Templates', href: '/account/notifications-and-templates/', description: 'Customize the 12 starter templates, condition rules, queues, and test fakes.' },
+  ]}
+/>

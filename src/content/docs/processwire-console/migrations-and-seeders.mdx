@@ -1,0 +1,104 @@
+---
+title: Migrations & Seeders
+description: Complete reference for all 8 migration commands and 2 database seeder commands in trk/processwire-console, plus PHP class examples.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Store repeatable schema changes inside `site/migrations/` and demo or reference data seeders inside `site/seeders/` so every environment stays synchronized through Git.
+
+## Migration Commands (8)
+
+| Command | Arguments & Options | Purpose |
+| --- | --- | --- |
+| `make:migration` | `<name>`, `--type`, `--field`, `--fieldtype`, `--template`, `--role`, `--label`, `--parent`, `--module`, `--json` | Scaffolds a timestamped migration class in `site/migrations/` (or a module's `migrations/` folder with `--module`). |
+| `migrate:install` | `--json` | Creates the `migrations` tracking table if it does not exist yet. |
+| `migrate` | `--step`, `--dry-run`, `--force`, `--json` | Executes all pending migrations in chronological order (`Totoglu\Console\Migration\Migrator`). |
+| `migrate:status` | `--json` | Lists all discovered migrations with applied batch numbers or pending status. |
+| `migrate:rollback` | `--step`, `--dry-run`, `--force`, `--json` | Rolls back the last batch (or `--step=N` migrations) by calling each migration's `down()` method. |
+| `migrate:reset` | `--dry-run`, `--force`, `--json` | Rolls back all applied migrations in reverse order. |
+| `migrate:refresh` | `--dry-run`, `--force`, `--json` | Resets all applied migrations and re-runs them cleanly (`rollback` + `migrate`). |
+| `migrate:fresh` | `--dry-run`, `--force`, `--json` | Drops the `migrations` table and re-runs every migration from scratch. |
+
+### Example Migration Class
+
+```php title="site/migrations/2026_06_15_000001_AddYachtSummaryField.php"
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+return new class {
+	public function up(): void
+	{
+		$fields = wire()->fields;
+		if (!$fields->get('yacht_summary')) {
+			$field = new Field();
+			$field->type = wire()->modules->get('FieldtypeTextarea');
+			$field->name = 'yacht_summary';
+			$field->label = 'Yacht Summary';
+			$fields->save($field);
+		}
+	}
+
+	public function down(): void
+	{
+		$fields = wire()->fields;
+		$field = $fields->get('yacht_summary');
+		if ($field instanceof Field && $field->numFieldgroups() === 0) {
+			$fields->delete($field);
+		}
+	}
+};
+```
+
+## Database Seeder Commands (2)
+
+| Command | Arguments & Options | Purpose |
+| --- | --- | --- |
+| `make:seeder` | `<name>`, `--module`, `--json` | Scaffolds a new `*Seeder.php` class extending `Totoglu\Console\Database\Seeder` in `site/seeders/` (or a module). |
+| `db:seed` | `--class`, `--dry-run`, `--force`, `--json` | Executes `DatabaseSeeder` (or a targeted `--class=FleetSeeder`) against the active ProcessWire database. |
+
+### Example Seeder Class
+
+```php title="site/seeders/FleetSeeder.php"
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+use Totoglu\Console\Database\Seeder;
+
+final class FleetSeeder extends Seeder
+{
+	public function run(): void
+	{
+		$pages = wire()->pages;
+		$parent = $pages->get('/fleet/');
+		if (!$parent->id || $pages->has('parent=/fleet/, name=aegean-star')) {
+			return;
+		}
+
+		$pages->new([
+			'template' => 'yacht',
+			'parent' => $parent,
+			'name' => 'aegean-star',
+			'title' => 'Aegean Star',
+		]);
+	}
+}
+```
+
+<Aside type="caution" title="Always Preview Destructive Operations">
+  Pass `--dry-run --json` before running `migrate:rollback`, `migrate:reset`, `migrate:fresh`, or `db:seed` on staging or production environments.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Queues & Scheduled Tasks', href: '/processwire-console/queues-and-scheduling/', description: 'Dispatch async background jobs and schedule recurring cron tasks.' },
+    { title: 'Testing, Backups & Maintenance', href: '/processwire-console/testing-and-maintenance/', description: 'Run Pest and Playwright tests, SQL backups, and maintenance mode.' },
+  ]}
+/>

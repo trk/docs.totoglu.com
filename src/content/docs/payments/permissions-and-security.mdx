@@ -1,0 +1,50 @@
+---
+title: Permissions & Security
+description: Four-tier PaymentsAccess RBAC permissions, SecretBox credential encryption, webhook signature verification, and GDPR ledger anonymization.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Financial operations require strict least-privilege separation between read-only accountants, operations staff, refund approvers, and gateway administrators.
+
+## RBAC Permissions (`PaymentsAccess`)
+
+| Permission | Capabilities |
+| --- | --- |
+| `payments-view` | Read-only access to Overview, Transactions, Payment Links, Subscriptions, Plans, Invoices, and Webhook logs. |
+| `payments-manage` | Create payment links, manage plans and subscriptions, capture authorizations, and void uncaptured holds. |
+| `payments-refund` | Issue partial or full refunds against settled transactions (separated from general management for dual-control workflows). |
+| `payments-admin` | Full administrative access including configuring gateways, rotating `SecretBox` credentials, and modifying Settings. |
+
+## Credential Security (`SecretBox`)
+
+Never commit or store raw plaintext gateway secrets. In **Setup -> Payments -> Gateways**, every secret field supports:
+
+- **`$env:STRIPE_SECRET_KEY`** (recommended for production containers and CI/CD).
+- **`$config:myGatewayKey`** (reads from `site/config.php`).
+- **Encrypted at rest (`enc:v1:...`):** Automatically sealed with `sodium_crypto_secretbox` before saving to the database and redacted from logs and API responses.
+
+## Ledger Integrity & GDPR Compliance
+
+- **Concurrency & Idempotency:** Every mutating financial operation uses `SELECT ... FOR UPDATE` row locks and strict idempotency payload fingerprinting.
+- **GDPR Anonymization:** Because financial records must often be retained for tax law, Payments implements `contactsParticipant => true` and `entriesUserDeleteListener => true`. Deleting a Contact or ProcessWire User invokes `anonymizeForContact()` / `anonymizeForUser()`, replacing personal identifiers with `Anonymized Customer` while preserving exact monetary totals.
+
+<Screenshot
+  lightSrc="/images/payments/payments-settings-light.png"
+  darkSrc="/images/payments/payments-settings-dark.png"
+  alt="Payments Settings screen showing payload size caps, payment link TTL, and async webhook processing"
+  caption="Enforce webhook payload caps and hosted payment link expiration windows from Setup -> Payments -> Settings."
+/>
+
+<Aside type="caution" title="Protect Webhook Secrets">
+  Always configure a dedicated webhook signing secret on every live gateway instance and run `php vendor/bin/wire payments:doctor --json` to confirm no live gateway is running without signature verification.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/payments/api-hooks-and-cli/', description: 'Reference all 19 hooks, 5 CLI commands, and 2 scheduled tasks.' },
+    { title: 'Upgrading & Uninstalling', href: '/payments/uninstalling/', description: 'Safe upgrade procedure and full uninstall teardown.' },
+  ]}
+/>

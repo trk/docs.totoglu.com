@@ -1,0 +1,55 @@
+---
+title: Forms for ProcessWire
+description: Visual multi-step form builder with 45 field types, conditional logic, calculations, field-level encryption, spam defense, Kanban workflows, PDF generation, surveys, A/B testing, and 7 sibling integrations for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Forms** (`trk/processwire-forms`) is the complete visual form builder, submission workflow engine, survey aggregator, and delivery pipeline for ProcessWire 3. Design multi-step forms with 45 field types, conditional logic, live calculations, encrypted fields, Table/Kanban submission queues, pure-PHP PDF generation, multi-format exports, and signed webhooks from **Setup -> Forms**.
+
+<Screenshot
+  lightSrc="/images/forms/forms-overview-light.png"
+  darkSrc="/images/forms/forms-overview-dark.png"
+  alt="Setup Forms Overview dashboard displaying form definitions, total submissions, unread queue, stencils, and data retention controls"
+  caption="Setup -> Forms centralizes form definitions, unread submission queues, starter stencils, and automated retention cleanup."
+/>
+
+## What You Can Build With Forms
+
+<CardGrid>
+  <Card title="Visual Builder & 45 Field Types" icon="document">
+    Build single- or multi-step forms (`forms-step`, `forms-fieldset`, 12-column `column_span`) visually or via portable `site/forms/*.{yaml,yml,php}` blueprints with `ConditionalEvaluator` rules and safe `CalculationEvaluator` formulas.
+  </Card>
+  <Card title="Spam Defense, Encryption & Drafts" icon="approve-check-circle">
+    Layer honeypots, `SignedStateCodec` timestamps, JS challenges, CAPTCHA verifiers, `FieldValueCipher` (`enc:forms:v1:`) at-rest encryption, `QuotaAndDuplicateGuard`, and encrypted server-side `forms-drafts`.
+  </Card>
+  <Card title="Workflows, Notifications & PDFs" icon="email">
+    Triage submissions in Table or Kanban views with multilingual `forms-statuses` labels, send routed HTML5 emails (`FormsMailer`), dispatch SSRF-hardened signed webhooks (`X-Forms-Signature`), render pure-PHP PDF 1.4 documents, and export CSV/XLSX/JSON/XML/TXT.
+  </Card>
+  <Card title="Surveys, A/B Tests & 7 Integrations" icon="rocket">
+    Aggregate choice distributions and NPS scores (`SurveyAggregator`), run sticky weighted A/B experiments (`AbTestManager`), and integrate natively with `Ai`, `Currency`, `Payments`, `Contacts`, `Campaign`, `Headless`, and `Media`.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Typed domain models, `sodium` encryption, and pure-PHP PDF 1.4 generation. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot with pull-discovery (`formsHooks`). |
+| Required Modules | `Inertia`, `React`, `Entries` | Uses `FormsBlueprints` + compiled `forms-sub-{slug}` schemas + 3 managed SQL tables (`forms_nonces`, `forms_rate_limits`, `forms_ab_counters`). |
+| Companion Modules | `ProcessForms`, `FieldtypeForms`, `InputfieldForms` | Installed at **Setup -> Forms** plus page-editor form reference field (`FormsField`). |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every YAML blueprint, template snippet, hook example, and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) multi-step yacht charter inquiry in `site/modules/Forms/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Forms?', href: '/forms/why-forms/', description: 'Compare Forms against custom ProcessWire form handlers and third-party embed SaaS.' },
+    { title: 'Installation & Requirements', href: '/forms/installation/', description: 'Install Forms, attach FieldtypeForms to templates, and scaffold your first form with make:form.' },
+    { title: '5-Minute Quickstart', href: '/forms/quickstart/', description: 'Build the Aegean Charter Inquiry form, render it in a template, and inspect submissions.' },
+  ]}
+/>

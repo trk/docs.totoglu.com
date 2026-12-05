@@ -1,0 +1,55 @@
+---
+title: AI for ProcessWire
+description: Multi-provider AI gateway, editorial studio, multi-language localization, vision and audit pipelines, RAG vector search, public chat widget, and MCP server for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**AI** (`trk/processwire-ai`) is the complete multi-provider AI gateway, editorial copilot, localization engine, RAG agent runtime, and Model Context Protocol (MCP) server for ProcessWire 3. Manage encrypted API key pools across 10 provider drivers, author grounded editorial rules and brand voices, localize pages with protected glossaries, embed a grounded visitor chat widget, and expose governed tools over HTTP or stdio MCP from **Setup -> AI**.
+
+<Screenshot
+  lightSrc="/images/ai/ai-overview-light.png"
+  darkSrc="/images/ai/ai-overview-dark.png"
+  alt="Setup AI Overview workspace showing token usage, monthly spend, active providers, performance metrics, privacy and governance status, and active editorial assistants"
+  caption="Setup -> AI unifies provider health, latency and spend telemetry, privacy governance, and active editorial assistants in one workspace."
+/>
+
+## What You Can Build With AI
+
+<CardGrid>
+  <Card title="10-Provider Gateway & Tier Routing" icon="rocket">
+    Connect `openrouter`, `gemini`, `anthropic`, `openai`, `deepseek`, `mistral`, `xai`, `ollama`, `openai-compatible`, and `deepl` with encrypted `SecretBox` key pools, failover or round-robin rotation, and 7 `ModelTier` routes.
+  </Card>
+  <Card title="Grounded Editorial Studio & Bulk Ops" icon="notes">
+    Draft, rewrite, compose structured blocks, and run queued bulk editorial batches with diff-and-apply `ProposalApplier`, reusable Markdown rules, brand voices, and field-scope guardrails.
+  </Card>
+  <Card title="Translation, Vision, Audits & Artifacts" icon="document">
+    Localize multi-language pages with protected glossaries, analyze or generate images, run deterministic + AI pre-publish audits, and render visual brochures or QR artifacts.
+  </Card>
+  <Card title="RAG Agents, Visitor Chat & MCP Server" icon="setting">
+    Index pages and entries into SQLite, File, or Qdrant vector stores, embed `renderChatWidget()` (`/_ai/chat`), and serve governed JSON-RPC 2.0 MCP tools over `/_ai/mcp` or `vendor/bin/wire ai:mcp`.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Requires `ext-curl`, `ext-pdo_sqlite` (default vector store), and `ext-openssl` / `ext-sodium` for `SecretBox`. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot with pull-discovery metadata (`reactCapabilities`, `entriesBlueprints`, `entriesHooks`). |
+| Required Modules | `Inertia`, `React`, `Entries` | Backed by 7 `Entries` blueprints and 3 telemetry/audit tables (`ai_usage_logs`, `ai_conversations`, `ai_mcp_logs`). |
+| Companion Modules | `ProcessAi`, `InputfieldAiChat` | Installed alongside `Ai` for **Setup -> AI** and embedded page/entry editor AI chat drawers. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every editorial assistant, localization workflow, custom capability provider, and seeded rule/voice/glossary in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) charter examples in `site/modules/Ai/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why AI?', href: '/ai/why-ai/', description: 'Compare ProcessWire AI against ad-hoc SDK scripts and external SaaS wrappers.' },
+    { title: 'Core Concepts', href: '/ai/core-concepts/', description: 'Understand providers, tiers, rules, assistants, vector stores, and MCP capabilities.' },
+    { title: '5-Minute Quickstart', href: '/ai/quickstart/', description: 'Connect a provider, run your first grounded editorial rewrite, and localize a page.' },
+  ]}
+/>

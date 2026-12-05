@@ -1,0 +1,69 @@
+---
+title: Customer Portal & Storefront
+description: Built-in /portal/* customer self-service workspace with encrypted history and the Storefront PHP API for binding ProcessWire product and documentation pages.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Packages ships both a turnkey **Customer Portal** (`/portal/*`) and a **Storefront PHP API** so your public marketing pages, pricing tables, and documentation pages stay synchronized with your package catalog.
+
+## Customer Portal (`/portal/*`)
+
+| Route | Purpose |
+| --- | --- |
+| `/portal/dashboard` | Lists all active licenses, downloadable packages, latest versions, and update expiry dates. |
+| `/portal/package/{slug}` | Displays release history, changelogs, versioned ZIP + `.sha256` downloads, Composer install instructions, and active domain activations. |
+| `/portal/billing` | Shows billing ledger entries, renewal actions, and `Payments` invoices/portal links when integrated. |
+| `/portal/tokens` | Lets customers create, copy once, and revoke `pkg_tok_...` Composer v2 credentials. |
+| `POST /portal/action/*` | CSRF-protected self-service actions (create/revoke Composer token, deactivate a domain slot, trigger renewal checkout). |
+| `POST /portal/logout` | Signs out cleanly and clears browser history state via `Inertia::clearHistory(true)`. |
+
+### Portal History & Cache Hardening
+
+Every authenticated `/portal/*` response enables `encryptHistory(true)` and emits `Cache-Control: private, no-store, max-age=0` headers so sensitive license keys and download tokens are never cached by shared proxies or visible via the browser Back button after logout.
+
+## Storefront PHP API & Page Bindings
+
+Bind packages and bundles to native ProcessWire pages via unique 1:1 `product_page_id` fields and documentation page references, then query them directly from your `site/templates/*.php` files:
+
+```php
+<?php namespace ProcessWire;
+
+$packages = Packages::requireInstance($wire);
+
+// Browse public catalog or fetch one package by slug
+$catalog = $packages->catalog();
+$bookingKit = $packages->package('booking-kit');
+
+// Check what the signed-in customer already owns
+$access = $packages->userPackageAccess($user, 'booking-kit');
+
+// Resolve packages or bundles bound to the current ProcessWire product or docs page
+$productPkg = $packages->packageForPage($page);
+$productBundle = $packages->bundleForPage($page);
+
+$docPkg = $packages->packageForDocsPage($page);
+$docPkgs = $packages->packagesForDocsPage($page);
+$docBundle = $packages->bundleForDocsPage($page);
+$docBundles = $packages->bundlesForDocsPage($page);
+```
+
+<Screenshot
+  lightSrc="/images/packages/packages-items-light.png"
+  darkSrc="/images/packages/packages-items-dark.png"
+  alt="Packages list displaying Aegean Booking Kit and Aegean Charter Sync with Public Catalog visibility"
+  caption="Each package can be linked 1:1 to a ProcessWire product page and to one or more documentation pages."
+/>
+
+<Aside type="tip" title="Complete Storefront Template Example">
+  See `site/modules/Packages/examples/real-world/storefront-catalog-and-checkout.php` for a working product page and checkout trigger template.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Payments & Integrations', href: '/packages/payments-and-integrations/', description: 'Wire one-time checkout links, recurring subscriptions, Account, Currency, and Headless.' },
+    { title: 'PHP API, Hooks & CLI', href: '/packages/api-hooks-and-cli/', description: 'Inspect all 11 hooks and 5 CLI commands.' },
+  ]}
+/>

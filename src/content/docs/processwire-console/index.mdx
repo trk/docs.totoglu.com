@@ -1,0 +1,51 @@
+---
+title: ProcessWire Console
+description: Optional Composer CLI toolkit (vendor/bin/wire) providing 75 commands for ProcessWire migrations, queues, cron schedules, seeders, Pest and Playwright testing, SQL backups, and CMS operations.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**ProcessWire Console (`trk/processwire-console`)** adds the `php vendor/bin/wire` command-line binary to any ProcessWire 3 project. It gives developers, CI pipelines, and system administrators 75 scriptable commands with structured `--json` and safe `--dry-run` modes.
+
+<Aside type="note" title="Optional Composer Package">
+  `trk/processwire-console` is **completely optional**. ProcessWire and every `trk/` module run without it. Installing it is strongly recommended whenever you want repeatable CLI deployments, background queue workers, cron scheduling, automated tests, or one-command `doctor` checks across `trk/` modules.
+</Aside>
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="Migrations & Database Seeders" icon="document">
+    Version-control template, field, role, and permission changes in `site/migrations/` and populate realistic staging datasets with `site/seeders/`.
+  </Card>
+  <Card title="Background Queues & Cron Scheduler" icon="rocket">
+    Process asynchronous database-backed jobs via `wire queue:work` and run every project and module cron task through one `* * * * * wire schedule:run` entry.
+  </Card>
+  <Card title="Pest PHP & Playwright E2E Testing" icon="approve-check">
+    Scaffold and execute unit, feature, and browser accessibility tests against a booted ProcessWire instance with `wire test` and `wire test:e2e`.
+  </Card>
+  <Card title="Full CMS & Operations Automation" icon="setting">
+    Manage pages, templates, fields, modules, users, roles, permissions, SQL backups, maintenance mode (`down`/`up`), caches, logs, and interactive `tinker` shells.
+  </Card>
+</CardGrid>
+
+## Relationship to `WireConsole`
+
+- **`trk/processwire-console` (this package):** A Composer CLI library (`vendor/bin/wire`) for terminals, cron jobs, queue workers, and CI pipelines.
+- **[`WireConsole`](/wire-console/) (`ProcessWireConsole`):** An optional ProcessWire Admin module that adds a web UI under **Setup -> Console** to inspect and trigger migrations, queues, schedules, backups, tests, and logs from the browser.
+
+## Requirements at a Glance
+
+| Requirement | Version |
+| --- | --- |
+| PHP | `8.3+` (`ext-ctype`, `ext-json`, `ext-mbstring`, `ext-pdo`) |
+| ProcessWire | `3.0+` |
+| Composer | `2.x` |
+| Optional Faker | `fakerphp/faker` for realistic demo seeders |
+
+<NextSteps
+  items={[
+    { title: 'Installation & Upgrades', href: '/processwire-console/installation/', description: 'Install trk/processwire-console via Composer and verify vendor/bin/wire.' },
+    { title: '5-Minute Quickstart', href: '/processwire-console/quickstart/', description: 'Inspect your site with --json, run a migration, and execute a queued job.' },
+  ]}
+/>

@@ -1,0 +1,60 @@
+---
+title: MCP Server & Sibling Integrations
+description: Expose ProcessWire tools over HTTP (/_ai/mcp) and stdio (ai:mcp) JSON-RPC 2.0 MCP with hashed pwai_* Bearer keys, and explore all 6 sibling module integrations.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`AI` ships a built-in Model Context Protocol (`McpServer`, JSON-RPC 2.0 protocol version `2024-11-05`) so external AI IDEs and agents can inspect ProcessWire content, propose edits, and invoke governed module capabilities safely.
+
+<Screenshot
+  lightSrc="/images/ai/ai-mcp-light.png"
+  darkSrc="/images/ai/ai-mcp-dark.png"
+  alt="Setup AI MCP Access and Key Management screen displaying hashed pwai_ access keys, acting user, write policy badges, status, and Transport and Discovered Tools tabs"
+  caption="MCP Access manages hashed pwai_* Bearer keys, per-key write policies (Read-Only, Propose Only, Write), transport snippets, and discovered tools."
+/>
+
+## Two MCP Transports (`McpServer`)
+
+### 1. Standalone HTTP MCP (`POST /_ai/mcp`)
+
+- Disabled by default; enable in **Setup -> AI -> Routing & Governance -> MCP & Audit Logs**.
+- Clients authenticate with `Authorization: Bearer pwai_<secret>` issued in **Setup -> AI -> MCP Access** (`ai-mcp-keys`).
+- Every key binds an **Acting User**, an optional expiration date, allowed tool scopes, and a **Write Policy** (`Read-Only`, `Propose Only`, or `Write`).
+- Every JSON-RPC call is audited in `entries_tbl_ai_mcp_logs` (`ai_mcp_logs`).
+
+### 2. Local CLI Stdio MCP (`vendor/bin/wire ai:mcp`)
+
+For local developer workflows with zero HTTP exposure, launch the stdio JSON-RPC 2.0 server directly from your terminal or IDE MCP configuration:
+
+```bash
+php vendor/bin/wire ai:mcp --user=editor --read-only --modules=pages,entries
+```
+
+See the full flag table for `ai:mcp` (`--user`, `--scopes`, `--modules`, `--read-only`, `--write-mode`, `--allow-destructive`) in [PHP API, Hooks & CLI](/ai/api-hooks-and-cli/).
+
+## All 6 Optional Sibling Integrations (`src/Integration/*`)
+
+Whenever a sibling `Entries`-dependent module is installed, `AI` boots its isolated adapter automatically with zero cross-module coupling when absent:
+
+| Sibling Module | Integration Adapter Capabilities |
+| --- | --- |
+| **`Blocks`** | Resolves registered block JSON schemas (`Ai::resolveBlockSchemas`), composes valid block trees via `compose()`, and audits block content. |
+| **`Forms`** | Classifies and triages incoming form submissions via `Ai::classifySubmission` (spam detection, intent routing, priority tagging). |
+| **`Headless`** | Exposes authenticated REST endpoints at `/api/v1/ai/*` and `/api/v1/mcp` through `Headless`'s auth middleware (JWT/PAT/HMAC/Session). |
+| **`Media`** | Adds one-click AI alt text, caption, focal point analysis (`analyzeImage()`), and AI image generation (`generateImage()`) inside the Media workspace. |
+| **`Navigation`** | Localizes navigation menu items and labels across active ProcessWire languages via `Ai::localizeMenu`. |
+| **`Seo`** | Grounds SEO metadata optimization (`SEO & Search Optimizer` assistant) across `seo.*` fields while protecting `robots_noindex`, canonical URLs, and sitemap flags. |
+
+<Aside type="caution" title="Protect Destructive MCP Tools">
+  Keep `--read-only` or `--write-mode=propose` as your default MCP policy. Never pass `--allow-destructive` or issue a `Write` HTTP MCP key bound to a `superuser` account unless the client environment is strictly trusted and audited.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/ai/api-hooks-and-cli/', description: 'Reference all 21 Ai hooks, all 8 CLI commands and flags, 4 queues, and PruneAiUsageLogsTask.' },
+    { title: 'Permissions & Security', href: '/ai/permissions-and-security/', description: 'Review the 5 RBAC permissions and SecretBox credential handling.' },
+  ]}
+/>

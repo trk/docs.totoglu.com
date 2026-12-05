@@ -1,0 +1,33 @@
+{
+  "slug": "processwire-console",
+  "title": "ProcessWire Console",
+  "version": "0.2.5",
+  "qualityGate": "v2",
+  "icon": "seti:shell",
+  "vectorIcon": "terminal-2",
+  "sidebar": [
+    {
+      "label": "Overview",
+      "items": [
+        { "label": "Introduction", "slug": "processwire-console" },
+        { "label": "Installation & Upgrades", "slug": "processwire-console/installation" },
+        { "label": "5-Minute Quickstart", "slug": "processwire-console/quickstart" }
+      ]
+    },
+    {
+      "label": "Automation & Operations",
+      "items": [
+        { "label": "Migrations & Seeders", "slug": "processwire-console/migrations-and-seeders" },
+        { "label": "Queues & Scheduled Tasks", "slug": "processwire-console/queues-and-scheduling" },
+        { "label": "Testing, Backups & Maintenance", "slug": "processwire-console/testing-and-maintenance" }
+      ]
+    },
+    {
+      "label": "CMS Reference & Extending",
+      "items": [
+        { "label": "Pages, Schema, Modules & RBAC", "slug": "processwire-console/cms-and-access-commands" },
+        { "label": "Custom Commands & Troubleshooting", "slug": "processwire-console/custom-commands" }
+      ]
+    }
+  ]
+}

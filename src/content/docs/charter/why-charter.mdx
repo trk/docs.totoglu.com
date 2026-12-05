@@ -1,0 +1,31 @@
+---
+title: Why Charter?
+description: Compare ProcessWire Charter against generic booking forms, hotel reservation plugins, and spreadsheet yacht brokerage workflows.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Yacht charter brokerage has unique domain rules that standard hotel or e-commerce plugins get wrong: same-day embarkation/disembarkation turnarounds (17:00 check-in / 09:00 check-out), yearless recurring seasonal rates, 6-day vs. 7-day pro-rata divisors, VAT override chains (yacht -> destination -> marina -> global), APA (Advance Provisioning Allowance) excluded on bareboat charters, time-limited option holds, and unbranded broker-to-broker proposals.
+
+## Charter Module vs. Generic Booking Tools
+
+| Capability | Generic Booking Plugin / Spreadsheets | ProcessWire `Charter` Module |
+| --- | --- | --- |
+| Turnaround availability | Rejects same-day checkout/checkin | Half-open `[check_in, check_out)` `AvailabilityEngine` + `CharterWriteLock` advisory locks |
+| Seasonal yacht tariffs | Requires duplicating dates every calendar year | Yearless `RecurringRateCalendar` + **Central Rates Manager** with bulk percent/fixed adjustments |
+| Multi-currency & precision | Float math and silent `1.0` FX fallbacks | Exact `Currency` `Money` + `DecimalMath` arithmetic with fail-closed `CurrencyConverter` |
+| Existing ProcessWire sites | Forces full content migration | Dual-source (`entry` / `page` / `none`) via `YachtSubjectResolver` + `charter:scaffold:page` |
+| Broker proposals | Manual PDFs risking owner/commission leaks | HMAC-SHA256 `/_charter/proposal/{token}` with branded/unbranded modes redacting private & owner fields |
+| AI, Forms, SEO & Media | Disconnected tools | Native `src/Integration/{Ai,Forms,Seo,Media}` adapters (6 AI tools, auto-inquiry forms, canonical SEO, Media resolver) |
+
+<Aside type="note" title="Built Directly on Contacts & Currency">
+  Every charter client, broker, agency, yacht owner, and captain is stored as a shared `Contacts` record (`client`, `broker`, `agency`, `owner`, `captain` roles), and every price uses `Currency`'s exact minor-unit FX engine.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/charter/core-concepts/', description: 'Trace the dual-source fleet, pricing precedence, availability locking, and proposal pipeline.' },
+    { title: 'Installation & Requirements', href: '/charter/installation/', description: 'Install trk/processwire-charter and validate with charter:doctor.' },
+  ]}
+/>

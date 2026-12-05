@@ -1,0 +1,61 @@
+---
+title: The Admin Workspace
+description: Navigate all 7 sections of Setup -> SEO, filter Content SEO scores, open the 4-tab per-page editor, and use the embedded Seo/PreviewInspector inside ProcessPageEdit.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessSeo` mounts a dedicated React workspace at **Setup -> SEO** (requiring `seo-admin`), organizing seven views into four sidebar groups so technical and editorial tasks stay clearly separated.
+
+<Screenshot
+  lightSrc="/images/seo/seo-overview-light.png"
+  darkSrc="/images/seo/seo-overview-dark.png"
+  alt="Setup SEO Overview showing average SEO score 91 out of 100, pages needing attention, and public sitemap and crawler manifest status pills"
+  caption="The Overview dashboard highlights site-wide average SEO score, pages needing attention, active redirects, 404 alerts, and live crawler file links."
+/>
+
+## Sidebar Groups & Routes
+
+| Group | Section | Route | Backing Data |
+| --- | --- | --- | --- |
+| **Workspace** | **Overview** | `Setup -> SEO` (`./`) | Aggregated health summary, lowest-scoring pages, and crawler manifest status pills (`/sitemap.xml`, `/robots.txt`, `/humans.txt`, `/llms.txt`, `/.well-known/security.txt`, `/ads.txt`). |
+| **Content & Rules** | **Content SEO** | `./content/` | `seo:content` React DataProvider (`SeoContentDataProvider`) listing every SEO-enabled frontend page with score, grade, meta source, and indexing badge. |
+| **Content & Rules** | **Template Rules** | `./templates/` | `seo:templates` React DataProvider (`SeoTemplatesDataProvider`) showing eligible frontend templates, attached SEO field status, page counts, Schema type, and sitemap toggles. |
+| **Routing & Monitor** | **Redirects** | `./redirects/` | `seo-redirects` collection DataViewport with saved views (`301 Permanent`, `302 / 307 Temporary`, `410 Gone`, `Auto-Generated`), hit sum card, CSV import, and Export All. |
+| **Routing & Monitor** | **404 Monitor** | `./monitor/` | `seo-404s` collection DataViewport with `Unresolved`, `Resolved`, and `Frequent (5+ Hits)` views, one-click Promote to Redirect, and Clear 404s actions. |
+| **Configuration** | **Identity** | `./identity/` | `seo-identity` singleton editor (`Entity & Contact`, `Location & LocalBusiness`, `Socials & @graph`, `Creator`, plus `Revisions`). |
+| **Configuration** | **Settings** | `./settings/` | `seo-settings` singleton editor (`General & Titles`, `Social & Open Graph`, `Verification & Scripts`, `Sitemaps & Redirects`, `Robots & AI`, plus `Revisions`). |
+
+## Content SEO Viewport (`seo:content`)
+
+Open **Setup -> SEO -> Content SEO** to audit every page across your site, filter by template, grade, or missing language metadata, export CSV/JSON reports (`ReactExportProvider`), and jump directly into the 4-tab per-page SEO editor (`./page/?id={id}`).
+
+<Screenshot
+  lightSrc="/images/seo/seo-content-light.png"
+  darkSrc="/images/seo/seo-content-dark.png"
+  alt="Setup SEO Content SEO viewport listing Aegean Voyages pages with Template, SEO Score, Meta Source, Indexing badges, search bar, and Export All button"
+  caption="Content SEO lists every indexable page with its live 0 to 100 readiness score, whether metadata is Custom or Template Default, and instant Export All."
+/>
+
+## Embedded `Seo/PreviewInspector` in Classic Page Edit & Entries
+
+Content editors do not need to leave **Pages -> Edit** or **Setup -> Entries** to preview search appearance. `AdminPageEditorBridge` automatically mounts the `Seo/PreviewInspector` panel below any embedded `@fieldset:seo` field (`afterForm` slot), providing:
+
+- Live Google desktop and mobile search snippet previews as you type.
+- Live Open Graph and X social card previews with 1200x630 image framing checks.
+- Live JSON-LD `@graph` tree inspection with `SchemaDiagnostic` warnings.
+- Multi-language switcher tabs and missing-translation alerts (`LanguageSupport`).
+- Modal editing support (`./page/?id={id}&modal=1`) for quick pop-over edits from tables.
+
+<Aside type="tip" title="Quick Jump Across SEO Views">
+  Press `Cmd/Ctrl+K` anywhere inside **Setup -> SEO** to jump between sections, search pages, or open template rules without touching the sidebar.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Global Settings & Identity', href: '/seo/global-settings-and-identity/', description: 'Configure all 5 Settings tabs and 4 Identity tabs.' },
+    { title: 'Template Rules & Page Editor', href: '/seo/template-rules-and-page-editor/', description: 'Set up token patterns and inspect the 4-tab Page SEO Editor.' },
+  ]}
+/>

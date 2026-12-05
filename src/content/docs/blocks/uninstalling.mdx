@@ -1,0 +1,81 @@
+---
+title: Upgrading & Uninstalling
+description: Safely remove attached FieldtypeBlocks fields and uninstall Blocks cleanly with UninstallCleaner.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Blocks` creates no custom SQL tables. Its `Blocks::___uninstall()` routine delegates full cleanup to `UninstallCleaner::uninstall()`.
+
+<Aside type="caution" title="Remove Attached Fields First">
+  If you want ProcessWire to remove the `blocks` field cleanly on uninstall, remove `FieldtypeBlocks` fields from your templates first. Any `blocks` field still attached to a template (`numFieldgroups() > 0`) is left intact to prevent accidental data loss.
+</Aside>
+
+## Upgrading Blocks
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-blocks
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire blocks:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Blocks`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Blocks/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+## Uninstall Steps
+
+<Steps>
+
+1. **Detach `FieldtypeBlocks` fields from templates (optional)**
+
+   Open **Setup > Templates**, remove any `FieldtypeBlocks` fields from your templates, and save.
+
+2. **Uninstall `Blocks`**
+
+   Run via ProcessWire Console:
+
+   ```bash
+   php vendor/bin/wire module:uninstall --name=Blocks
+   ```
+
+   Or open **Modules > Configure > Blocks**, expand **Uninstall**, check **Uninstall**, and click **Submit**.
+
+   `UninstallCleaner::uninstall()` automatically:
+   - Detaches `/_blocks/*` URL hooks, lifecycle hooks, and optional sibling integration bridges.
+   - Calls `React::forgetDeferredRegistrations($this)` so Workspace preferences reconcile cleanly.
+   - Purges `blocks-*` governance entries via `Entries::purgeTypes()`, clears `entries_history` snapshots and orphaned media directories, flushes `WireCache` (`Blocks.*`), removes `blocks` logs, removes `blocks` and `blocks-admin` permissions, and removes unattached `blocks` fields.
+
+3. **Remove the Composer package (optional)**
+
+   ```bash
+   composer remove trk/processwire-blocks
+   ```
+
+</Steps>
+
+<NextSteps
+  items={[
+    { title: 'Installation & Requirements', description: 'Reinstall Blocks or attach FieldtypeBlocks to a template.', href: '/blocks/installation/' },
+    { title: 'CLI Commands & Troubleshooting', description: 'Audit your setup with blocks:doctor before uninstalling.', href: '/blocks/cli-and-troubleshooting/' },
+  ]}
+/>

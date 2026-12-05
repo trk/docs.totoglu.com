@@ -1,0 +1,56 @@
+---
+title: Upgrading & Uninstalling
+description: How to upgrade Forms safely and what ___uninstall() cleans up during teardown.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Upgrading Forms
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-forms
+       php vendor/bin/wire module:refresh
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Forms`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Forms/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Forms
+
+Uninstalling **Forms** from **Modules** (or via `php vendor/bin/wire module:uninstall Forms`) runs `___uninstall()`, which performs a complete teardown:
+
+- Discovers and purges all internal `FormsBlueprints` types and all compiled `forms-sub-{slug}` submission blueprints and items.
+- Drops all 3 managed SQL tables owned by `FormsTables::OWNER` (`forms_nonces`, `forms_rate_limits`, `forms_ab_counters`).
+- Cascades deletion of private attachments (`deletePrivateAttachments([], true)`), removes `site/assets/cache/Forms/`, clears `Forms` WireCache entries (`forms_signing_secret`, `forms_*`), and deletes the `forms` log.
+- Removes the `forms-admin` and `forms-submissions` permissions and unregisters `React` workspace, widget, and command-search extensions.
+- Preserves any version-controlled YAML/PHP files you created manually in `site/forms/`.
+
+<Aside type="caution" title="Export Submissions and Remove FieldtypeForms Fields First">
+  Before uninstalling Forms, export any required submissions via **Setup -> Forms -> Submissions** (or `SubmissionExporter`) and remove any `FieldtypeForms` fields from ProcessWire templates.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Introduction', href: '/forms/', description: 'Return to the Forms overview.' },
+    { title: 'Installation & Requirements', href: '/forms/installation/', description: 'Review installation steps and make:form CLI options.' },
+  ]}
+/>

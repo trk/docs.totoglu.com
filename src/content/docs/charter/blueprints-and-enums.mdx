@@ -1,0 +1,51 @@
+---
+title: Blueprints, Enums & Seeds
+description: Complete reference of Charter's 26 Entries blueprints, 5 composable @fieldset:charter-* fieldsets, 8 backed domain enums, and CharterSeeds starter/demo groups.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Charter` defines **26 `Entries` schemas** in `Totoglu\Charter\Storage\CharterBlueprints` and **8 backed string enums** in `Totoglu\Charter\Domain\*`.
+
+## All 26 `CharterBlueprints` Schemas
+
+| Group | Count | Handles / Details |
+| --- | :---: | --- |
+| **Collection Blueprints** (`collectionTypes()`) | `11` | `charter-yachts`, `charter-yacht-categories`, `charter-destinations`, `charter-countries`, `charter-marinas`, `charter-features`, `charter-amenities`, `charter-extras`, `charter-discounts`, `charter-inquiries`, `charter-bookings` |
+| **Singleton Settings** | `1` | `charter-settings` (`CharterSettings` DTO) |
+| **Public Composable Fieldsets** (`fieldsetTypes()`) | `5` | `@fieldset:charter-specs`, `@fieldset:charter-cabins`, `@fieldset:charter-amenities`, `@fieldset:charter-rates`, `@fieldset:charter-operations` (attached to Page templates by `charter:scaffold:page`) |
+| **Internal Pivot Fieldset** | `1` | `charter-yacht-amenity-pivot` (maps `AMENITY_CATEGORY_FIELDS`: `comfort`, `deck`, `entertainment`, `water_toys`, `galley`, `technical`) |
+| **Block Schemas** | `8` | Embedded repeatable blocks for seasonal rate rows, date-range rate windows, quote comparison options, payment milestones, and cabin layouts |
+
+## All 8 Backed Domain Enums (`Totoglu\Charter\Domain\*`)
+
+| Enum | Cases | Helpers |
+| --- | --- | --- |
+| `BookingStatus` | `Option`, `Confirmed`, `DepositPaid`, `BalancePaid`, `Completed`, `Cancelled`, `Expired` | `isBlocking(): bool` |
+| `BookingType` | `Charter`, `Maintenance`, `OwnerUse` | Categorizes calendar blocks |
+| `CharterTerms` | `Crewed`, `Bareboat`, `AllInclusive`, `HalfBoard`, `FullBoard` | Controls APA applicability (`Bareboat` -> `0%` APA) |
+| `ExtraCalcMode` | `PerCharter`, `PerDay`, `PerWeek`, `PerPerson`, `PercentageOfBase` | Drives extra line-item calculation |
+| `ExtraPayableAt` | `WithBooking`, `AtBase` | Separates invoice total vs. check-in base fees |
+| `InquiryStage` | `New`, `Qualified`, `Quoted`, `Negotiation`, `OptionPlaced`, `Won`, `Lost` | Drives Inquiries Kanban board columns |
+| `PaymentMilestoneStatus` | `Pending`, `Paid`, `Overdue`, `Waived`, `Refunded` | Drives `paid_total` and `balance_due` calculation |
+| `PriceUnit` | `Week`, `Day`, `Hour` | Controls base tariff unit |
+
+## `CharterSeeds` Groups & Starter Contact Roles
+
+`CharterSeeds` (`charter:seed`) divides datasets into:
+
+- **`CORE_GROUPS`:** `categories`, `destinations`, `countries`, `marinas`, `features`, `amenities`, `extras`, `settings`
+- **`DEMO_GROUPS` (`--with-demo`):** `yachts`, `contacts`, `discounts`, `yacht_enrichment`, `inquiries`, `bookings`
+- **Starter `Contacts` Roles (`ensureStarterContactRoles()`):** `client`, `broker`, `agency`, `owner`, `captain`
+
+<Aside type="tip" title="Customize Blueprints Without Editing Module Code">
+  Hook `Charter::resolveBlueprint` in `site/ready.php` to add project-specific fields (such as berth numbers or flag registry codes) to any of the 26 `CharterBlueprints` definitions cleanly.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/charter/api-hooks-and-cli/', description: 'Review all 5 charter:* CLI commands, ExpireCharterHoldsTask, and troubleshooting.' },
+    { title: 'Fleet, Dual-Source & Routing', href: '/charter/fleet-dual-source-and-routing/', description: 'Attach @fieldset:charter-* fieldsets to ProcessWire pages.' },
+  ]}
+/>

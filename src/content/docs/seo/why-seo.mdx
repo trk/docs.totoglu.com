@@ -1,0 +1,37 @@
+---
+title: Why Seo?
+description: Compare ProcessWire Seo against manual template meta tags, ad-hoc sitemap scripts, and custom redirect tables.
+---
+
+import NextSteps from '../../../components/NextSteps.astro';
+
+ProcessWire gives you full control over HTML output, so many sites start by echoing `<title>` and `<meta name="description">` directly in `_main.php`. That approach works for five static pages, but as a site grows across templates, languages, social channels, and URL migrations, manual template logic quickly becomes brittle.
+
+## Manual Template Tags vs. Seo
+
+| Concern | Manual Template Logic | ProcessWire `Seo` |
+| --- | --- | --- |
+| **Title & Description Defaults** | Copy-pasted `if/else` chains across templates; easy to miss fallbacks. | Four-layer cascade: Global Settings -> Template Rules with `{title}`/`{summary}` tokens -> Page overrides -> Fluent PHP overrides. |
+| **Editorial Feedback** | Editors save pages blind without seeing character lengths or search previews. | Embedded `Seo/PreviewInspector` in page edit forms plus a 4-tab editor with live Google SERP, social card, JSON-LD, and 0 to 100 readiness scores. |
+| **Structured Data (`@graph`)** | Hand-written JSON arrays that break on escaping or disconnect `@id` references. | Linked `SchemaBuilder` graph (`#identity`, `#website`, `#webpage`, `#breadcrumb`, `#entity`) with `SchemaDiagnostic` validation. |
+| **Staging & Local Safety** | Risk of accidentally indexing staging hosts or firing GA4/GTM/Meta Pixel locally. | Environment Safeguards (`live`, `auto`, `staging`, `local`) automatically force `noindex, nofollow`, block crawlers in `/robots.txt`, and suppress tracking scripts. |
+| **URL Changes & Broken Links** | Renamed slugs create silent 404s unless manually added to `.htaccess`. | Automatic 301 redirect creation on slug changes, zero-overhead 404 matching, buffered 404 telemetry, and one-click 404 promotion. |
+| **XML Sitemaps & Manifests** | Custom template endpoints that forget `noindex` pages, images, or `hreflang`. | Paginated `/sitemap.xml` with `<image:image>`, `hreflang` alternates, XSL styling, `/robots.txt`, `/humans.txt`, `/security.txt`, `/ads.txt`, and `/llms.txt`. |
+
+## When Seo Is the Right Fit
+
+Choose `Seo` when your site needs:
+
+- Consistent search metadata and social cards across multiple ProcessWire templates and languages.
+- Editorial visibility into SEO readiness scores without leaving the ProcessWire Admin.
+- Validated Schema.org JSON-LD for articles, products, events, services, local businesses, or collections.
+- Managed redirects and 404 monitoring without editing server config files on every content update.
+
+If your site is an internal intranet or private API with no public search pages, you do not need `Seo`.
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/seo/core-concepts/', description: 'Learn the 4-layer resolution cascade, Entries storage blueprints, and 100-point scoring model.' },
+    { title: '5-Minute Quickstart', href: '/seo/quickstart/', description: 'Set up Aegean Voyages SEO metadata and live previews in five minutes.' },
+  ]}
+/>

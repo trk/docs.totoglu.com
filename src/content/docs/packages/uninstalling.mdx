@@ -1,0 +1,56 @@
+---
+title: Upgrading & Uninstalling
+description: How to upgrade Packages safely and what ___uninstall() removes during teardown.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Upgrading Packages
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-packages
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire packages:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Packages`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Packages/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Packages
+
+Uninstalling **Packages** from **Modules** (or via `php vendor/bin/wire module:uninstall Packages`) executes `___uninstall()`, which performs a complete cleanup:
+
+- Purges all stored release ZIP archives via `archiveStorage()->purgeAll()`.
+- Drops all 4 managed SQL tables (`entries_tbl_packages_downloads`, `entries_tbl_packages_activations`, `entries_tbl_packages_rate_limits`, `entries_tbl_packages_credentials`).
+- Purges all `PackagesBlueprints` collections and settings (`packages-items`, `packages-tiers`, `packages-bundles`, `packages-releases`, `packages-licenses`).
+- Removes the companion `ProcessPackages` admin page and all 3 RBAC permissions (`packages-view`, `packages-manage`, `packages-admin`).
+
+<Aside type="caution" title="Back Up Archives and Licenses First">
+  Because `___uninstall()` calls `archiveStorage()->purgeAll()` and drops the license/activation tables, back up `site/assets/packages/` and export your license ledger before uninstalling.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Introduction', href: '/packages/', description: 'Return to the Packages overview.' },
+    { title: 'Installation & Requirements', href: '/packages/installation/', description: 'Review installation prerequisites and Nginx rules.' },
+  ]}
+/>

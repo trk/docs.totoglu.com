@@ -1,0 +1,71 @@
+---
+title: Installation & Upgrades
+description: Install, verify, upgrade, and remove trk/processwire-console via Composer in any ProcessWire 3 project.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`trk/processwire-console` is a **Composer library package** (`"type": "library"`), not a ProcessWire Admin module. You install and update it exclusively through Composer; there is no module to activate under **Modules -> New**.
+
+<Aside type="note" title="Optional Developer & Operations Package">
+  You do not need `trk/processwire-console` to install or run ProcessWire modules through the ProcessWire Admin. Install it whenever you want CLI automation (`vendor/bin/wire`), background queue workers, or unified cron scheduling.
+</Aside>
+
+## Install via Composer
+
+<Steps>
+1. Require the package from your ProcessWire project root:
+
+   ```bash
+   composer require trk/processwire-console
+   ```
+
+2. Optionally install Faker if you plan to author database seeders:
+
+   ```bash
+   composer require --dev fakerphp/faker
+   ```
+
+3. Verify that the `wire` binary boots ProcessWire cleanly:
+
+   ```bash
+   php vendor/bin/wire version --json
+   ```
+
+   Expected JSON output:
+
+   ```json
+   {
+     "php": "8.5.13",
+     "processwire": "3.0.277",
+     "console": "0.2.5"
+   }
+   ```
+</Steps>
+
+## Upgrading
+
+Update the Composer package and re-check the active version:
+
+```bash
+composer update trk/processwire-console
+php vendor/bin/wire version --json
+```
+
+## Removing
+
+Because `trk/processwire-console` is a standalone Composer package, removing it does not delete your ProcessWire pages, templates, or installed modules:
+
+```bash
+composer remove trk/processwire-console
+```
+
+If you previously created database tables for migrations (`migrations`) or queues (`queue_jobs`, `failed_jobs`), drop them manually only if you no longer need that history.
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/processwire-console/quickstart/', description: 'Run your first queries, schema migration, queue worker, and Pest test.' },
+    { title: 'Migrations & Seeders', href: '/processwire-console/migrations-and-seeders/', description: 'Version-control templates, fields, roles, and seed datasets.' },
+  ]}
+/>

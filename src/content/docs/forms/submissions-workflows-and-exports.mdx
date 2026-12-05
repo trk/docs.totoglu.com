@@ -1,0 +1,77 @@
+---
+title: "Submissions, Workflows & Exports"
+description: Triage submissions in Table and Kanban views, manage multilingual forms-statuses labels, stream CSV/XLSX/JSON/XML/TXT exports, and automate retention pruning.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Every saved submission is stored in its form's compiled `forms-sub-{slug}` `Entries` blueprint and managed from **Setup -> Forms -> Submissions**.
+
+## Table & Kanban Workflows
+
+- **Table & Kanban Views:** Toggle between dense tabular columns and a drag-and-drop Kanban board (`MarkupReactKanban.js`) grouped by workflow status.
+- **Multilingual Workflow Labels (`forms-statuses`):** Four built-in statuses (`New`, `In Progress`, `Resolved`, `Spam`) are seeded automatically and customizable under **Setup -> Forms -> Labels**.
+- **Querying Submissions in PHP:**
+
+```php
+<?php namespace ProcessWire;
+
+$forms = Forms::requireInstance($wire);
+
+$recent = $forms->submissions('charter-inquiry', 'sort=-created, limit=50');
+$total = $forms->countSubmissions('charter-inquiry', 'workflow_status=new');
+```
+
+<Screenshot
+  lightSrc="/images/forms/forms-submissions-light.png"
+  darkSrc="/images/forms/forms-submissions-dark.png"
+  alt="Forms Submissions view showing three Aegean Charter Inquiry entries with Table and Kanban toggle and Export All menu"
+  caption="Filter, search, update workflow labels, and export submissions in five formats from Setup -> Forms -> Submissions."
+/>
+
+## Streaming Multi-Format Exports (`SubmissionExporter`)
+
+Export submissions interactively from **Setup -> Forms -> Submissions** (`?export=csv|xlsx|json|xml|txt` or `?export_profile=...`), programmatically in PHP, or automatically via **Export Profiles** and `RunScheduledExportsTask`:
+
+```php
+<?php namespace ProcessWire;
+
+$exporter = Forms::requireInstance($wire)->exporter();
+
+// Constant-memory streaming export to site/assets/cache/Forms/exports/
+$filePath = $exporter->exportToFile('charter-inquiry', 'xlsx', [
+    'status' => 'new',
+    'use_option_labels' => true,
+    'limit' => 500,
+]);
+
+// Profile-driven scheduled export
+$profileFile = $exporter->exportByProfileToFile('weekly-charter-leads');
+
+// Clean up temporary export file after streaming or emailing
+$exporter->cleanupExportFile($filePath);
+```
+
+`SubmissionExporter` automatically excludes `password` and sensitive columns so secrets are never written into downloadable spreadsheets.
+
+## Element Mapping & Maintenance Automation
+
+- **Element Mapping (`Forms::executeElementMapping`):** Map submitted form fields directly onto new ProcessWire Pages or `Entries` items during `SubmissionPipeline::submit()`.
+- **Scheduled Maintenance (`FormsMaintenanceRunner`):**
+  - `PruneFormSubmissionsTask`: Removes expired submissions and stale staged uploads nightly according to per-form retention policies (`$forms->pruneExpiredSubmissions()`).
+  - `SendFormsDigestTask`: Sends daily or weekly submission summary digests (`$forms->sendDigestSummary()`).
+  - `RunScheduledExportsTask`: Executes recurring export profiles (`$forms->runScheduledExports()`).
+  - `MonitorFormsHealthTask`: Runs deduplicated diagnostics and alerts administrators on repeated delivery failures (`$forms->runHealthCheck()`).
+
+<Aside type="tip" title="Authenticated Attachment Downloads">
+  Uploaded files attached to submissions are served exclusively through `ProcessForms::___executeDownload()` with `canViewForm()` authorization, streaming `Media` Private Vault assets first with `EntryFilesManager` fallback.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Spam Defense, Encryption & Drafts', href: '/forms/spam-encryption-and-drafts/', description: 'Configure multi-layer spam protection, FieldValueCipher encryption, and server-side drafts.' },
+    { title: 'Notifications, Webhooks & PDFs', href: '/forms/notifications-webhooks-and-pdf/', description: 'Set up routed emails, signed webhooks, and pure-PHP PDF documents.' },
+  ]}
+/>

@@ -1,0 +1,87 @@
+---
+title: Global Settings & Identity
+description: Reference all 5 tabs of Global SEO Settings (seo-settings) and all 4 tabs of Site Identity & Schema.org (seo-identity) with Aegean Voyages examples.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Global defaults and brand identity live in two revisioned `Entries` singletons (`revisions: 10`) under **Setup -> SEO -> Settings** and **Setup -> SEO -> Identity**. Both require the `seo-admin` permission.
+
+## Global SEO Settings (`seo-settings`)
+
+<Screenshot
+  lightSrc="/images/seo/seo-settings-light.png"
+  darkSrc="/images/seo/seo-settings-dark.png"
+  alt="Setup SEO Settings displaying General and Titles tab configured for Aegean Voyages with Site Name, Title Separator, Robots Directive, Environment Mode, Title Templates, Meta Description, Canonical Base URL, and Trailing Slash Policy"
+  caption="Global SEO Settings organizes site-wide metadata defaults, social fallbacks, scripts, sitemaps, and crawler files into five tabs."
+/>
+
+### Tab 1: General & Titles (`tab_general`)
+
+- **`site_name`** *(multi-language)*: Brand name exposed as `{site_name}` and `og:site_name` (for example, `Aegean Voyages`).
+- **`title_separator`**: Separator character for `{sep}` (`|`, `-`, `·`, `•`, `:`).
+- **`default_robots`**: Site-wide default directive (`index,follow`, `noindex,nofollow`, `index,nofollow`, `noindex,follow`).
+- **`environment`**: Environment safeguard mode (`live`, `auto`, `staging`, `local`).
+- **`default_title_template`** *(multi-language)*: Default pattern such as `{title} {sep} {site_name}`.
+- **`homepage_title_template`** *(multi-language)*: Dedicated root homepage (`id=1`) pattern such as `{site_name} {sep} Private Yacht Charters in Greece & Turkey`.
+- **`default_description`** *(multi-language, max 160 chars)*: Fallback meta description when a page summary is empty.
+- **`canonical_base_url`**: Optional canonical origin (`https://aegeanvoyages.example`); defaults to the active ProcessWire HTTP host.
+- **`trailing_slash_policy`**: `preserve` (ProcessWire default), `enforce` (always end with `/`), or `strip` (remove trailing `/` except root).
+- **`site_icon`**: Square favicon/site icon (at least 48x48, recommended 512x512 PNG or SVG) emitted as `<link rel="icon">` tags. Supports the `Media` library when installed.
+
+### Tab 2: Social & Open Graph (`tab_social`)
+
+- **`default_og_type`**: Fallback `og:type` (`website`, `article`, `product`).
+- **`default_twitter_card`**: Fallback X card layout (`summary_large_image`, `summary`).
+- **`twitter_site_handle`**: Brand handle prefixed with `@` (for example, `aegeanvoyages`).
+- **`default_og_image`**: Fallback 1200x630 social share image when a page has neither `og_image` nor a template fallback image.
+
+### Tab 3: Verification & Scripts (`tab_verification`)
+
+- **Search Console Tokens**: `google_site_verification`, `bing_site_verification` (`msvalidate.01`), and `yandex_site_verification` (enter the content token only, not the full `<meta>` tag).
+- **Analytics IDs**: `gtm_container_id` (`GTM-XXXXXXX`), `ga4_measurement_id` (`G-XXXXXXXXXX`), and `meta_pixel_id` (numeric ID). Automatically suppressed in non-live environments.
+- **`extra_meta`**: Site-wide key/value `<meta name="..." content="...">` pairs (such as `facebook-domain-verification` or `theme-color`).
+- **Custom HTML Snippets**: `scripts_head`, `scripts_body_open`, and `scripts_body_close` rendered via `$seo->render()`, `$seo->renderBodyOpen()`, and `$seo->renderBodyClose()`.
+
+### Tab 4: Sitemaps & Redirects (`tab_sitemaps`)
+
+- **`sitemap_enabled`** (default `true`) and **`sitemap_page_size`** (default `1000`, range `50` to `50000`).
+- **`redirects_enabled`** (default `true`) and **`redirects_auto_create`** (default `true`, automatically creates a `301` redirect whenever a published page URL changes).
+- **`monitor_log_404`** (default `true`), **`monitor_max_404_logs`** (default `5000`), and **`monitor_404_rate_limit`** (default `60` new 404 entries per minute before excess hits buffer in `WireCache`).
+
+### Tab 5: Robots & AI (`tab_robots`)
+
+- **`robots_txt_content`**: Custom `/robots.txt` rules (your `/sitemap.xml` reference is appended automatically when sitemaps are enabled).
+- **`humans_txt_content`**: Custom `/humans.txt` content (auto-generated from Creator fields when left blank).
+- **`llms_txt_content`**: Markdown guide served at `/llms.txt` for AI assistants and crawlers.
+- **`security_txt_content`**: Served at `/.well-known/security.txt` and `/security.txt` (returns 404 when blank).
+- **`ads_txt_content`**: Served at `/ads.txt` (returns 404 when blank).
+
+---
+
+## Site Identity & Schema.org (`seo-identity`)
+
+<Screenshot
+  lightSrc="/images/seo/seo-identity-light.png"
+  darkSrc="/images/seo/seo-identity-dark.png"
+  alt="Setup SEO Identity screen configured as TravelAgency for Aegean Voyages Charter and Travel with Alternate Name, Entity Description, Official Website URL, and tabs for Location, Socials, and Creator"
+  caption="Site Identity populates the root #identity, #website, and #creator nodes across every page's JSON-LD @graph."
+/>
+
+1. **Entity & Contact (`tab_entity`)**: `entity_type` (`Organization`, `Corporation`, `LocalBusiness`, `Hotel`, `TravelAgency`, `Person`), `entity_name`, `alternate_name`, `entity_description`, `entity_url`, `entity_logo`, `contact_email`, `contact_phone`, and `contact_type`.
+2. **Location & LocalBusiness (`tab_location`)**: `address_street`, `address_locality`, `address_region`, `address_postal_code`, `address_country` (ISO alpha-2), `geo_latitude`, `geo_longitude`, plus `price_range` and `opening_hours` (shown for `LocalBusiness`, `Hotel`, and `TravelAgency`).
+3. **Socials & `@graph` (`tab_socials`)**: `social_profiles` (`sameAs` key/value URLs), `enable_breadcrumbs_schema` (default `true`), and optional `enable_website_search_action` + `website_search_url_template` (`/search/?q={search_term_string}`).
+4. **Creator (`tab_creator`)**: `creator_type` (`Organization` or `Person`), `creator_name`, `creator_url`, and `creator_email` emitted as `#creator` in JSON-LD and used to auto-generate `/humans.txt`.
+
+<Aside type="note" title="Semantic SearchAction Only">
+  Enable `enable_website_search_action` only when your site actually serves a working search endpoint at the configured URL template. Google retired Sitelinks Search Box rich results, so `SearchAction` acts strictly as semantic Schema.org metadata.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Template Rules & Page Editor', href: '/seo/template-rules-and-page-editor/', description: 'Override defaults per template with field tokens and per-page SEO fields.' },
+    { title: 'Sitemaps & Crawler Manifests', href: '/seo/sitemaps-and-crawler-manifests/', description: 'Inspect how /sitemap.xml, /robots.txt, and /llms.txt are generated.' },
+  ]}
+/>

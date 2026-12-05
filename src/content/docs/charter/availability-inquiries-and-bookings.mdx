@@ -1,0 +1,51 @@
+---
+title: Availability, Inquiries & Bookings
+description: Manage Kanban Inquiries & Quotes, Bookings & Calendar, half-open AvailabilityEngine checks, BookingWorkflowService conversions, payment milestones, option hold expiration, and CharterNotifier emails.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Charter` connects lead capture, multi-yacht quote comparisons, option holds, confirmed charters, and payment milestone schedules in one coherent pipeline.
+
+## 1. Inquiries & Quotes Pipeline (`./inquiries/`)
+
+<Screenshot
+  lightSrc="/images/charter/charter-inquiries-light.png"
+  darkSrc="/images/charter/charter-inquiries-dark.png"
+  alt="Setup Charter Inquiries and Quotes Kanban board displaying New, Qualified, Quoted, Negotiation, Option Placed, Won, and Lost columns with inquiry cards, preferred dates, guests, and max budgets"
+  caption="Inquiries & Quotes switches between Kanban and Table views across all 7 InquiryStage workflow columns."
+/>
+
+Track inbound leads across `InquiryStage` (`New`, `Qualified`, `Quoted`, `Negotiation`, `OptionPlaced`, `Won`, `Lost`), attach multiple yacht comparison options (`quote_options`), and convert an inquiry (or a chosen `quote_option_id`) into a locked `Option` booking in one click (`./convert-inquiry/` or `BookingWorkflowService::convertInquiryToBooking()`).
+
+## 2. Bookings & Calendar (`./bookings/`)
+
+<Screenshot
+  lightSrc="/images/charter/charter-bookings-light.png"
+  darkSrc="/images/charter/charter-bookings-dark.png"
+  alt="Setup Charter Bookings and Calendar Month view showing December 2026 option holds and confirmed charters with Month, Week, Agenda, Timeline, Kanban, and Table switchers"
+  caption="Bookings & Calendar visualizes charters, maintenance dry-docks, and owner-use blocks across Month, Week, Agenda, Timeline, Kanban, and Table views."
+/>
+
+- **Half-Open Availability (`AvailabilityEngine`):** Evaluates `[check_in, check_out)` intervals (`isAvailable()`, `findConflicts()`, `findUnavailableYachtRefs()`) across blocking `BookingStatus` cases (`Option`, `Confirmed`, `DepositPaid`, `BalancePaid`, `Completed`) and all `BookingType`s (`Charter`, `Maintenance`, `OwnerUse`). Same-day `09:00` checkout and `17:00` checkin never conflict.
+- **Payment Milestones:** `BookingWorkflowService::normalizeAndSyncBooking()` assigns `booking_code`, applies marina/settings check-in/out times, sets `hold_until` on `Option` bookings, and computes `paid_total` and `balance_due` from `payment_schedule` blocks (excluding `security_deposit` and subtracting refunds).
+- **Recalculation:** Click **Recalculate** (`./recalculate-booking/` or `recalculateBookingPricing($booking, true)`) to refresh totals and optionally regenerate payment milestones.
+
+## 3. Automated Option Hold Expiration & Notifications
+
+- **`ExpireCharterHoldsTask` (`*/15 * * * *`):** Runs `expireOverdueHolds()` to transition expired `Option` bookings (`hold_until <= now`) to `BookingStatus::Expired` and triggers `CharterNotifier::notifyExpiringHolds()` for options expiring within 24 hours (deduplicated for 7 days in `WireCache` `'Charter.HoldNotice'`).
+- **Manual CLI Run:** `php vendor/bin/wire charter:expire-holds --notify-expiring --dry-run --json`.
+- **Notifications (`CharterNotifier`):** Dispatches `notifyNewInquiry()`, `notifyOptionPlaced()`, `notifyExpiringHolds()`, and `notifyHoldExpired()` via ProcessWire `WireMail` (with `fake()`, `clearFake()`, and `recorded()` helpers for Pest tests).
+
+<Aside type="tip" title="DST-Safe Wall-Clock Dates">
+  `CharterDateTime::addDays()` performs wall-clock arithmetic in the configured timezone (`CharterDateTime::resolveTimezone()`), ensuring 17:00 embarkation and 09:00 disembarkation times stay exact even across Daylight Saving Time transitions.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Proposals & Sibling Integrations', href: '/charter/proposals-and-integrations/', description: 'Share branded/unbranded HMAC proposals and connect Ai, Forms, Seo, and Media.' },
+    { title: 'PHP API, Hooks & CLI', href: '/charter/api-hooks-and-cli/', description: 'Review all 5 charter:* CLI commands and ExpireCharterHoldsTask.' },
+  ]}
+/>

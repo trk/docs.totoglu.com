@@ -1,0 +1,144 @@
+---
+title: 5-Minute Quickstart
+description: Scaffold your first Entries collection blueprint, add records in Setup -> Entries, and render them in a ProcessWire template.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+In this walkthrough, you will scaffold a `seasons` collection, customize its fields, create a record in the admin workspace, and display published seasons in a ProcessWire template.
+
+<Steps>
+1. **Scaffold a collection blueprint**
+
+   Run `make:entry` from your project root to generate `site/entries/collections/seasons.yaml`:
+
+   ```bash
+   php vendor/bin/wire make:entry seasons --kind=collection
+   ```
+
+2. **Define your fields**
+
+   Open `site/entries/collections/seasons.yaml` and replace its contents with a practical schema:
+
+   ```yaml title="site/entries/collections/seasons.yaml"
+   title: Charter Seasons
+   kind: collection
+   icon: calendar
+   labelField: title
+   columns: [title, code, rate_multiplier, is_peak]
+   filters: [is_peak]
+   sort: sort
+   unique: code
+   publishable: true
+   revisions: 10
+
+   fields:
+     title:
+       type: text
+       label: Season Name
+       required: true
+       index: true
+       columnWidth: 50
+
+     code:
+       type: text
+       label: Season Code
+       required: true
+       index: true
+       pattern: '/^[A-Z0-9_-]{2,16}$/'
+       columnWidth: 25
+
+     rate_multiplier:
+       type: float
+       label: Rate Multiplier
+       default: 1.0
+       min: 0.1
+       max: 10.0
+       index: true
+       columnWidth: 25
+
+     is_peak:
+       type: toggle
+       label: Peak Season
+       index: true
+       columnWidth: 50
+   ```
+
+3. **Create a record**
+
+   You can add your first record from the Admin UI or through PHP.
+
+   <Tabs>
+     <TabItem label="Admin UI">
+       1. Open **Setup -> Entries -> Collections -> Charter Seasons**.
+       2. Click **Add Charter Seasons**.
+       3. Enter `High Season (July - August)` for **Season Name**, `HIGH_2026` for **Season Code**, `1.45` for **Rate Multiplier**, and toggle **Peak Season** on.
+       4. Click **Save**.
+     </TabItem>
+     <TabItem label="PHP">
+       ```php title="site/ready.php or one-off script"
+       <?php
+
+       declare(strict_types=1);
+
+       namespace ProcessWire;
+
+       $entries = wire()->entries;
+
+       $season = $entries->create('seasons', [
+       	'title' => 'High Season (July - August)',
+       	'code' => 'HIGH_2026',
+       	'rate_multiplier' => 1.45,
+       	'is_peak' => true,
+       ]);
+
+       $entries->save($season);
+       ```
+     </TabItem>
+   </Tabs>
+
+4. **Display entries in a ProcessWire template**
+
+   Query published seasons with `$entries->find()` and enable output formatting (`of(true)`) before printing values to HTML:
+
+   ```php title="site/templates/home.php"
+   <?php
+
+   declare(strict_types=1);
+
+   namespace ProcessWire;
+
+   $seasons = wire()->entries->find('type=seasons, status=published, sort=-rate_multiplier, limit=10');
+
+   if ($seasons->count() > 0) {
+   	echo '<ul class="season-list">';
+   	foreach ($seasons->of(true) as $season) {
+   		$title = $sanitizer->entities((string) $season->get('title'));
+   		$code = $sanitizer->entities((string) $season->get('code'));
+   		$multiplier = (float) $season->get('rate_multiplier');
+   		echo "<li><strong>{$title}</strong> ({$code}): {$multiplier}x</li>";
+   	}
+   	echo '</ul>';
+   }
+   ```
+</Steps>
+
+<Aside type="tip">
+  Need global site settings instead of a list? Run `php vendor/bin/wire make:entry general_settings --kind=single` and read it anywhere with `$settings = wire()->entries->single('general_settings');`.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'The Admin Workspace',
+      description: 'Tour every section of Setup -> Entries, including command search and maintenance tools.',
+      href: '/entries/admin-workspace/',
+    },
+    {
+      title: 'Connecting Entries to Pages',
+      description: 'Attach blueprints directly to ProcessWire page templates with FieldtypeEntries.',
+      href: '/entries/page-connector/',
+    },
+  ]}
+/>

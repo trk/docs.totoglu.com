@@ -1,0 +1,82 @@
+---
+title: 5-Minute Quickstart
+description: Search available yachts, compute an itemized EUR/USD quote with PricingEngine, convert an inquiry into a locked option booking, and share an HMAC proposal link in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart runs the **Aegean Voyages** (`aegeanvoyages.example`) charter workflow from `site/modules/Charter/examples/real-world/`.
+
+## End-to-End Brokerage Flow
+
+<Steps>
+1. **Search Available Yachts With `FleetSearchService`:**
+
+   ```php
+   <?php declare(strict_types=1);
+
+   namespace ProcessWire;
+
+   $charter = Charter::requireInstance($wire);
+
+   $results = $charter->fleet()->search([
+   	'check_in' => '2026-07-11',
+   	'check_out' => '2026-07-18',
+   	'guests' => 8,
+   	'cabins_min' => 4,
+   	'currency' => 'EUR',
+   	'limit' => 12,
+   ]);
+   ```
+
+2. **Compute an Itemized Multi-Currency Quote With `PricingEngine`:**
+
+   ```php
+   $quote = $charter->pricing()->calculate([
+   	'yacht_ref' => 'entry:' . $yacht->id,
+   	'check_in' => '2026-07-11',
+   	'check_out' => '2026-07-18',
+   	'guests' => 8,
+   	'currency' => 'USD',
+   ]);
+
+   echo "{$quote->nights} nights | Net: {$quote->netCharterFee} {$quote->currencyCode} | Grand Total: {$quote->grandTotal}";
+   ```
+
+3. **Capture an Inquiry & Convert to an Option Booking:**
+
+   ```php
+   $workflow = $charter->workflow();
+
+   $inquiry = $workflow->createInquiryFromSubmission([
+   	'client_name' => 'Elena Rossi',
+   	'client_email' => 'elena.rossi@aegeanvoyages.example',
+   	'yacht_ref' => 'entry:' . $yacht->id,
+   	'check_in' => '2026-07-11',
+   	'check_out' => '2026-07-18',
+   	'guests' => 8,
+   ]);
+
+   // Acquires CharterWriteLock and verifies half-open [check_in, check_out) availability
+   $booking = $workflow->convertInquiryToBooking($inquiry);
+   ```
+
+4. **Generate a Branded or Unbranded HMAC Proposal Link:**
+
+   ```php
+   $brandedUrl = $charter->proposals()->shareUrl('booking', (string) $booking->id, branded: true, ttlSeconds: 604800);
+   $unbrandedUrl = $charter->proposals()->shareUrl('booking', (string) $booking->id, branded: false, ttlSeconds: 604800);
+   ```
+</Steps>
+
+<Aside type="tip" title="Automate Option Hold Expiration">
+  Ensure your system cron runs `php vendor/bin/wire schedule:run` every minute so `ExpireCharterHoldsTask` (`*/15 * * * *`) automatically expires overdue option holds and sends 24-hour expiry warnings.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/charter/admin-workspace/', description: 'Tour every section of Setup -> Charter.' },
+    { title: 'Seasonal Pricing & Rate Matrix', href: '/charter/pricing-and-rate-matrix/', description: 'Configure yearless rates and bulk price adjustments.' },
+  ]}
+/>

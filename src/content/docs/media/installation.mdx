@@ -1,0 +1,77 @@
+---
+title: Installation & Requirements
+description: Check PHP, ProcessWire, and image driver requirements, install trk/processwire-media via Composer, and verify the health of your installation with media:doctor.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Requirements
+
+| Requirement | Version / Details |
+|---|---|
+| **PHP** | `>= 8.4` (`ext-fileinfo`, `ext-json`, `ext-mbstring` required) |
+| **Image Engine (Bundled)** | `intervention/image` v4.4 + `intervention/image-driver-vips` + `intervention/imagehash` (auto-detects `Vips -> Imagick -> GD`) |
+| **Optional PHP Extensions** | `ext-zip` (public gallery & bulk ZIP downloads), `ext-exif` (EXIF auto-orientation & metadata), `Imagick` (automatic PDF first-page JPEG covers) |
+| **ProcessWire** | `>= 3.0.271` |
+| **Required Modules** | `Inertia`, `React`, `Entries` |
+| **Optional CLI** | `trk/processwire-console` (`vendor/bin/wire`) for `media:*` commands, queue workers, and daily maintenance |
+
+## Installation Steps
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Require the package and its bundled image/storage PHP libraries:
+
+       ```bash
+       composer require trk/processwire-media
+       ```
+
+    2. Refresh and install `Media`:
+
+       ```bash
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire module:install --name=Media
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Ensure `intervention/image` and `league/flysystem` packages are available via your project's Composer `vendor/autoload.php`.
+    2. Log in as a superuser and navigate to **Modules -> New**.
+    3. Use **Add Module from Directory** (enter `Media`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    4. Click **Modules -> Refresh**, locate **Media** under the **Site** tab, and click **Install**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Ensure `intervention/image` and `league/flysystem` are installed in `vendor/autoload.php`.
+    2. Download and extract the release archive into `site/modules/Media/`.
+    3. Open **Modules -> Refresh** in the ProcessWire admin (or run `php vendor/bin/wire module:refresh`).
+    4. Click **Install** next to **Media** under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+Installing `Media` automatically installs `ProcessMedia` (**Setup -> Media**), `FieldtypeMedia`, and `InputfieldMedia`, creates the five RBAC permissions (`media-admin`, `media-view`, `media-upload`, `media-delete`, `media-share`), and provisions the hidden `media_*` blueprints and `entries_tbl_media_*` Managed SQL Tables.
+
+### Verify Installation & Open Workspace
+
+```bash
+php vendor/bin/wire media:doctor --json
+```
+
+Navigate to **Setup -> Media** (or launch **Media** from **Admin -> Workspace**) to start uploading assets, organizing folders, and configuring crop presets.
+
+<Aside type="tip">
+  `Media` bundles its own self-contained `ImageEngine` (`Vips -> Imagick -> GD`) and never hooks or overrides ProcessWire's core `Pageimage` class.
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', description: 'Upload an asset, generate a WebP crop, and query FieldtypeMedia.', href: '/media/quickstart/' },
+    { title: 'Settings & Configuration', description: 'Review all 6 settings tabs and $config->media options.', href: '/media/settings-and-configuration/' },
+  ]}
+/>

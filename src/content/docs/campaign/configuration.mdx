@@ -1,0 +1,83 @@
+---
+title: Settings & Configuration
+description: Reference all 23 CampaignSettings fields across 5 tabs in Setup > Campaigns > Settings, custom route prefixes, secret masking, and Demo Mode guards.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Global settings live in the `campaign-settings` singleton under **Setup > Campaigns > Settings** (requiring `campaign-admin`) and are exposed in PHP as an immutable `Totoglu\Campaign\Domain\CampaignSettings` snapshot (`$campaign->settings()`).
+
+<Screenshot
+  lightSrc="/images/campaign/campaign-settings-light.png"
+  darkSrc="/images/campaign/campaign-settings-dark.png"
+  alt="Setup Campaigns Settings screen displaying General and Brand, Delivery and Throttling, Tracking and Privacy, Provider Webhooks, and Ecosystem Integrations tabs"
+  caption="Setup > Campaigns > Settings organizes all 23 global configuration fields into 5 tabs."
+/>
+
+## Tab 1: General & Brand (`tab_general`)
+
+| Setting Key | Type | Default | Description |
+|---|---|---|---|
+| `default_from_name` | `string` | `Campaign` | Default sender display name when not overridden on a Campaign Type or Campaign. |
+| `default_from_email` | `email` | `noreply@<host>` | Validated sender email address. |
+| `default_reply_to` | `email` | `""` | Optional default Reply-To email address. |
+| `brand_name` | `string` | `Campaign` | Brand name injected into `{{brand.name}}` and default email layout headers. |
+| `brand_color` | `hex` | `#2563eb` | Six-digit hex accent color (`^#[0-9a-fA-F]{6}$`) used for buttons and links in Rich Text brand layouts. |
+| `brand_logo` | `image` | `""` | Optional brand logo resolved to an absolute HTTP(S) URL (`brandLogoUrl`). |
+| `email_footer_html` | `html` | `""` | Default footer markup appended to Rich Text brand layouts (physical address, legal notice, `[unsubscribe]`). |
+| `route_prefix` | `string` | `/_campaign` | Public URL prefix for tracking, confirmation, unsubscribe, preferences, signup, and webhook routes (normalized via `CampaignSettings::normalizeRoutePrefix()` and indexed via `resolveConfiguredUrlPrefixes()`). |
+
+## Tab 2: Delivery & Throttling (`tab_delivery`)
+
+| Setting Key | Type | Default | Description |
+|---|---|---|---|
+| `batch_size` | `int` | `50` | Recipients processed per background queue batch (`1` to `1000`). |
+| `batch_delay_seconds` | `int` | `10` | Delay in seconds between consecutive batches (`0` to `3600`). |
+| `max_retries` | `int` | `3` | Maximum automatic retry attempts for transient mailer errors (`0` to `10`). |
+| `test_mode` | `bool` | `false` | Runs rendering and queue logic without sending live external emails. |
+
+## Tab 3: Tracking & Privacy (`tab_privacy`)
+
+| Setting Key | Type | Default | Description |
+|---|---|---|---|
+| `enable_open_tracking` | `bool` | `true` | Injects the 43-byte transparent GIF open pixel (`/_campaign/o/{token}.gif`). |
+| `enable_link_tracking` | `bool` | `true` | Rewrites eligible links into `/_campaign/c/{token}` tracked redirects. |
+| `anonymous_tracking` | `bool` | `false` | Records aggregate open/click counts without storing subscriber IP addresses or User-Agent strings. |
+| `soft_bounce_threshold` | `int` | `3` | Consecutive soft bounces before automatically escalating an address to `campaign_suppressions` (`1` to `20`). |
+| `event_retention_days` | `int` | `180` | Retention window in days before `PruneCampaignDataTask` purges aged `campaign_events` rows (`0` disables pruning). |
+| `anonymize_after_days` | `int` | `90` | Days after which `PruneCampaignDataTask` or `campaign:anonymize` scrubs PII from event rows (`0` disables automatic aging). |
+| `pending_opt_in_expire_days` | `int` | `14` | Days before unconfirmed Double Opt-In subscriptions expire and are cleaned up (`0` disables expiration). |
+
+## Tab 4: Provider Webhooks (`tab_webhooks`)
+
+Write-only `secret` fields masked by `CampaignSecretMasker` (never echoed back to the browser):
+
+- `webhook_secret_ses` (Amazon SES)
+- `webhook_secret_postmark` (Postmark)
+- `webhook_secret_mailgun` (Mailgun)
+- `webhook_secret_sendgrid` (SendGrid)
+- `webhook_secret_resend` (Resend)
+- `webhook_secret_brevo` (Brevo)
+- `webhook_secret_mailersend` (MailerSend)
+- `webhook_secret_generic` (Generic HMAC-SHA256)
+
+## Tab 5: Ecosystem Integrations (`tab_integrations`)
+
+| Setting Key | Type | Default | Description |
+|---|---|---|---|
+| `forms_auto_subscribe` | `bool` | `true` | Enables automatic subscription handling on `Forms::afterSubmit` when `Forms` is installed. |
+| `account_role_sync_enabled` | `bool` | `true` | Synchronizes `Account` / ProcessWire user roles onto role-bound Mailing Lists. |
+| `forward_headless_webhooks` | `bool` | `true` | Forwards `Campaign` delivery and engagement events to `Headless` outbound webhooks. |
+
+<Aside type="caution">
+  Make sure `$config->httpHosts` is configured accurately in `site/config.php` so `CampaignUrlSupport` builds valid absolute URLs for logos, tracked links, Double Opt-In links, and unsubscribe endpoints during CLI and queue runs.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Admin Workspace & Permissions', description: 'Review the 3-tier RBAC matrix and React Data Providers.', href: '/campaign/admin-workspace/' },
+    { title: 'Campaigns, Types & Templates', description: 'Configure Campaign Types and all 4 authoring modes.', href: '/campaign/campaigns-and-templates/' },
+  ]}
+/>

@@ -1,0 +1,92 @@
+---
+title: The Admin Workspace
+description: Tour all 10 views inside Setup -> Payments across Payments & Ledger, Subscriptions, Gateways & Events, and Configuration.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessPayments` mounts a dedicated React + Inertia workspace at **Setup -> Payments** containing 10 views organized across 4 sidebar groups: **Payments & Ledger** (`Overview`, `Transactions`, `Payment Links`, `Saved Sources`), **Subscriptions** (`Subscriptions`, `Plans`, `Invoices`), **Gateways & Events** (`Gateways`, `Webhooks`), and **Configuration** (`Settings`).
+
+## Overview & Ledger Transactions
+
+**Overview** aggregates captured revenue, Monthly Recurring Revenue (MRR), active subscriptions, open authorizations, active gateways, past-due accounts, open payment links, and failed webhooks, alongside one-click **Run Test Payment** and **+ New Subscription** controls.
+
+<Screenshot
+  lightSrc="/images/payments/payments-overview-light.png"
+  darkSrc="/images/payments/payments-overview-dark.png"
+  alt="Payments Overview screen displaying captured transaction totals, active gateways, billing plans, recent ledger entries, and CLI helper snippets"
+  caption="Overview brings together financial KPIs, configured gateways, active plans, and copyable reconciliation commands."
+/>
+
+**Transactions** exposes the full multi-gateway ledger with status filters, saved views, CSV/JSON export, parent/child `transaction-tree` inspection, and action drawers for captures, refunds, and voids.
+
+<Screenshot
+  lightSrc="/images/payments/payments-transactions-light.png"
+  darkSrc="/images/payments/payments-transactions-dark.png"
+  alt="Payments Transactions ledger showing EUR 4,900.00 capture and authorize entries for CHR-2026-104 alongside package purchase rows"
+  caption="Transactions tracks every authorize, purchase, capture, refund, and void linked to its payable reference."
+/>
+
+## Payment Links, Subscriptions & Plans
+
+**Payment Links** lists open, paid, and expired `/pay/{token}` hosted checkout URLs with expiry timestamps and quick creation controls.
+
+<Screenshot
+  lightSrc="/images/payments/payments-links-light.png"
+  darkSrc="/images/payments/payments-links-dark.png"
+  alt="Payments Links table showing Final Balance Gulet Blue Horizon EUR 9,800.00 Open link alongside paid commercial checkout links"
+  caption="Generate and track single-use hosted checkout links directly from Setup -> Payments -> Payment Links."
+/>
+
+**Subscriptions** and **Plans** manage recurring billing lifecycles (including plan switching, pausing, resuming, and reactivating canceled subscriptions via `reactivate`), trial periods, customer anonymization records, and plan catalogs.
+
+<Screenshot
+  lightSrc="/images/payments/payments-subscriptions-light.png"
+  darkSrc="/images/payments/payments-subscriptions-dark.png"
+  alt="Payments Subscriptions table showing Claire Beaumont trialing Aegean Club Pro at EUR 199.00 per month alongside anonymized historical rows"
+  caption="Subscriptions tracks active, trialing, paused, past-due, and canceled subscriptions while preserving anonymized ledger history."
+/>
+
+<Screenshot
+  lightSrc="/images/payments/payments-plans-light.png"
+  darkSrc="/images/payments/payments-plans-dark.png"
+  alt="Payments Plans list showing Aegean Club Pro at EUR 199.00 per month with 14-day trial"
+  caption="Define recurring plans with currency, cadence, trial days, and optional gateway pinning in Setup -> Payments -> Plans."
+/>
+
+## Gateways, Webhooks & Settings
+
+**Gateways** displays active configured gateway instances (with copyable `/_payments/webhook/{handle}` URLs and capability pills) above the catalog of installed drivers (`Manual`, `Dummy`, `Stripe`, `PayPal`, `Paddle`, `iyzico`, and custom drivers).
+
+<Screenshot
+  lightSrc="/images/payments/payments-gateways-light.png"
+  darkSrc="/images/payments/payments-gateways-dark.png"
+  alt="Payments Gateways view showing configured gateways with inbound webhook endpoints and installed payment driver cards with capability badges"
+  caption="Configure multiple gateway instances from any installed driver and copy their exact inbound webhook URLs."
+/>
+
+**Webhooks** logs every verified inbound event with event ID, gateway handle, event type, processed status, and one-click `replay-webhook` controls.
+
+<Screenshot
+  lightSrc="/images/payments/payments-webhooks-light.png"
+  darkSrc="/images/payments/payments-webhooks-dark.png"
+  alt="Payments Webhooks log displaying processed Stripe, Paddle, and iyzico webhook events"
+  caption="Webhooks provides a searchable audit trail of every inbound provider event."
+/>
+
+**Settings** configures default gateway routing, default billing currency, public webhook base URL, max webhook payload size, default payment link TTL, async queue processing, subscription lifecycle policy, and Account notification triggers.
+
+<Screenshot
+  lightSrc="/images/payments/payments-settings-light.png"
+  darkSrc="/images/payments/payments-settings-dark.png"
+  alt="Payments Settings screen showing default gateway, EUR billing currency, max webhook payload size, 72-hour payment link TTL, and async webhook queue toggle"
+  caption="Configure routing defaults, webhook payload caps, payment link expiry, and background queue dispatch in Setup -> Payments -> Settings."
+/>
+
+<NextSteps
+  items={[
+    { title: 'One-Time, Links & Saved Sources', href: '/payments/one-time-links-and-sources/', description: 'Learn authorize, purchase, capture, refund, void, payment links, and vaulted sources.' },
+    { title: 'Subscriptions, Usage & Marketplace', href: '/payments/subscriptions-usage-and-marketplace/', description: 'Manage recurring subscriptions, metered usage, invoices, and sub-merchant splits.' },
+  ]}
+/>

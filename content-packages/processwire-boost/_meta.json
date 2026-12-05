@@ -1,0 +1,26 @@
+{
+  "slug": "processwire-boost",
+  "title": "ProcessWire Boost",
+  "version": "0.4.1",
+  "qualityGate": "v2",
+  "icon": "rocket",
+  "vectorIcon": "sparkles",
+  "sidebar": [
+    {
+      "label": "Overview",
+      "items": [
+        { "label": "Introduction", "slug": "processwire-boost" },
+        { "label": "Installation & Upgrades", "slug": "processwire-boost/installation" },
+        { "label": "5-Minute Quickstart", "slug": "processwire-boost/quickstart" }
+      ]
+    },
+    {
+      "label": "MCP, Agents & Skills",
+      "items": [
+        { "label": "MCP Server & 28 Tools", "slug": "processwire-boost/mcp-server-and-tools" },
+        { "label": "15 Agents, Guidelines & Skills", "slug": "processwire-boost/agents-guidelines-and-skills" },
+        { "label": "Module Authors, CLI & Troubleshooting", "slug": "processwire-boost/module-authors-and-cli" }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+---
+title: Installation & Requirements
+description: Install ProcessWire Payments via Composer or ProcessWire Admin, configure gateways, and verify with payments:doctor.
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Prerequisites
+
+- **PHP 8.4+** with `sodium`, `openssl`, and `pdo_mysql` extensions.
+- **ProcessWire 3.0.271+** with `Inertia`, `React`, `Entries`, `Contacts`, and `Currency` installed and active.
+- **HTTPS** in production for signed inbound webhooks (`/_payments/webhook/{gatewayHandle}`) and `/pay/{token}` hosted links.
+
+## Install the Module
+
+<Tabs>
+  <TabItem label="Composer">
+    ```bash
+    composer require trk/processwire-payments
+    php vendor/bin/wire module:install Payments --json
+    ```
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Log in as a superuser and navigate to **Modules -> New**.
+    2. Use **Add Module from Directory** (enter `Payments`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    3. Click **Modules -> Refresh**, locate **Payments** under the **Site** tab, and click **Install**. ProcessWire automatically installs `ProcessPayments` at **Setup -> Payments**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Download and extract the release directory into `site/modules/Payments/`.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`).
+    3. Click **Install** next to **Payments** under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+On installation, Payments provisions `PaymentsBlueprints`, creates the `entries_tbl_payments_*` managed SQL tables, installs its four RBAC permissions (`payments-admin`, `payments-manage`, `payments-refund`, `payments-view`), and registers the built-in `Manual` and `Dummy` drivers alongside any installed gateway modules.
+
+## Verify Your Setup
+
+```bash
+php vendor/bin/wire payments:doctor --json
+php vendor/bin/wire payments:gateways:list --json
+```
+
+## Print Your Inbound Webhook URL
+
+Before registering a webhook endpoint in your payment provider dashboard, print the exact canonical URL for a configured gateway handle:
+
+```bash
+php vendor/bin/wire payments:webhook:url stripe-eur --json
+```
+
+<Aside type="note" title="Background Reconciliation & Async Webhooks">
+  When **Async Webhook Queue Processing** is enabled in **Setup -> Payments -> Settings**, verified webhooks are queued onto `ProcessWebhookQueue` (`payments-webhooks`). Keep `trk/processwire-console` queue workers running, and enable the scheduler so `ReconcileSubscriptionsTask` and `ReconcileTransactionsTask` run automatically.
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/payments/quickstart/', description: 'Authorize and capture a charter deposit and create a hosted balance link.' },
+    { title: 'The Admin Workspace', href: '/payments/admin-workspace/', description: 'Explore all 10 views inside Setup -> Payments.' },
+  ]}
+/>

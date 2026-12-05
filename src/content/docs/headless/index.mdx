@@ -1,0 +1,55 @@
+---
+title: Headless for ProcessWire
+description: Full and Hybrid REST API gateway for ProcessWire 3 with OpenAPI 3.1 and TypeScript .d.ts generation, 5 authentication guards (Public, PAT, JWT + refresh rotation, HMAC, Session), declarative ResourceBlueprints, custom providers, and signed queued webhooks.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Headless** (`trk/processwire-headless`) turns any ProcessWire 3 site into a full or hybrid REST API platform managed from **Setup -> Headless**. Expose Pages, `Entries` blueprints (with batch mutations, drafts, revisions, aggregations, and CSV/ICS exports), declarative `ResourceBlueprint` collections, custom `HeadlessAction` handlers, auto-generated OpenAPI 3.1 + TypeScript `.d.ts` schemas, and signed outbound webhooks.
+
+<Screenshot
+  lightSrc="/images/headless/headless-overview-light.png"
+  darkSrc="/images/headless/headless-overview-dark.png"
+  alt="Setup Headless Overview workspace showing API Keys count, Refresh Tokens with JWT TTL, Outbound Webhooks with Queued Delivery, Quick Issue Personal Access Token form, and Flush Caches or Prune Refresh Tokens controls"
+  caption="Setup -> Headless unifies Personal Access Tokens, refresh token governance, outbound webhooks, and live schema inspection in one workspace."
+/>
+
+## What You Can Build With Headless
+
+<CardGrid>
+  <Card title="Full & Hybrid Headless Modes" icon="server">
+    Run REST endpoints under `/api/v1` alongside traditional PHP templates (Hybrid), or call `$headless->doHeadless()` to serve JSON across all non-admin frontend routes with configurable `PassthroughMatcher` rules.
+  </Card>
+  <Card title="5 Authentication Guards" icon="padlock">
+    Mix `Public`, `ApiKey` (`whk_*`), `BearerJwt` (HS256 + `whr_*` refresh rotation with reuse detection), `Hmac` (with `WireCache` nonce replay guard), and `Session` (`X-CSRF-Token`) per endpoint or resource.
+  </Card>
+  <Card title="OpenAPI 3.1 & TypeScript .d.ts" icon="document">
+    Auto-generate `/api/v1/schema/openapi.json`, `/api/v1/schema/typescript`, and per-provider JSON Schema Draft 2020-12 definitions from live ProcessWire fields, `Entries` blueprints, and sibling providers.
+  </Card>
+  <Card title="Signed Queued Webhooks" icon="rocket">
+    Dispatch `whsec_`-signed outbound webhooks synchronously or via `DeliverHeadlessWebhookQueue` with SSRF validation, pinned-IP HTTP transport, and delivery telemetry.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Uses strict types, HKDF-SHA256 (`SecretVault`), and PHP 8.4 enums/DTOs. |
+| ProcessWire | `3.0.271+` | Auto-booted module (`autoload => true`, installs `ProcessHeadless`, permission `headless`). |
+| Required Modules | `Inertia`, `React`, `Entries` | Stores configuration and credentials in 4 hidden `Entries` blueprints (zero custom SQL tables). |
+| Companion & CLI | `ProcessHeadless`, `processwire-console` | Mounted at **Setup -> Headless**; 4 `headless:*` CLI commands + `DeliverHeadlessWebhookQueue`. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every Full Headless config, `ResourceBlueprint`, `HeadlessAction`, custom provider, and field transformer in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) API examples in `site/modules/Headless/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Headless?', href: '/headless/why-headless/', description: 'Compare Headless against hand-rolled ProcessWire JSON URL hooks.' },
+    { title: 'Core Concepts', href: '/headless/core-concepts/', description: 'Understand Full vs. Hybrid mode, PassthroughMatcher, AuthGuards, and ProviderRegistry.' },
+    { title: '5-Minute Quickstart', href: '/headless/quickstart/', description: 'Issue a scoped whk_ API key, query /api/v1/pages, and inspect OpenAPI 3.1.' },
+  ]}
+/>

@@ -1,0 +1,2749 @@
+{
+  "generatedAt": "2026-12-05T21:11:27.531Z",
+  "totalModules": 28,
+  "documentedCount": 26,
+  "gettingStartedIconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" />\n  <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" />\n  <path d=\"M9 8h6\" />\n</svg>",
+  "modules": [
+    {
+      "moduleDir": "Vite",
+      "slug": "vite",
+      "title": "Vite",
+      "packageName": "trk/processwire-vite",
+      "repoUrl": "https://github.com/trk/Vite",
+      "category": "Core & Frontend",
+      "tagline": "Asset bundling and hot module replacement adapter connecting Vite builds directly to ProcessWire templates.",
+      "icon": "rocket",
+      "vectorIcon": "code",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 8l-4 4l4 4\" />\n  <path d=\"M17 8l4 4l-4 4\" />\n  <path d=\"M14 4l-4 16\" />\n</svg>",
+      "documented": true,
+      "pageCount": 9,
+      "assetCount": 0,
+      "version": "1.0.3",
+      "link": "/vite/"
+    },
+    {
+      "moduleDir": "Htmx",
+      "slug": "htmx",
+      "title": "Htmx",
+      "packageName": "trk/processwire-htmx",
+      "repoUrl": "https://github.com/trk/Htmx",
+      "category": "Core & Frontend",
+      "tagline": "State-aware HTMX v4 request and response API with server-driven UI components and partial swaps for ProcessWire.",
+      "icon": "puzzle",
+      "vectorIcon": "code-dots",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 12h.01\" />\n  <path d=\"M12 12h.01\" />\n  <path d=\"M9 12h.01\" />\n  <path d=\"M6 19a2 2 0 0 1 -2 -2v-4l-1 -1l1 -1v-4a2 2 0 0 1 2 -2\" />\n  <path d=\"M18 19a2 2 0 0 0 2 -2v-4l1 -1l-1 -1v-4a2 2 0 0 0 -2 -2\" />\n</svg>",
+      "documented": true,
+      "pageCount": 12,
+      "assetCount": 0,
+      "version": "2.1.8",
+      "link": "/htmx/"
+    },
+    {
+      "moduleDir": "InterventionImage",
+      "slug": "intervention-image",
+      "title": "InterventionImage",
+      "packageName": "trk/intervention-image",
+      "repoUrl": "https://github.com/trk/InterventionImage",
+      "category": "Core & Frontend",
+      "tagline": "Image processing engine with GD, Imagick, and libvips drivers, WebP and AVIF output, focal-point cropping, and LQIP.",
+      "icon": "seti:image",
+      "vectorIcon": "photo-edit",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 8h.01\" />\n  <path d=\"M11 20h-4a3 3 0 0 1 -3 -3v-10a3 3 0 0 1 3 -3h10a3 3 0 0 1 3 3v4\" />\n  <path d=\"M4 15l4 -4c.928 -.893 2.072 -.893 3 0l3 3\" />\n  <path d=\"M14 14l1 -1c.31 -.298 .644 -.497 .987 -.596\" />\n  <path d=\"M18.42 15.61a2.1 2.1 0 0 1 2.97 2.97l-3.39 3.42h-3v-3l3.42 -3.39\" />\n</svg>",
+      "documented": true,
+      "pageCount": 10,
+      "assetCount": 0,
+      "version": "1.2.3",
+      "link": "/intervention-image/"
+    },
+    {
+      "moduleDir": "WireMailPHPMailer",
+      "slug": "wire-mail-phpmailer",
+      "title": "WireMailPHPMailer",
+      "packageName": "trk/processwire-php-mailer",
+      "repoUrl": "https://github.com/trk/WireMailPHPMailer",
+      "category": "Core & Frontend",
+      "tagline": "SMTP and transactional mail transport extending ProcessWire WireMail with PHPMailer.",
+      "icon": "email",
+      "vectorIcon": "mail-fast",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 7h3\" />\n  <path d=\"M3 11h2\" />\n  <path d=\"M9.02 8.801l-.6 6a2 2 0 0 0 1.99 2.199h7.98a2 2 0 0 0 1.99 -1.801l.6 -6a2 2 0 0 0 -1.99 -2.199h-7.98a2 2 0 0 0 -1.99 1.801\" />\n  <path d=\"M9.8 7.5l2.982 3.28a3 3 0 0 0 4.238 .202l3.28 -2.982\" />\n</svg>",
+      "documented": true,
+      "pageCount": 9,
+      "assetCount": 0,
+      "version": "1.5.4",
+      "link": "/wire-mail-phpmailer/"
+    },
+    {
+      "moduleDir": "Inertia",
+      "slug": "inertia",
+      "title": "Inertia",
+      "packageName": "trk/processwire-inertia",
+      "repoUrl": "https://github.com/trk/Inertia",
+      "category": "Core & Frontend",
+      "tagline": "Server-driven Inertia.js v3 protocol adapter with deferred, merge, and scroll props, Vite versioning, and fault-tolerant SSR.",
+      "icon": "laptop",
+      "vectorIcon": "bolt",
+      "requires": [
+        "Vite"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M13 3l0 7l6 0l-8 11l0 -7l-6 0l8 -11\" />\n</svg>",
+      "documented": true,
+      "pageCount": 13,
+      "assetCount": 0,
+      "version": "0.1.7",
+      "link": "/inertia/"
+    },
+    {
+      "moduleDir": "React",
+      "slug": "react",
+      "title": "React",
+      "packageName": "trk/processwire-react",
+      "repoUrl": "https://github.com/trk/React",
+      "category": "UI Runtime & Console",
+      "tagline": "Shared React 19, Inertia v3, and Tailwind CSS v4 admin runtime, form controls, rich text editor, media studio, and data viewports.",
+      "icon": "laptop",
+      "vectorIcon": "layout-grid",
+      "requires": [
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 5a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M4 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n  <path d=\"M14 15a1 1 0 0 1 1 -1h4a1 1 0 0 1 1 1v4a1 1 0 0 1 -1 1h-4a1 1 0 0 1 -1 -1l0 -4\" />\n</svg>",
+      "documented": true,
+      "pageCount": 16,
+      "assetCount": 20,
+      "version": "0.4.1",
+      "link": "/react/"
+    },
+    {
+      "moduleDir": "ProcessReactExportProfile",
+      "slug": "react-export-profile",
+      "title": "ProcessReactExportProfile",
+      "packageName": "trk/processwire-react-export-profile",
+      "repoUrl": "https://github.com/trk/ProcessReactExportProfile",
+      "category": "UI Runtime & Console",
+      "tagline": "Site profile exporter with React admin UI, secret scrubbing, reusable presets, verification diagnostics, and CLI automation.",
+      "icon": "download",
+      "vectorIcon": "package-export",
+      "requires": [
+        "Inertia",
+        "React"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 21l-8 -4.5v-9l8 -4.5l8 4.5v4.5\" />\n  <path d=\"M12 12l8 -4.5\" />\n  <path d=\"M12 12v9\" />\n  <path d=\"M12 12l-8 -4.5\" />\n  <path d=\"M15 18h7\" />\n  <path d=\"M19 15l3 3l-3 3\" />\n</svg>",
+      "documented": true,
+      "pageCount": 11,
+      "assetCount": 6,
+      "version": "1.0.0",
+      "link": "/react-export-profile/"
+    },
+    {
+      "moduleDir": "WireConsole",
+      "slug": "wire-console",
+      "title": "WireConsole",
+      "packageName": "trk/processwire-wireconsole",
+      "repoUrl": "https://github.com/trk/WireConsole",
+      "category": "UI Runtime & Console",
+      "tagline": "Admin workspace under Setup -> Console for managing queues, scheduled tasks, migrations, seeders, and environment diagnostics.",
+      "icon": "seti:shell",
+      "vectorIcon": "terminal",
+      "requires": [
+        "Inertia",
+        "React"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M5 7l5 5l-5 5\" />\n  <path d=\"M12 19l7 0\" />\n</svg>",
+      "documented": true,
+      "pageCount": 12,
+      "assetCount": 16,
+      "version": "2.2.1",
+      "link": "/wire-console/"
+    },
+    {
+      "moduleDir": "processwire-console",
+      "sourceKind": "package",
+      "packageDir": "packages/processwire-console",
+      "guideSourceDir": "docs-site/content-packages/processwire-console",
+      "slug": "processwire-console",
+      "title": "ProcessWire Console",
+      "packageName": "trk/processwire-console",
+      "repoUrl": "https://github.com/trk/processwire-console",
+      "category": "CLI & AI Packages",
+      "tagline": "Optional Composer CLI toolkit (vendor/bin/wire) with 75 commands for migrations, queues, cron schedules, seeders, testing, backups, and CMS ops.",
+      "icon": "seti:shell",
+      "vectorIcon": "terminal-2",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 9l3 3l-3 3\" />\n  <path d=\"M13 15l3 0\" />\n  <path d=\"M3 6a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -12\" />\n</svg>",
+      "documented": true,
+      "pageCount": 8,
+      "assetCount": 0,
+      "version": "0.2.5",
+      "link": "/processwire-console/"
+    },
+    {
+      "moduleDir": "processwire-boost",
+      "sourceKind": "package",
+      "packageDir": "packages/processwire-boost",
+      "guideSourceDir": "docs-site/content-packages/processwire-boost",
+      "slug": "processwire-boost",
+      "title": "ProcessWire Boost",
+      "packageName": "trk/processwire-boost",
+      "repoUrl": "https://github.com/trk/processwire-boost",
+      "category": "CLI & AI Packages",
+      "tagline": "Optional AI context bridge and 28-tool JSON-RPC MCP server syncing ProcessWire schemas, guidelines, and pw-* skills across 15 coding agents.",
+      "icon": "rocket",
+      "vectorIcon": "sparkles",
+      "requires": [
+        "ProcessWire Console"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />\n</svg>",
+      "documented": true,
+      "pageCount": 6,
+      "assetCount": 0,
+      "version": "0.4.1",
+      "link": "/processwire-boost/"
+    },
+    {
+      "moduleDir": "Entries",
+      "slug": "entries",
+      "title": "Entries",
+      "packageName": "trk/processwire-entries",
+      "repoUrl": "https://github.com/trk/Entries",
+      "category": "Content Engine",
+      "tagline": "Declarative YAML and PHP blueprint content modeling for Singles, Collections, repeatable Blocks, Fieldsets, and Managed Tables.",
+      "icon": "database",
+      "vectorIcon": "stack-2",
+      "requires": [
+        "Inertia",
+        "React"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 4l-8 4l8 4l8 -4l-8 -4\" />\n  <path d=\"M4 12l8 4l8 -4\" />\n  <path d=\"M4 16l8 4l8 -4\" />\n</svg>",
+      "documented": true,
+      "pageCount": 21,
+      "assetCount": 20,
+      "version": "0.2.1",
+      "link": "/entries/"
+    },
+    {
+      "moduleDir": "Mystique",
+      "slug": "mystique",
+      "title": "Mystique",
+      "packageName": "trk/mystique",
+      "repoUrl": "https://github.com/trk/Mystique",
+      "category": "Content Engine",
+      "tagline": "Config-driven dynamic field builder and queryable JSON storage module with reusable @fieldset partials, native Page/Image/File subfields, and multi-language selectors.",
+      "icon": "setting",
+      "vectorIcon": "settings-2",
+      "requires": [],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19.875 6.27a2.225 2.225 0 0 1 1.125 1.948v7.284c0 .809 -.443 1.555 -1.158 1.948l-6.75 4.27a2.269 2.269 0 0 1 -2.184 0l-6.75 -4.27a2.225 2.225 0 0 1 -1.158 -1.948v-7.285c0 -.809 .443 -1.554 1.158 -1.947l6.75 -3.98a2.33 2.33 0 0 1 2.25 0l6.75 3.98h-.033\" />\n  <path d=\"M9 12a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n</svg>",
+      "documented": true,
+      "pageCount": 10,
+      "assetCount": 0,
+      "version": "1.0.1",
+      "link": "/mystique/"
+    },
+    {
+      "moduleDir": "Contacts",
+      "slug": "contacts",
+      "title": "Contacts",
+      "packageName": "trk/processwire-contacts",
+      "repoUrl": "https://github.com/trk/Contacts",
+      "category": "Identity & Contacts",
+      "tagline": "Shared people, organizations, memberships, communication channels, timeline notes, deduplication, and GDPR privacy tools.",
+      "icon": "comment-alt",
+      "vectorIcon": "address-book",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M20 6v12a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h10a2 2 0 0 1 2 2\" />\n  <path d=\"M10 16h6\" />\n  <path d=\"M11 11a2 2 0 1 0 4 0a2 2 0 1 0 -4 0\" />\n  <path d=\"M4 8h3\" />\n  <path d=\"M4 12h3\" />\n  <path d=\"M4 16h3\" />\n</svg>",
+      "documented": true,
+      "pageCount": 15,
+      "assetCount": 18,
+      "version": "0.1.4",
+      "link": "/contacts/"
+    },
+    {
+      "moduleDir": "Account",
+      "slug": "account",
+      "title": "Account",
+      "packageName": "trk/processwire-account",
+      "repoUrl": "https://github.com/trk/Account",
+      "category": "Identity & Contacts",
+      "tagline": "Customer authentication, registration, magic links, 6-digit OTP, passkeys, TOTP MFA, OAuth/OIDC, and active session governance.",
+      "icon": "padlock",
+      "vectorIcon": "shield-lock",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 3a12 12 0 0 0 8.5 3a12 12 0 0 1 -8.5 15a12 12 0 0 1 -8.5 -15a12 12 0 0 0 8.5 -3\" />\n  <path d=\"M11 11a1 1 0 1 0 2 0a1 1 0 1 0 -2 0\" />\n  <path d=\"M12 12l0 2.5\" />\n</svg>",
+      "documented": true,
+      "pageCount": 13,
+      "assetCount": 14,
+      "version": "0.1.7",
+      "link": "/account/"
+    },
+    {
+      "moduleDir": "Blocks",
+      "slug": "blocks",
+      "title": "Blocks",
+      "packageName": "trk/processwire-blocks",
+      "repoUrl": "https://github.com/trk/Blocks",
+      "category": "Content & Marketing",
+      "tagline": "Modular page and layout block engine with global layouts, reusable blocks, presets, dynamic content, and context-aware caching.",
+      "icon": "puzzle",
+      "vectorIcon": "packages",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M7 16.5l-5 -3l5 -3l5 3v5.5l-5 3l0 -5.5\" />\n  <path d=\"M2 13.5v5.5l5 3\" />\n  <path d=\"M7 16.545l5 -3.03\" />\n  <path d=\"M17 16.5l-5 -3l5 -3l5 3v5.5l-5 3l0 -5.5\" />\n  <path d=\"M12 19l5 3\" />\n  <path d=\"M17 16.5l5 -3\" />\n  <path d=\"M12 13.5v-5.5l-5 -3l5 -3l5 3v5.5\" />\n  <path d=\"M7 5.03v5.455\" />\n  <path d=\"M12 8l5 -3\" />\n</svg>",
+      "documented": true,
+      "pageCount": 16,
+      "assetCount": 20,
+      "version": "0.2.7",
+      "link": "/blocks/"
+    },
+    {
+      "moduleDir": "Media",
+      "slug": "media",
+      "title": "Media",
+      "packageName": "trk/processwire-media",
+      "repoUrl": "https://github.com/trk/Media",
+      "category": "Content & Marketing",
+      "tagline": "Centralized digital asset management with pluggable S3/FTP/local storage, private vaults, crop presets, usage tracking, and galleries.",
+      "icon": "seti:image",
+      "vectorIcon": "photo",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M15 8h.01\" />\n  <path d=\"M3 6a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-12\" />\n  <path d=\"M3 16l5 -5c.928 -.893 2.072 -.893 3 0l5 5\" />\n  <path d=\"M14 14l1 -1c.928 -.893 2.072 -.893 3 0l3 3\" />\n</svg>",
+      "documented": true,
+      "pageCount": 17,
+      "assetCount": 18,
+      "version": "1.0.0",
+      "link": "/media/"
+    },
+    {
+      "moduleDir": "Navigation",
+      "slug": "navigation",
+      "title": "Navigation",
+      "packageName": "trk/processwire-navigation",
+      "repoUrl": "https://github.com/trk/Navigation",
+      "category": "Content & Marketing",
+      "tagline": "Admin-managed navigation trees, dynamic target resolvers, semantic menu markup, and Schema.org breadcrumbs.",
+      "icon": "list-format",
+      "vectorIcon": "sitemap",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2\" />\n  <path d=\"M15 17a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2\" />\n  <path d=\"M9 5a2 2 0 0 1 2 -2h2a2 2 0 0 1 2 2v2a2 2 0 0 1 -2 2h-2a2 2 0 0 1 -2 -2l0 -2\" />\n  <path d=\"M6 15v-1a2 2 0 0 1 2 -2h8a2 2 0 0 1 2 2v1\" />\n  <path d=\"M12 9l0 3\" />\n</svg>",
+      "documented": true,
+      "pageCount": 13,
+      "assetCount": 12,
+      "version": "0.1.9",
+      "link": "/navigation/"
+    },
+    {
+      "moduleDir": "Seo",
+      "slug": "seo",
+      "title": "Seo",
+      "packageName": "trk/processwire-seo",
+      "repoUrl": "https://github.com/trk/Seo",
+      "category": "Content & Marketing",
+      "tagline": "Layered search metadata, Schema.org JSON-LD, XML sitemaps, URL redirects, and 404 monitoring for ProcessWire.",
+      "icon": "magnifier",
+      "vectorIcon": "chart-line",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 19l16 0\" />\n  <path d=\"M4 15l4 -6l4 2l4 -5l4 4\" />\n</svg>",
+      "documented": true,
+      "pageCount": 16,
+      "assetCount": 16,
+      "version": "0.2.5",
+      "link": "/seo/"
+    },
+    {
+      "moduleDir": "Forms",
+      "slug": "forms",
+      "title": "Forms",
+      "packageName": "trk/processwire-forms",
+      "repoUrl": "https://github.com/trk/Forms",
+      "category": "Content & Marketing",
+      "tagline": "Visual multi-step form builder with conditional logic, spam protection, email notifications, webhooks, and submission workflows.",
+      "icon": "document",
+      "vectorIcon": "forms",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 3a3 3 0 0 0 -3 3v12a3 3 0 0 0 3 3\" />\n  <path d=\"M6 3a3 3 0 0 1 3 3v12a3 3 0 0 1 -3 3\" />\n  <path d=\"M13 7h7a1 1 0 0 1 1 1v8a1 1 0 0 1 -1 1h-7\" />\n  <path d=\"M5 7h-1a1 1 0 0 0 -1 1v8a1 1 0 0 0 1 1h1\" />\n  <path d=\"M17 12h.01\" />\n  <path d=\"M13 12h.01\" />\n</svg>",
+      "documented": true,
+      "pageCount": 14,
+      "assetCount": 16,
+      "version": "0.3.5",
+      "link": "/forms/"
+    },
+    {
+      "moduleDir": "Campaign",
+      "slug": "campaign",
+      "title": "Campaign",
+      "packageName": "trk/processwire-campaign",
+      "repoUrl": "https://github.com/trk/Campaign",
+      "category": "Content & Marketing",
+      "tagline": "Email marketing campaigns, mailing lists, dynamic segmentation, scheduled and automated sendouts, double opt-in, and webhooks.",
+      "icon": "email",
+      "vectorIcon": "mail",
+      "requires": [
+        "Entries",
+        "Contacts",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10\" />\n  <path d=\"M3 7l9 6l9 -6\" />\n</svg>",
+      "documented": true,
+      "pageCount": 15,
+      "assetCount": 20,
+      "version": "0.1.0",
+      "link": "/campaign/"
+    },
+    {
+      "moduleDir": "Currency",
+      "slug": "currency",
+      "title": "Currency",
+      "packageName": "trk/processwire-currency",
+      "repoUrl": "https://github.com/trk/Currency",
+      "category": "Commerce & Payments",
+      "tagline": "Exact integer minor-unit money arithmetic, ECB and TCMB exchange rate sync, historical FX lookup, and locale formatting.",
+      "icon": "analytics",
+      "vectorIcon": "coins",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M9 14c0 1.657 2.686 3 6 3s6 -1.343 6 -3s-2.686 -3 -6 -3s-6 1.343 -6 3\" />\n  <path d=\"M9 14v4c0 1.656 2.686 3 6 3s6 -1.344 6 -3v-4\" />\n  <path d=\"M3 6c0 1.072 1.144 2.062 3 2.598s4.144 .536 6 0c1.856 -.536 3 -1.526 3 -2.598c0 -1.072 -1.144 -2.062 -3 -2.598s-4.144 -.536 -6 0c-1.856 .536 -3 1.526 -3 2.598\" />\n  <path d=\"M3 6v10c0 .888 .772 1.45 2 2\" />\n  <path d=\"M3 11c0 .888 .772 1.45 2 2\" />\n</svg>",
+      "documented": true,
+      "pageCount": 12,
+      "assetCount": 10,
+      "version": "0.1.0",
+      "link": "/currency/"
+    },
+    {
+      "moduleDir": "Payments",
+      "slug": "payments",
+      "title": "Payments",
+      "packageName": "trk/processwire-payments",
+      "repoUrl": "https://github.com/trk/Payments",
+      "category": "Commerce & Payments",
+      "tagline": "Unified payment orchestration for charges, captures, refunds, recurring subscriptions, hosted payment links, webhook routing, and official Stripe, Paddle, PayPal, and iyzico drivers.",
+      "icon": "approve-check-circle",
+      "vectorIcon": "credit-card",
+      "requires": [
+        "Entries",
+        "Contacts",
+        "Currency",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M3 8a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v8a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -8\" />\n  <path d=\"M3 10l18 0\" />\n  <path d=\"M7 15l.01 0\" />\n  <path d=\"M11 15l2 0\" />\n</svg>",
+      "documented": true,
+      "pageCount": 17,
+      "assetCount": 16,
+      "version": "0.1.0",
+      "link": "/payments/"
+    },
+    {
+      "moduleDir": "Commerce",
+      "slug": "commerce",
+      "title": "Commerce",
+      "packageName": "trk/processwire-commerce",
+      "category": "Commerce & Payments",
+      "tagline": "Multi-store e-commerce engine with product variants, atomic 4-bucket inventory, pricing rules, checkout, orders, and returns.",
+      "icon": "star",
+      "vectorIcon": "shopping-bag",
+      "requires": [
+        "Entries",
+        "Contacts",
+        "Currency",
+        "Account",
+        "Payments",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M6.331 8h11.339a2 2 0 0 1 1.977 2.304l-1.255 8.152a3 3 0 0 1 -2.966 2.544h-6.852a3 3 0 0 1 -2.965 -2.544l-1.255 -8.152a2 2 0 0 1 1.977 -2.304\" />\n  <path d=\"M9 11v-5a3 3 0 0 1 6 0v5\" />\n</svg>",
+      "documented": false,
+      "pageCount": 0,
+      "assetCount": 0,
+      "version": null,
+      "repoUrl": null,
+      "link": "/commerce/"
+    },
+    {
+      "moduleDir": "Charter",
+      "slug": "charter",
+      "title": "Charter",
+      "packageName": "trk/processwire-charter",
+      "repoUrl": "https://github.com/trk/Charter",
+      "category": "Booking & Distribution",
+      "tagline": "Yacht charter operations with fleet search, seasonal pro-rata pricing, rate matrices, availability locking, and shareable proposals.",
+      "icon": "clock",
+      "vectorIcon": "anchor",
+      "requires": [
+        "Entries",
+        "Contacts",
+        "Currency",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 9v12m-8 -8a8 8 0 0 0 16 0m1 0h-2m-14 0h-2\" />\n  <path d=\"M9 6a3 3 0 1 0 6 0a3 3 0 1 0 -6 0\" />\n</svg>",
+      "documented": true,
+      "pageCount": 14,
+      "assetCount": 16,
+      "version": "0.1.0",
+      "link": "/charter/"
+    },
+    {
+      "moduleDir": "Tour",
+      "slug": "tour",
+      "title": "Tour",
+      "packageName": "trk/processwire-tour",
+      "category": "Booking & Distribution",
+      "tagline": "Tour catalog, multi-duration options, departure schedules, capacity management, pickup zones, bookings, and live manifests.",
+      "icon": "rocket",
+      "vectorIcon": "compass",
+      "requires": [
+        "Entries",
+        "Contacts",
+        "Currency",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M8 16l2 -6l6 -2l-2 6l-6 2\" />\n  <path d=\"M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0\" />\n  <path d=\"M12 3l0 2\" />\n  <path d=\"M12 19l0 2\" />\n  <path d=\"M3 12l2 0\" />\n  <path d=\"M19 12l2 0\" />\n</svg>",
+      "documented": false,
+      "pageCount": 0,
+      "assetCount": 0,
+      "version": null,
+      "repoUrl": null,
+      "link": "/tour/"
+    },
+    {
+      "moduleDir": "Packages",
+      "slug": "packages",
+      "title": "Packages",
+      "packageName": "trk/processwire-packages",
+      "repoUrl": "https://github.com/trk/Packages",
+      "category": "Booking & Distribution",
+      "tagline": "Private Composer v2 package registry, versioned ZIP archives, repository mirroring, commercial licenses, and customer portal.",
+      "icon": "download",
+      "vectorIcon": "package",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M12 3l8 4.5l0 9l-8 4.5l-8 -4.5l0 -9l8 -4.5\" />\n  <path d=\"M12 12l8 -4.5\" />\n  <path d=\"M12 12l0 9\" />\n  <path d=\"M12 12l-8 -4.5\" />\n  <path d=\"M16 5.25l-8 4.5\" />\n</svg>",
+      "documented": true,
+      "pageCount": 13,
+      "assetCount": 16,
+      "version": "0.1.0",
+      "link": "/packages/"
+    },
+    {
+      "moduleDir": "Ai",
+      "slug": "ai",
+      "title": "AI",
+      "packageName": "trk/processwire-ai",
+      "repoUrl": "https://github.com/trk/Ai",
+      "category": "AI & Headless APIs",
+      "tagline": "Multi-provider AI engine with failover key pools, structured content generation, contextual translation, media analysis, and vectors.",
+      "icon": "notes",
+      "vectorIcon": "sparkles",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M16 18a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m0 -12a2 2 0 0 1 2 2a2 2 0 0 1 2 -2a2 2 0 0 1 -2 -2a2 2 0 0 1 -2 2m-7 12a6 6 0 0 1 6 -6a6 6 0 0 1 -6 -6a6 6 0 0 1 -6 6a6 6 0 0 1 6 6\" />\n</svg>",
+      "documented": true,
+      "pageCount": 14,
+      "assetCount": 18,
+      "version": "0.1.0",
+      "link": "/ai/"
+    },
+    {
+      "moduleDir": "Headless",
+      "slug": "headless",
+      "title": "Headless",
+      "packageName": "trk/processwire-headless",
+      "repoUrl": "https://github.com/trk/Headless",
+      "category": "AI & Headless APIs",
+      "tagline": "Full and hybrid REST API gateway with OpenAPI 3.1 schemas, declarative resource blueprints, multi-guard auth, and webhooks.",
+      "icon": "server",
+      "vectorIcon": "api",
+      "requires": [
+        "Entries",
+        "React",
+        "Inertia"
+      ],
+      "iconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M4 13h5\" />\n  <path d=\"M12 16v-8h3a2 2 0 0 1 2 2v1a2 2 0 0 1 -2 2h-3\" />\n  <path d=\"M20 8v8\" />\n  <path d=\"M9 16v-5.5a2.5 2.5 0 0 0 -5 0v5.5\" />\n</svg>",
+      "documented": true,
+      "pageCount": 13,
+      "assetCount": 12,
+      "version": "0.1.0",
+      "link": "/headless/"
+    }
+  ],
+  "topics": [
+    {
+      "id": "getting-started",
+      "label": "Getting Started",
+      "link": "/getting-started/",
+      "icon": "open-book",
+      "items": [
+        {
+          "label": "Ecosystem Guide",
+          "items": [
+            {
+              "label": "Overview & Install Order",
+              "slug": "getting-started"
+            },
+            {
+              "label": "Production Deployment",
+              "slug": "getting-started/production-deployment"
+            },
+            {
+              "label": "Cross-Module Recipes",
+              "slug": "getting-started/cross-module-recipes"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "vite",
+      "label": "Vite",
+      "link": "/vite/",
+      "icon": "rocket",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "vite"
+            },
+            {
+              "label": "Why Vite?",
+              "slug": "vite/why-vite"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "vite/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "vite/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "vite/quickstart"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "vite/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Vite",
+          "items": [
+            {
+              "label": "Configuration, HMR & Multi-Build",
+              "slug": "vite/configuration-and-hmr"
+            },
+            {
+              "label": "Security, SRI & CSP Nonces",
+              "slug": "vite/security-sri-and-csp"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API & Troubleshooting",
+              "slug": "vite/api-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "htmx",
+      "label": "Htmx",
+      "link": "/htmx/",
+      "icon": "puzzle",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "htmx"
+            },
+            {
+              "label": "Why Htmx?",
+              "slug": "htmx/why-htmx"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "htmx/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "htmx/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "htmx/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "htmx/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "htmx/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Htmx",
+          "items": [
+            {
+              "label": "Stateless Ui, Zones & Cache",
+              "slug": "htmx/stateless-ui-zones-and-cache"
+            },
+            {
+              "label": "Stateful Components & Actions",
+              "slug": "htmx/stateful-components-and-actions"
+            },
+            {
+              "label": "Request, Response & Partials",
+              "slug": "htmx/request-response-and-partials"
+            },
+            {
+              "label": "Extensions, Hyperscript & Debug",
+              "slug": "htmx/extensions-hyperscript-and-debug"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "htmx/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "intervention-image",
+      "label": "InterventionImage",
+      "link": "/intervention-image/",
+      "icon": "seti:image",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "intervention-image"
+            },
+            {
+              "label": "Why InterventionImage?",
+              "slug": "intervention-image/why-intervention-image"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "intervention-image/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "intervention-image/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "intervention-image/quickstart"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "intervention-image/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using InterventionImage",
+          "items": [
+            {
+              "label": "Sizing, Cropping & Drivers",
+              "slug": "intervention-image/sizing-cropping-and-drivers"
+            },
+            {
+              "label": "Responsive Picture, LQIP & Queue",
+              "slug": "intervention-image/responsive-lqip-and-queue"
+            },
+            {
+              "label": "Color Analysis & Perceptual Hashing",
+              "slug": "intervention-image/colors-and-perceptual-hashing"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "intervention-image/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire-mail-phpmailer",
+      "label": "WireMailPHPMailer",
+      "link": "/wire-mail-phpmailer/",
+      "icon": "email",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "wire-mail-phpmailer"
+            },
+            {
+              "label": "Why WireMailPHPMailer?",
+              "slug": "wire-mail-phpmailer/why-wire-mail-phpmailer"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "wire-mail-phpmailer/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "wire-mail-phpmailer/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "wire-mail-phpmailer/quickstart"
+            },
+            {
+              "label": "Security, Secrets & Attachments",
+              "slug": "wire-mail-phpmailer/security-and-attachments"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "wire-mail-phpmailer/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using WireMailPHPMailer",
+          "items": [
+            {
+              "label": "SMTP, DSN, XOAUTH2 & DKIM",
+              "slug": "wire-mail-phpmailer/smtp-dsn-oauth2-and-dkim"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & Troubleshooting",
+              "slug": "wire-mail-phpmailer/api-hooks-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "inertia",
+      "label": "Inertia",
+      "link": "/inertia/",
+      "icon": "laptop",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "inertia"
+            },
+            {
+              "label": "Why Inertia?",
+              "slug": "inertia/why-inertia"
+            },
+            {
+              "label": "How It Works",
+              "slug": "inertia/how-it-works"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation",
+              "slug": "inertia/installation"
+            },
+            {
+              "label": "Quickstart",
+              "slug": "inertia/quickstart"
+            },
+            {
+              "label": "Configuration",
+              "slug": "inertia/configuration"
+            },
+            {
+              "label": "Uninstalling",
+              "slug": "inertia/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Inertia",
+          "items": [
+            {
+              "label": "Page Classes & Props",
+              "slug": "inertia/page-classes-and-props"
+            },
+            {
+              "label": "Forms, Validation & Redirects",
+              "slug": "inertia/forms-validation-and-redirects"
+            },
+            {
+              "label": "Data Providers & TypeScript Types",
+              "slug": "inertia/data-providers-and-types"
+            },
+            {
+              "label": "SSR & Performance",
+              "slug": "inertia/ssr-and-performance"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Extending & Module Integration",
+              "slug": "inertia/extending-and-modules"
+            },
+            {
+              "label": "CLI, Testing & Troubleshooting",
+              "slug": "inertia/cli-testing-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react",
+      "label": "React",
+      "link": "/react/",
+      "icon": "laptop",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "react"
+            },
+            {
+              "label": "Why React?",
+              "slug": "react/why-react"
+            },
+            {
+              "label": "Architecture & Modules",
+              "slug": "react/architecture-and-modules"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation",
+              "slug": "react/installation"
+            },
+            {
+              "label": "Configuration & Themes",
+              "slug": "react/configuration-and-themes"
+            },
+            {
+              "label": "Uninstalling",
+              "slug": "react/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using React",
+          "items": [
+            {
+              "label": "Workspace & Keyboard Shortcuts",
+              "slug": "react/workspace-and-shortcuts"
+            },
+            {
+              "label": "Form Controls & Classic Field Upgrades",
+              "slug": "react/form-controls-and-rwcontrol"
+            },
+            {
+              "label": "Media Studio & Polymorphic Links",
+              "slug": "react/media-and-links"
+            },
+            {
+              "label": "Icons, Tabs & Key-Value Fields",
+              "slug": "react/icons-tabs-and-keyvalue"
+            },
+            {
+              "label": "Conditions & Relation Pickers",
+              "slug": "react/conditions-and-relations"
+            },
+            {
+              "label": "Tiptap Rich Text Editor",
+              "slug": "react/tiptap-rich-text"
+            },
+            {
+              "label": "Data Viewports (Table & Cards)",
+              "slug": "react/viewports-table-and-cards"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Building ProcessReact Modules",
+              "slug": "react/building-processreact-modules"
+            },
+            {
+              "label": "Frontend SDK, Styling & UI Showcase",
+              "slug": "react/frontend-sdk-and-styling"
+            },
+            {
+              "label": "Security, Localization & Troubleshooting",
+              "slug": "react/security-i18n-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "react-export-profile",
+      "label": "ProcessReactExportProfile",
+      "link": "/react-export-profile/",
+      "icon": "download",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "react-export-profile"
+            },
+            {
+              "label": "Why ProcessReactExportProfile?",
+              "slug": "react-export-profile/why-react-export-profile"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "react-export-profile/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "react-export-profile/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "react-export-profile/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "react-export-profile/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "react-export-profile/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Export Site Profile",
+          "items": [
+            {
+              "label": "Admin Workspace & Presets",
+              "slug": "react-export-profile/admin-workspace-and-presets"
+            },
+            {
+              "label": "Export Engine, Secrets & Verification",
+              "slug": "react-export-profile/export-engine-secrets-and-verification"
+            },
+            {
+              "label": "Contributors & Extensibility",
+              "slug": "react-export-profile/contributors-and-extensibility"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "react-export-profile/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "wire-console",
+      "label": "WireConsole",
+      "link": "/wire-console/",
+      "icon": "seti:shell",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "wire-console"
+            },
+            {
+              "label": "Why WireConsole?",
+              "slug": "wire-console/why-wire-console"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "wire-console/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "wire-console/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "wire-console/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "wire-console/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "wire-console/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using WireConsole",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "wire-console/admin-workspace"
+            },
+            {
+              "label": "Migrations, Queues & Seeding",
+              "slug": "wire-console/migrations-queues-and-seeding"
+            },
+            {
+              "label": "Scheduling & Database Backups",
+              "slug": "wire-console/scheduling-and-backups"
+            },
+            {
+              "label": "Testing, Boost & System Ops",
+              "slug": "wire-console/testing-boost-and-system-ops"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & Troubleshooting",
+              "slug": "wire-console/api-hooks-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processwire-console",
+      "label": "ProcessWire Console",
+      "link": "/processwire-console/",
+      "icon": "seti:shell",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "processwire-console"
+            },
+            {
+              "label": "Installation & Upgrades",
+              "slug": "processwire-console/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "processwire-console/quickstart"
+            }
+          ]
+        },
+        {
+          "label": "Automation & Operations",
+          "items": [
+            {
+              "label": "Migrations & Seeders",
+              "slug": "processwire-console/migrations-and-seeders"
+            },
+            {
+              "label": "Queues & Scheduled Tasks",
+              "slug": "processwire-console/queues-and-scheduling"
+            },
+            {
+              "label": "Testing, Backups & Maintenance",
+              "slug": "processwire-console/testing-and-maintenance"
+            }
+          ]
+        },
+        {
+          "label": "CMS Reference & Extending",
+          "items": [
+            {
+              "label": "Pages, Schema, Modules & RBAC",
+              "slug": "processwire-console/cms-and-access-commands"
+            },
+            {
+              "label": "Custom Commands & Troubleshooting",
+              "slug": "processwire-console/custom-commands"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "processwire-boost",
+      "label": "ProcessWire Boost",
+      "link": "/processwire-boost/",
+      "icon": "rocket",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "processwire-boost"
+            },
+            {
+              "label": "Installation & Upgrades",
+              "slug": "processwire-boost/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "processwire-boost/quickstart"
+            }
+          ]
+        },
+        {
+          "label": "MCP, Agents & Skills",
+          "items": [
+            {
+              "label": "MCP Server & 28 Tools",
+              "slug": "processwire-boost/mcp-server-and-tools"
+            },
+            {
+              "label": "15 Agents, Guidelines & Skills",
+              "slug": "processwire-boost/agents-guidelines-and-skills"
+            },
+            {
+              "label": "Module Authors, CLI & Troubleshooting",
+              "slug": "processwire-boost/module-authors-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "entries",
+      "label": "Entries",
+      "link": "/entries/",
+      "icon": "database",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "entries"
+            },
+            {
+              "label": "Why Entries?",
+              "slug": "entries/why-entries"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "entries/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "entries/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "entries/quickstart"
+            },
+            {
+              "label": "Permissions & Access Control",
+              "slug": "entries/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "entries/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Entries",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "entries/admin-workspace"
+            },
+            {
+              "label": "Creating Blueprints",
+              "slug": "entries/blueprints"
+            },
+            {
+              "label": "Fields, Conditions & Validation",
+              "slug": "entries/fields-and-validation"
+            },
+            {
+              "label": "Blocks & Reusable Fieldsets",
+              "slug": "entries/blocks-and-fieldsets"
+            },
+            {
+              "label": "Pivot References & Dynamic Schemas",
+              "slug": "entries/pivot-references"
+            },
+            {
+              "label": "Views: Table, Cards, Kanban & Calendar",
+              "slug": "entries/views-and-layouts"
+            },
+            {
+              "label": "Drafts, Revisions & Scheduling",
+              "slug": "entries/drafts-revisions-scheduling"
+            },
+            {
+              "label": "Multi-Language & Media",
+              "slug": "entries/multilanguage-and-media"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Pages",
+          "items": [
+            {
+              "label": "Connecting Entries to Pages",
+              "slug": "entries/page-connector"
+            },
+            {
+              "label": "Querying & Rendering in Templates",
+              "slug": "entries/templating-and-querying"
+            },
+            {
+              "label": "Custom PHP Classes",
+              "slug": "entries/custom-classes"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Managed Tables",
+              "slug": "entries/managed-tables"
+            },
+            {
+              "label": "PHP API, Hooks & Extending",
+              "slug": "entries/hooks-and-extending"
+            },
+            {
+              "label": "CLI Commands, Seeding & Troubleshooting",
+              "slug": "entries/cli-and-maintenance"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "mystique",
+      "label": "Mystique",
+      "link": "/mystique/",
+      "icon": "setting",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "mystique"
+            },
+            {
+              "label": "Why Mystique?",
+              "slug": "mystique/why-mystique"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "mystique/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "mystique/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "mystique/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "mystique/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "mystique/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Mystique",
+          "items": [
+            {
+              "label": "Resources, @fieldset & Controls",
+              "slug": "mystique/resources-fieldsets-and-controls"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Pages",
+          "items": [
+            {
+              "label": "Templates, Media & Selectors",
+              "slug": "mystique/templates-media-and-selectors"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & Troubleshooting",
+              "slug": "mystique/api-hooks-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "contacts",
+      "label": "Contacts",
+      "link": "/contacts/",
+      "icon": "comment-alt",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "contacts"
+            },
+            {
+              "label": "Why Contacts?",
+              "slug": "contacts/why-contacts"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "contacts/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "contacts/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "contacts/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "contacts/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "contacts/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Contacts",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "contacts/admin-workspace"
+            },
+            {
+              "label": "Contacts & Organizations",
+              "slug": "contacts/contacts-and-organizations"
+            },
+            {
+              "label": "Channels, Addresses & Timeline",
+              "slug": "contacts/channels-addresses-and-timeline"
+            },
+            {
+              "label": "Deduplication & Merging",
+              "slug": "contacts/deduplication-and-merging"
+            },
+            {
+              "label": "Privacy, Consents & Retention",
+              "slug": "contacts/privacy-consents-and-retention"
+            },
+            {
+              "label": "Import, Export & Profiles",
+              "slug": "contacts/import-export-and-profiles"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Integrations",
+          "items": [
+            {
+              "label": "Fieldsets, Relations & Integrations",
+              "slug": "contacts/fieldsets-relations-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "contacts/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "account",
+      "label": "Account",
+      "link": "/account/",
+      "icon": "padlock",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "account"
+            },
+            {
+              "label": "Why Account?",
+              "slug": "account/why-account"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "account/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "account/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "account/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "account/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "account/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Account",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "account/admin-workspace"
+            },
+            {
+              "label": "Authentication, Sessions & MFA",
+              "slug": "account/authentication-and-security"
+            },
+            {
+              "label": "Notifications & Templates",
+              "slug": "account/notifications-and-templates"
+            },
+            {
+              "label": "Saved Items & Member Profiles",
+              "slug": "account/saved-items-and-profiles"
+            },
+            {
+              "label": "Frontend Modes & Integrations",
+              "slug": "account/frontend-modes-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "account/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "blocks",
+      "label": "Blocks",
+      "link": "/blocks/",
+      "icon": "puzzle",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "blocks"
+            },
+            {
+              "label": "Why Blocks?",
+              "slug": "blocks/why-blocks"
+            },
+            {
+              "label": "Core Concepts & Architecture",
+              "slug": "blocks/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "blocks/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "blocks/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "blocks/permissions-and-security"
+            },
+            {
+              "label": "Uninstalling",
+              "slug": "blocks/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Authoring & Governance",
+          "items": [
+            {
+              "label": "The Blocks Workspace & Visual Studio",
+              "slug": "blocks/workspace-and-studio"
+            },
+            {
+              "label": "Layouts: Template, Page, Global & Panel",
+              "slug": "blocks/layouts"
+            },
+            {
+              "label": "Reusable Blocks, Presets & Defaults",
+              "slug": "blocks/reusables-presets-and-defaults"
+            },
+            {
+              "label": "Dynamic, Smart Content & Dependencies",
+              "slug": "blocks/dynamic-and-smart-content"
+            },
+            {
+              "label": "Visibility Rules & Scheduling",
+              "slug": "blocks/visibility-and-scheduling"
+            }
+          ]
+        },
+        {
+          "label": "Blueprints & Rendering",
+          "items": [
+            {
+              "label": "Authoring Block Blueprints, Tokens & Packs",
+              "slug": "blocks/authoring-blueprints"
+            },
+            {
+              "label": "Rendering: React/Inertia, PHP & Caching",
+              "slug": "blocks/rendering-and-caching"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Hooks, Endpoints & Integrations",
+              "slug": "blocks/hooks-endpoints-and-integrations"
+            },
+            {
+              "label": "CLI Commands & Troubleshooting",
+              "slug": "blocks/cli-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "label": "Media",
+      "link": "/media/",
+      "icon": "seti:image",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "media"
+            },
+            {
+              "label": "Why Media?",
+              "slug": "media/why-media"
+            },
+            {
+              "label": "Core Concepts & Architecture",
+              "slug": "media/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "media/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "media/quickstart"
+            },
+            {
+              "label": "Settings & Configuration",
+              "slug": "media/settings-and-configuration"
+            },
+            {
+              "label": "Permissions & Access Control",
+              "slug": "media/permissions-and-security"
+            },
+            {
+              "label": "Uninstalling",
+              "slug": "media/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Media",
+          "items": [
+            {
+              "label": "The Media Workspace & File Explorer",
+              "slug": "media/workspace-and-finder"
+            },
+            {
+              "label": "Uploads, Browser Resize & Naming Rules",
+              "slug": "media/uploads-and-naming"
+            },
+            {
+              "label": "Crop Studio, Focus Points & Presets",
+              "slug": "media/crops-and-focus-studio"
+            },
+            {
+              "label": "Governance, Collections, Revisions & Trash",
+              "slug": "media/governance-and-workflows"
+            },
+            {
+              "label": "Shareable Galleries",
+              "slug": "media/shareable-galleries"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Storage",
+          "items": [
+            {
+              "label": "FieldtypeMedia & Page Integration",
+              "slug": "media/fieldtype-and-pages"
+            },
+            {
+              "label": "Responsive Rendering & Template API",
+              "slug": "media/templates-and-responsive"
+            },
+            {
+              "label": "Storage Disks, CDN & Private Vaults",
+              "slug": "media/storage-disks-and-vaults"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Hooks, Integrations, Queue & CLI",
+              "slug": "media/hooks-integrations-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "navigation",
+      "label": "Navigation",
+      "link": "/navigation/",
+      "icon": "list-format",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "navigation"
+            },
+            {
+              "label": "Why Navigation?",
+              "slug": "navigation/why-navigation"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "navigation/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "navigation/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "navigation/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "navigation/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "navigation/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Navigation",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "navigation/admin-workspace"
+            },
+            {
+              "label": "Menus & Dual-Source Schemas",
+              "slug": "navigation/menus-and-schemas"
+            },
+            {
+              "label": "Node Types & Targets",
+              "slug": "navigation/node-types-and-targets"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Breadcrumbs",
+          "items": [
+            {
+              "label": "Rendering & Breadcrumbs",
+              "slug": "navigation/rendering-and-breadcrumbs"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Extending & Headless API",
+              "slug": "navigation/extending-and-headless"
+            },
+            {
+              "label": "CLI, Import/Export & Troubleshooting",
+              "slug": "navigation/cli-import-export-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seo",
+      "label": "Seo",
+      "link": "/seo/",
+      "icon": "magnifier",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "seo"
+            },
+            {
+              "label": "Why Seo?",
+              "slug": "seo/why-seo"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "seo/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "seo/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "seo/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "seo/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "seo/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Seo",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "seo/admin-workspace"
+            },
+            {
+              "label": "Global Settings & Identity",
+              "slug": "seo/global-settings-and-identity"
+            },
+            {
+              "label": "Template Rules & Page Editor",
+              "slug": "seo/template-rules-and-page-editor"
+            },
+            {
+              "label": "Schema.org & JSON-LD",
+              "slug": "seo/schema-and-json-ld"
+            },
+            {
+              "label": "Sitemaps & Crawler Manifests",
+              "slug": "seo/sitemaps-and-crawler-manifests"
+            },
+            {
+              "label": "Redirects & 404 Monitor",
+              "slug": "seo/redirects-and-404-monitor"
+            }
+          ]
+        },
+        {
+          "label": "Templates & Integrations",
+          "items": [
+            {
+              "label": "Templating & Overrides",
+              "slug": "seo/templating-and-overrides"
+            },
+            {
+              "label": "Ecosystem Integrations",
+              "slug": "seo/integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "seo/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "forms",
+      "label": "Forms",
+      "link": "/forms/",
+      "icon": "document",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "forms"
+            },
+            {
+              "label": "Why Forms?",
+              "slug": "forms/why-forms"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "forms/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "forms/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "forms/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "forms/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "forms/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Forms",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "forms/admin-workspace"
+            },
+            {
+              "label": "Visual Builder, 45 Fields & Logic",
+              "slug": "forms/builder-fields-and-logic"
+            },
+            {
+              "label": "Submissions, Workflows & Exports",
+              "slug": "forms/submissions-workflows-and-exports"
+            },
+            {
+              "label": "Spam Defense, Encryption & Drafts",
+              "slug": "forms/spam-encryption-and-drafts"
+            },
+            {
+              "label": "Notifications, Webhooks & PDFs",
+              "slug": "forms/notifications-webhooks-and-pdf"
+            },
+            {
+              "label": "Surveys, A/B Tests & Integrations",
+              "slug": "forms/surveys-ab-tests-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "forms/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "campaign",
+      "label": "Campaign",
+      "link": "/campaign/",
+      "icon": "email",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "campaign"
+            },
+            {
+              "label": "Why Campaign?",
+              "slug": "campaign/why-campaign"
+            },
+            {
+              "label": "Core Concepts & Data Model",
+              "slug": "campaign/concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Quickstart",
+              "slug": "campaign/getting-started"
+            },
+            {
+              "label": "Settings & Configuration",
+              "slug": "campaign/configuration"
+            },
+            {
+              "label": "Admin Workspace & Permissions",
+              "slug": "campaign/admin-workspace"
+            },
+            {
+              "label": "Uninstalling",
+              "slug": "campaign/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Authoring & Audience",
+          "items": [
+            {
+              "label": "Campaigns, Types & Templates",
+              "slug": "campaign/campaigns-and-templates"
+            },
+            {
+              "label": "Mailing Lists & Subscriptions",
+              "slug": "campaign/lists-and-subscriptions"
+            },
+            {
+              "label": "Dynamic Segmentation",
+              "slug": "campaign/segments"
+            },
+            {
+              "label": "Sendouts & Automation",
+              "slug": "campaign/sendouts-and-automation"
+            }
+          ]
+        },
+        {
+          "label": "Deliverability & Integrations",
+          "items": [
+            {
+              "label": "Webhooks, Suppressions & Analytics",
+              "slug": "campaign/webhooks-and-deliverability"
+            },
+            {
+              "label": "Ecosystem Integrations",
+              "slug": "campaign/integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & Testing",
+              "slug": "campaign/api-and-hooks"
+            },
+            {
+              "label": "CLI, Cron & Troubleshooting",
+              "slug": "campaign/cli-and-troubleshooting"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "currency",
+      "label": "Currency",
+      "link": "/currency/",
+      "icon": "analytics",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "currency"
+            },
+            {
+              "label": "Why Currency?",
+              "slug": "currency/why-currency"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "currency/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "currency/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "currency/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "currency/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "currency/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Currency",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "currency/admin-workspace"
+            },
+            {
+              "label": "Money Value Objects & Arithmetic",
+              "slug": "currency/money-and-arithmetic"
+            },
+            {
+              "label": "Exchange Rates, Sync & History",
+              "slug": "currency/exchange-rates-and-sync"
+            },
+            {
+              "label": "Visitor Currency & Formatting",
+              "slug": "currency/visitor-currency-and-formatting"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "currency/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "label": "Payments",
+      "link": "/payments/",
+      "icon": "approve-check-circle",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "payments"
+            },
+            {
+              "label": "Why Payments?",
+              "slug": "payments/why-payments"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "payments/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "payments/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "payments/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "payments/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "payments/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Payments",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "payments/admin-workspace"
+            },
+            {
+              "label": "One-Time, Links & Saved Sources",
+              "slug": "payments/one-time-links-and-sources"
+            },
+            {
+              "label": "Subscriptions, Usage & Marketplace",
+              "slug": "payments/subscriptions-usage-and-marketplace"
+            },
+            {
+              "label": "Webhooks & Reconciliation",
+              "slug": "payments/webhooks-and-reconciliation"
+            },
+            {
+              "label": "Custom Drivers & Integrations",
+              "slug": "payments/custom-drivers-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Official Gateway Drivers",
+          "items": [
+            {
+              "label": "Stripe (PaymentsStripe)",
+              "slug": "payments/driver-stripe"
+            },
+            {
+              "label": "Paddle (PaymentsPaddle)",
+              "slug": "payments/driver-paddle"
+            },
+            {
+              "label": "PayPal (PaymentsPayPal)",
+              "slug": "payments/driver-paypal"
+            },
+            {
+              "label": "iyzico (PaymentsIyzico)",
+              "slug": "payments/driver-iyzico"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "payments/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "charter",
+      "label": "Charter",
+      "link": "/charter/",
+      "icon": "clock",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "charter"
+            },
+            {
+              "label": "Why Charter?",
+              "slug": "charter/why-charter"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "charter/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "charter/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "charter/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "charter/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "charter/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Charter",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "charter/admin-workspace"
+            },
+            {
+              "label": "Fleet, Dual-Source & Routing",
+              "slug": "charter/fleet-dual-source-and-routing"
+            },
+            {
+              "label": "Seasonal Pricing & Rate Matrix",
+              "slug": "charter/pricing-and-rate-matrix"
+            },
+            {
+              "label": "Availability, Inquiries & Bookings",
+              "slug": "charter/availability-inquiries-and-bookings"
+            },
+            {
+              "label": "Proposals & Sibling Integrations",
+              "slug": "charter/proposals-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "Blueprints, Enums & Seeds",
+              "slug": "charter/blueprints-and-enums"
+            },
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "charter/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "packages",
+      "label": "Packages",
+      "link": "/packages/",
+      "icon": "download",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "packages"
+            },
+            {
+              "label": "Why Packages?",
+              "slug": "packages/why-packages"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "packages/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "packages/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "packages/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "packages/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "packages/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Packages",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "packages/admin-workspace"
+            },
+            {
+              "label": "Tiers, Bundles & Licensing",
+              "slug": "packages/tiers-bundles-and-licensing"
+            },
+            {
+              "label": "Composer v2, ZIPs & Mirroring",
+              "slug": "packages/composer-zip-and-mirroring"
+            },
+            {
+              "label": "Customer Portal & Storefront",
+              "slug": "packages/customer-portal-and-storefront"
+            },
+            {
+              "label": "Payments & Integrations",
+              "slug": "packages/payments-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "packages/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ai",
+      "label": "AI",
+      "link": "/ai/",
+      "icon": "notes",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "ai"
+            },
+            {
+              "label": "Why AI?",
+              "slug": "ai/why-ai"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "ai/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "ai/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "ai/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "ai/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "ai/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using AI",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "ai/admin-workspace"
+            },
+            {
+              "label": "Providers, Connections & Routing",
+              "slug": "ai/providers-connections-and-routing"
+            },
+            {
+              "label": "Editorial Studio, Rules & Bulk",
+              "slug": "ai/editorial-studio-rules-and-bulk"
+            },
+            {
+              "label": "Translation, Vision, Audit & Artifacts",
+              "slug": "ai/translation-vision-audit-and-artifacts"
+            },
+            {
+              "label": "Agents, RAG & Public Chat Widget",
+              "slug": "ai/agents-rag-and-chat-widget"
+            },
+            {
+              "label": "MCP Server & Sibling Integrations",
+              "slug": "ai/mcp-server-and-integrations"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "ai/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "headless",
+      "label": "Headless",
+      "link": "/headless/",
+      "icon": "server",
+      "items": [
+        {
+          "label": "Overview",
+          "items": [
+            {
+              "label": "Introduction",
+              "slug": "headless"
+            },
+            {
+              "label": "Why Headless?",
+              "slug": "headless/why-headless"
+            },
+            {
+              "label": "Core Concepts",
+              "slug": "headless/core-concepts"
+            }
+          ]
+        },
+        {
+          "label": "Get Started",
+          "items": [
+            {
+              "label": "Installation & Requirements",
+              "slug": "headless/installation"
+            },
+            {
+              "label": "5-Minute Quickstart",
+              "slug": "headless/quickstart"
+            },
+            {
+              "label": "Permissions & Security",
+              "slug": "headless/permissions-and-security"
+            },
+            {
+              "label": "Upgrading & Uninstalling",
+              "slug": "headless/uninstalling"
+            }
+          ]
+        },
+        {
+          "label": "Using Headless",
+          "items": [
+            {
+              "label": "The Admin Workspace",
+              "slug": "headless/admin-workspace"
+            },
+            {
+              "label": "Authentication & Tokens",
+              "slug": "headless/authentication-and-tokens"
+            },
+            {
+              "label": "Pages, Entries & Schema API",
+              "slug": "headless/pages-entries-and-schema-api"
+            },
+            {
+              "label": "Resources, Actions & Providers",
+              "slug": "headless/resources-actions-and-providers"
+            },
+            {
+              "label": "Webhooks & Queued Delivery",
+              "slug": "headless/webhooks-and-delivery"
+            }
+          ]
+        },
+        {
+          "label": "Developers & Operations",
+          "items": [
+            {
+              "label": "PHP API, Hooks & CLI",
+              "slug": "headless/api-hooks-and-cli"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

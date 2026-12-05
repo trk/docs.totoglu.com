@@ -1,0 +1,49 @@
+---
+title: Permissions & Security
+description: RBAC permission model, AccountGuard protections, redirect sanitization, SSRF defense, secret redaction, and GDPR audit trails.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Account is built with strict separation between ProcessWire administrative editors and public frontend members.
+
+## RBAC Permission
+
+| Permission | Scope |
+| --- | --- |
+| `account-admin` | Full access to **Setup -> Account** (Overview, Members, Sessions, Passkeys & MFA, Invitations, OAuth Providers, Identities, Consents, Audit Log, Notification Templates, Delivery Log, In-App Inbox, and Settings). |
+
+## `AccountGuard` Enforcement
+
+Every public authentication and self-service action passes through `AccountGuard`:
+
+1. **No `superuser` or `guest` Front-Door Login:** Frontend sign-in, password reset, Magic Link, and OAuth flows refuse `superuser` and `guest` accounts so administrative credentials cannot be targeted through public forms.
+2. **Role Allowlist (`allowedRoles`):** Restricts which ProcessWire roles may authenticate through `/auth/*` and `/account/*`.
+3. **Numeric-ID Lookup Guard:** Rejects `ctype_digit()` strings when resolving users by name or handle, preventing ProcessWire's `$users->get('41')` numeric-ID coercion trap.
+4. **Safe Redirects (`sanitizeRedirectPath`):** Strips external hosts, protocol-relative URLs (`//evil.example`), and control characters from post-login and post-logout redirect parameters.
+5. **Demo Mode Protection:** Returns HTTP `403` on sensitive state-changing actions when `$config->demo === true`.
+
+## Webhook SSRF Defense & Secret Redaction
+
+- **`WireHttpTransport`:** Validates outbound notification webhook targets against private, loopback, and link-local IP ranges before sending requests, and signs every payload with an HMAC `X-Account-Signature` header.
+- **`SecretRedactor` & `FieldSensitivityPolicy`:** Strips passwords, TOTP secrets, OAuth tokens, and webhook signing keys from audit payloads, debug logs, and GDPR privacy exports.
+
+<Screenshot
+  lightSrc="/images/account/account-audit-light.png"
+  darkSrc="/images/account/account-audit-dark.png"
+  alt="Account Audit Log displaying locked compliance events for Claire Beaumont"
+  caption="Security-critical events are persisted to the locked account-audit collection with masked IP addresses."
+/>
+
+<Aside type="tip" title="Verify Security Posture After Upgrades">
+  Run `php vendor/bin/wire account:doctor --json` after every deployment to verify HTTPS settings, cookie flags, managed SQL tables, and template integrity.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/account/api-hooks-and-cli/', description: 'Reference all Account hooks and CLI commands.' },
+    { title: 'Upgrading & Uninstalling', href: '/account/uninstalling/', description: 'Understand what uninstalling Account removes and what it preserves.' },
+  ]}
+/>

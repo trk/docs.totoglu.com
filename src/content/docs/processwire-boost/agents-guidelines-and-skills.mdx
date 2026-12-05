@@ -1,0 +1,57 @@
+---
+title: 15 Agents, Guidelines & Skills
+description: Configure all 15 supported AI coding agents, 7 core ProcessWire guidelines, 18 bundled pw-* skills, and audited remote GitHub skills with ProcessWire Boost.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## 15 Supported AI Coding Agents
+
+`boost:install` automatically writes each selected agent's native instruction files, skills folders, and MCP configuration:
+
+| Agent | Agent Class |
+| --- | --- |
+| Amp, Antigravity, Claude Code, Codex, Copilot | `Amp`, `Antigravity`, `ClaudeCode`, `Codex`, `Copilot` |
+| Cursor, Factory, Gemini, GrokBuild, Junie | `Cursor`, `Factory`, `Gemini`, `GrokBuild`, `Junie` |
+| Kiro, OpenCode, Pi, Trae, Zed | `Kiro`, `OpenCode`, `Pi`, `Trae`, `Zed` |
+
+## 7 Core ProcessWire Guidelines
+
+Boost composes your project's live profile (PHP version, ProcessWire version, active `LanguageSupport` languages, template/field counts from `.agents/map.json`, and detected tooling) with 7 core guideline documents:
+
+- `boost.md`: Core directive ladder (live MCP/CLI first, skills second, local `API.md` third).
+- `foundation.md`: Application layout, language rules, and verification gates.
+- `php.md`: Strict typing, tab indentation, constructor promotion, and PHPDoc conventions.
+- `processwire-core.md`: Multi-instance-safe API access (`$this->wire()->...`), `of(false)` mutation safety, and multi-language APIs.
+- `processwire-development.md`: Hooks, custom page classes, and lazy module architecture.
+- `processwire-security.md`: `$sanitizer`, RBAC guards, CSRF, SQL binding, and filesystem bounds.
+- `processwire-selectors.md`: Selector operators, OR groups, sub-selectors, and pagination limits.
+
+## 18 Bundled Core `pw-*` Skills
+
+Boost installs 18 domain playbooks into `.agents/skills/` and also auto-discovers skills shipped by installed `trk/` modules (`pw-entries`, `pw-blocks`, `pw-forms`, `pw-payments`, `pw-charter`, `pw-ai`, `pw-headless`, and more):
+
+- **Core & Architecture:** `pw-expert`, `pw-pages`, `pw-custom-page-classes`, `pw-url-routing`, `pw-admin-ui`, `pw-module-development`, `pw-docs-architect`
+- **Operations & Testing:** `pw-migrations`, `pw-seeder`, `pw-queue`, `pw-scheduling`, `pw-maintenance`, `pw-test`, `pw-security-audit`
+- **Workflow & Quality:** `pw-brainstorming`, `pw-writing-plans`, `pw-systematic-debugging`, `pw-writing-skills`
+
+## Installing Audited Remote Skills (`boost:add-skill`)
+
+Pull community or team skills from any GitHub repository while `SkillAuditor` scans for risky shell patterns, exfiltration attempts, or prompt-injection tells before writing to disk:
+
+```bash
+php vendor/bin/wire boost:add-skill owner/repo --list --json
+php vendor/bin/wire boost:add-skill owner/repo --skill=my-skill --json
+```
+
+<Aside type="caution" title="Review Audit Findings Before Passing --force">
+  `SkillAuditor` flags high-risk findings automatically. Always inspect warnings before using `--force` or `--skip-audit`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Module Authors, CLI & Troubleshooting', href: '/processwire-boost/module-authors-and-cli/', description: 'Reference all 5 boost:* commands and package skills in your own modules.' },
+    { title: 'ProcessWire Console', href: '/processwire-console/', description: 'Explore the 75 CLI commands powering vendor/bin/wire.' },
+  ]}
+/>

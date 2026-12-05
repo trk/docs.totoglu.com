@@ -1,0 +1,64 @@
+---
+title: Payments & Integrations
+description: Connect Packages with Payments checkout and subscriptions, Account identity and notifications, Currency formatting, and Headless APIs.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Packages works standalone with manual/CLI licensing, and unlocks full commercial automation when optional sibling modules are installed. Every integration is strictly isolated under `src/Integration/<Module>/`.
+
+## `Payments` Integration (`PackagesPayments`)
+
+When `Payments` is installed, Packages declares `'paymentsWebhookListener' => true` and `'paymentsHooks' => true` so settled charges and subscription events automatically provision, renew, suspend, or revoke licenses without polling.
+
+```php
+<?php namespace ProcessWire;
+
+use Totoglu\Packages\Integration\Payments\PackagesPayments;
+
+$packages = Packages::requireInstance($wire);
+
+// 1. Create a hosted /pay/{token} checkout link for a one-time or renewal tier
+$checkout = PackagesPayments::createCheckoutLink($packages, [
+    'package_slug' => 'booking-kit',
+    'tier_key' => 'pro',
+    'customer_email' => 'claire@riviera-brokerage.example',
+    'quantity' => 1,
+]);
+
+// 2. Or start a recurring subscription tied to a subscription-model tier
+$subscription = PackagesPayments::createSubscription($packages, [
+    'package_slug' => 'booking-kit',
+    'tier_key' => 'pro-monthly',
+    'user_id' => (int) $user->id,
+    'customer_email' => 'claire@riviera-brokerage.example',
+]);
+```
+
+Inside `/portal/billing`, the `portalBillingResolver` surfaces active `Payments` subscriptions, downloadable PDF invoices, and customer portal links automatically.
+
+## `Account`, `Currency` & `Headless` Integrations
+
+- **`Account`:** Provides customer authentication for `/portal/*`, dispatches purchase/renewal/license emails through Account's `NotificationService` templates (`order-confirmation`, `payment-receipt`, `subscription-activated`), and includes license ownership in member profiles.
+- **`Currency`:** Formats tier prices and multi-currency storefront matrices according to your configured store currency and locale rules.
+- **`Headless`:** Exposes catalog and license resources through ProcessWire's versioned REST API when `Headless` is installed.
+
+<Screenshot
+  lightSrc="/images/packages/packages-licenses-light.png"
+  darkSrc="/images/packages/packages-licenses-dark.png"
+  alt="Packages Licenses view showing an active commercial license provisioned for Claire Beaumont"
+  caption="Licenses issued via Payments checkout webhooks appear immediately in Setup -> Packages -> Licenses and in the customer's /portal/dashboard."
+/>
+
+<Aside type="note" title="Override Pricing or Checkout Flows">
+  Hook `Packages::resolveMoney`, `Packages::createCheckoutLink`, or `Packages::createSubscriptionCheckout` to apply regional tax rules, coupon discounts, or custom gateway routing without modifying core module files.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Permissions & Security', href: '/packages/permissions-and-security/', description: 'Review the 3 RBAC permissions, KeyCodec sealing, Nginx 403 protection, and rate limits.' },
+    { title: 'PHP API, Hooks & CLI', href: '/packages/api-hooks-and-cli/', description: 'Reference all 11 hooks and 5 CLI commands.' },
+  ]}
+/>

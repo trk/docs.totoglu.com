@@ -1,0 +1,54 @@
+---
+title: Why Entries?
+description: Understand when to use native ProcessWire pages and when Entries Singles, Collections, Blocks, or Managed Tables fit your project better.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+ProcessWire's page tree is built for URL-addressable content and hierarchical navigation. Many real projects also need structured data that does not belong in the page tree: global site configuration, lookup tables, seasonal rate cards, repeatable content blocks, or shared settings across environments.
+
+## The problem with storing everything as pages
+
+When you model non-page data with standard ProcessWire pages and fields, several maintenance costs add up over time:
+
+- Every new property creates another `field_*` database table that has to be recreated or migrated across environments.
+- Global settings pages depend on numeric page IDs that can drift between local, staging, and production databases.
+- Repeatable child items often require hidden container branches in the page tree, adding clutter for content editors.
+- Schema changes live in the database instead of Git, making code reviews and team collaboration harder.
+
+## When to use Pages vs. Entries
+
+| Content Type | Best Choice | Reason |
+|---|---|---|
+| Public pages with URLs, hierarchy, and page templates (Home, About, Blog, Products) | **ProcessWire Pages** | Built-in routing, URL segments, page tree permissions, and template files |
+| Site-wide settings (company info, logos, social links, analytics IDs) | **Entries Single** | One deterministic record per blueprint with the same UUID in every environment |
+| Structured lists without public URLs (seasons, FAQs, amenities, release notes, rate cards) | **Entries Collection** | Git-versioned YAML/PHP schema, fast filtering, drafts, revisions, and Table/Cards/Kanban/Calendar views |
+| Repeatable nested sections inside an entry or page (itinerary days, feature items, addresses) | **Entries Blocks** | Stored and loaded cleanly without hidden repeater page trees |
+| Shared groups of fields reused across multiple schemas (SEO tags, address fields) | **Entries Fieldset** | Defined once in `site/entries/fieldsets/` and imported via `@fieldset:<name>` |
+| High-volume transactional logs, bookings, or ledgers | **Entries Managed Table** | Dedicated SQL table with additive schema sync, keyset cursors, and row-level locking |
+
+## Using Pages and Entries together
+
+You do not have to choose one system for an entire site. Most sites use ProcessWire pages for public routes and connect them to Entries using `FieldtypeEntries`.
+
+For example, a `yacht` page can stay in the ProcessWire page tree for its URL and gallery, while referencing `seasons` from an Entries Collection and embedding a `specs` blueprint directly on the page. You can still filter pages with standard ProcessWire selectors such as `$pages->find('template=yacht, charter_rates.season=high')`.
+
+<Aside type="tip">
+  If you already know how ProcessWire selectors work, you already know how to query Entries. `$wire->entries->find()` supports the same selector operators, OR-groups, sorting, and pagination.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'Core Concepts',
+      description: 'Learn how Singles, Collections, Blocks, Fieldsets, and Managed Tables fit together.',
+      href: '/entries/core-concepts/',
+    },
+    {
+      title: 'Installation & Requirements',
+      description: 'Install Entries via Composer or the ProcessWire Admin.',
+      href: '/entries/installation/',
+    },
+  ]}
+/>

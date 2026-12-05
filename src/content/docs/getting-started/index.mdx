@@ -1,0 +1,84 @@
+---
+title: Getting Started With the trk/ Ecosystem
+description: Choose the right ProcessWire module stack, follow the exact dependency installation order, and install modules via Composer, ProcessWire Admin, or manual upload.
+---
+
+import { Card, CardGrid, Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+The **trk/ ProcessWire 3 module suite** is organized in a strict one-way dependency hierarchy. Lower layers stay lightweight and independent, while upper domain workspaces (`Blocks`, `Forms`, `Media`, `Contacts`, `Account`, `Payments`, `Charter`, `Ai`, `Headless`) compose cleanly on top of `Inertia`, `React`, and `Entries`.
+
+## Recommended Stacks by Project Type
+
+<CardGrid>
+  <Card title="Editorial & Marketing Site" icon="document">
+    `Vite` + `Inertia` + `React` + `Entries` + `Blocks` + `Media` + `Navigation` + `Seo` + `Forms` (+ optional `InterventionImage` and `WireMailPHPMailer`).
+  </Card>
+  <Card title="Membership & Customer Portal" icon="padlock">
+    Add `Contacts` + `Account` + `Campaign` for passwordless Magic Link/OTP, Passkeys, TOTP MFA, OAuth/OIDC, saved lists, and segmented email campaigns.
+  </Card>
+  <Card title="Yacht Charter & Paid Bookings" icon="clock">
+    Add `Currency` + `Payments` (with Stripe, Paddle, PayPal, or iyzico driver) + `Charter` for seasonal tariffs, half-open availability, and HMAC proposals.
+  </Card>
+  <Card title="Headless API & AI Copilot" icon="server">
+    Add `Headless` for OpenAPI 3.1 / TypeScript REST endpoints + `Ai` for multi-provider editorial workflows, localization, RAG chat, and MCP tools.
+  </Card>
+</CardGrid>
+
+## Exact Installation Order
+
+When installing multiple modules on a fresh ProcessWire 3.0.271+ site (PHP `8.4+`), follow the dependency order from bottom to top:
+
+1. **Standalone Core, Frontend & Fields:** `Vite`, `Htmx`, `InterventionImage`, `WireMailPHPMailer`, `Mystique`, `Inertia`
+2. **UI Runtime & Operations:** `React`, `WireConsole` (`ProcessWireConsole`), `ProcessReactExportProfile`
+3. **Content Engine:** `Entries`
+4. **Shared Identity & Finance:** `Contacts`, `Currency`, `Account`, `Payments` (+ your payment driver)
+5. **Domain Workspaces:** `Blocks`, `Media`, `Navigation`, `Seo`, `Forms`, `Campaign`, `Packages`, `Charter`, `Ai`, `Headless`
+
+## Three Supported Installation Methods
+
+Every `trk/` module supports all three standard ProcessWire installation paths:
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Require the package from your project root:
+
+       ```bash
+       composer require trk/processwire-entries
+       ```
+
+    2. Refresh and install via `processwire-console` (or **Modules -> Refresh** in the admin):
+
+       ```bash
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire module:install Entries
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Log in as a superuser and open **Modules -> New**.
+    2. Use **Add Module from Directory** (enter the module class name), **Add Module from URL**, or **Upload** the module ZIP archive.
+    3. Click **Modules -> Refresh**, locate the module under the **Site** tab, and click **Install**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Download and extract the module folder into `site/modules/<ModuleName>/` (for example `site/modules/Entries/`).
+    2. Open **Modules -> Refresh** in the ProcessWire admin (or run `php vendor/bin/wire module:refresh`).
+    3. Click **Install** next to the module under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+<Aside type="tip" title="Optional Composer CLI & AI Packages">
+  While not required to run ProcessWire or `trk/` modules, installing the optional [ProcessWire Console](/processwire-console/) (`trk/processwire-console`) unlocks `php vendor/bin/wire` (75 CLI commands, migrations, queue workers, cron schedules, and module `doctor` checks), and [ProcessWire Boost](/processwire-boost/) (`trk/processwire-boost`) adds a 28-tool MCP server and `pw-*` skills for 15 AI coding agents.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Production Deployment Checklist', href: '/getting-started/production-deployment/', description: 'Configure cron, queue workers, libvips, caching, security headers, and backups.' },
+    { title: 'Cross-Module Integration Recipes', href: '/getting-started/cross-module-recipes/', description: 'Connect Forms, Charter, Contacts, Currency, Payments, AI, and Mail end to end.' },
+  ]}
+/>

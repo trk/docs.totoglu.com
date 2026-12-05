@@ -1,0 +1,44 @@
+---
+title: Permissions & Security
+description: Three-tier Packages RBAC permissions, KeyCodec secret sealing, Nginx 403 archive protection, revision masking, and sliding-window rate limits.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Packages protects commercial source archives, customer license keys, and CI publishing tokens across every layer of the stack.
+
+## RBAC Permissions (3)
+
+| Permission | Scope |
+| --- | --- |
+| `packages-view` | Read-only access to Overview, Packages, Releases, Tiers, Bundles, Licenses, Activations, Billing Ledger, and Download Logs. |
+| `packages-manage` | Manage packages, releases, tiers, bundles, issue/renew/upgrade/suspend/revoke licenses, and deactivate domain activations. |
+| `packages-admin` | Full administrative access including **Registry Settings**, rotating CI publish tokens (`pkg_ci_...`), and configuring GitHub webhook secrets. |
+
+## Cryptographic & Storage Protections
+
+- **`KeyCodec` Secret Sealing:** License keys, GitHub access tokens, and webhook secrets are cryptographically sealed before database storage. Only masked key hints (`PKG-...-XXXX`) appear in admin tables and API lists.
+- **Revision Masking (`maskEntryItemForRevisions()`):** Strips sealed secrets before `Entries` writes revision history snapshots so historical revisions never leak credentials.
+- **Private Archive Storage (`Nginx 403`):** Release ZIPs live under `site/assets/packages/`, which must return HTTP `403` to direct web requests (`location ^~ /site/assets/packages/ { return 403; }`).
+- **Portal Cache & History Hardening:** Authenticated `/portal/*` pages enforce `encryptHistory(true)` and `Cache-Control: private, no-store, max-age=0`, and `POST /portal/logout` calls `Inertia::clearHistory(true)`.
+- **Sliding-Window Rate Limits:** `entries_tbl_packages_rate_limits` throttles brute-force attempts against `/packages/api/verify`, `/composer/*`, and `/packages/download/*`.
+
+<Screenshot
+  lightSrc="/images/packages/packages-settings-light.png"
+  darkSrc="/images/packages/packages-settings-dark.png"
+  alt="Packages Registry Settings showing security, licensing, and route configuration tabs"
+  caption="Manage domain enforcement mode, CI publish tokens, and webhook secrets from Setup -> Packages -> Registry Settings."
+/>
+
+<Aside type="caution" title="Rotate Compromised Tokens Immediately">
+  If a CI publish token (`pkg_ci_...`) or customer Composer token (`pkg_tok_...`) is exposed, rotate it immediately from **Setup -> Packages -> Overview** (for CI) or **Composer Tokens** / `/portal/tokens` (for customers).
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/packages/api-hooks-and-cli/', description: 'Reference all 11 hooks and 5 CLI commands.' },
+    { title: 'Upgrading & Uninstalling', href: '/packages/uninstalling/', description: 'Safe upgrade workflow and full uninstall teardown.' },
+  ]}
+/>

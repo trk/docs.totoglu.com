@@ -1,0 +1,94 @@
+---
+title: The Admin Workspace
+description: Tour every view inside Setup -> Forms across Workspace, Forms, Library, and Operations.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessForms` mounts a dedicated React + Inertia workspace at **Setup -> Forms** organized into four sidebar sections: **Workspace** (`Overview`, `Submissions`, `Surveys & Polls`), **Forms** (`Form Definitions`, `Stencils & YAML`, `A/B Testing`), **Library** (`Labels`, `Templates`), and **Operations** (`Activity & Health`, `Settings`).
+
+## Overview & Form Definitions
+
+**Overview** summarizes published form definitions, total and unread submissions, resolved counts, blocked spam, available starter stencils, and overnight retention pruning (`PruneFormSubmissionsTask`).
+
+<Screenshot
+  lightSrc="/images/forms/forms-overview-light.png"
+  darkSrc="/images/forms/forms-overview-dark.png"
+  alt="Forms Overview dashboard displaying KPI cards, stencil quick-start selector, and data retention controls"
+  caption="Overview gives editors instant visibility into unread submissions, spam defenses, and starter stencils."
+/>
+
+**Form Definitions** lists both database-backed (`forms-definitions`) and file-backed (`site/forms/*.{yaml,yml,php}`) forms with Quick Create, YAML inspection/export, and direct links to the Visual Builder and Submissions views.
+
+<Screenshot
+  lightSrc="/images/forms/forms-directory-light.png"
+  darkSrc="/images/forms/forms-directory-dark.png"
+  alt="Form Definitions directory showing Aegean Charter Inquiry alongside Campaign forms and file-backed YAML blueprints"
+  caption="Manage both Entries-backed and file-backed YAML forms side by side in Form Definitions."
+/>
+
+## Visual Form Builder & Stencils
+
+Clicking **Open Visual Builder** loads the isolated `dist/FormsBuilder.js` canvas with the searchable 45-field palette on the left, multi-step and fieldset controls in the center, and the Field Inspector (grid span `1..12`, `Encrypt at Rest`, options source, validation, conditions, and **Save to Favorites** via `favorite-save` / `favorite-delete` for reusable field presets) on the right.
+
+<Screenshot
+  lightSrc="/images/forms/forms-builder-light.png"
+  darkSrc="/images/forms/forms-builder-dark.png"
+  alt="Forms Visual Builder editing Aegean Charter Inquiry with 45 field palette, multi-step tabs, Step Skip Condition builder, and Field Inspector"
+  caption="The isolated Visual Builder configures fields, multi-step conditions, notifications, webhooks, quotas, element mapping, and integrations."
+/>
+
+**Stencils & YAML** provides ready-made starter templates (`Contact`, `Quote`, `Survey`, `Job Application`) with copyable `php vendor/bin/wire make:form` CLI commands and live YAML previews.
+
+<Screenshot
+  lightSrc="/images/forms/forms-stencils-light.png"
+  darkSrc="/images/forms/forms-stencils-dark.png"
+  alt="Forms Stencils and YAML screen showing Contact, Quote, Survey, and Job Application cards with CLI commands"
+  caption="Scaffold new forms from built-in stencils via UI or copy the matching make:form CLI command."
+/>
+
+## Submissions, Surveys, Templates & Settings
+
+**Submissions** renders each form's compiled `forms-sub-{slug}` schema in Table or Kanban mode (`MarkupReactKanban.js`) with saved views, workflow labels, and multi-format export (`CSV`, `XLSX`, `JSON`, `XML`, `TXT`).
+
+<Screenshot
+  lightSrc="/images/forms/forms-submissions-light.png"
+  darkSrc="/images/forms/forms-submissions-dark.png"
+  alt="Forms Submissions table showing three Aegean Charter Inquiry entries with yacht class, embarkation marina, guests, budget, and Table/Kanban switcher"
+  caption="Triage submissions in Table or Kanban views with per-form columns compiled from your form schema."
+/>
+
+**Surveys & Polls** aggregates choice distributions, numeric averages, and Net Promoter Scores across non-spam submissions.
+
+<Screenshot
+  lightSrc="/images/forms/forms-surveys-light.png"
+  darkSrc="/images/forms/forms-surveys-dark.png"
+  alt="Forms Surveys and Polls dashboard showing bar charts for Preferred Yacht Class, Embarkation Marina, Guests Onboard average, and Aegean Familiarity rating"
+  caption="Surveys & Polls turns choice, numeric, rating, and opinion scale fields into live visual analytics."
+/>
+
+**Templates** centralizes reusable **Email Templates**, **PDF Templates**, **Export Profiles**, and superuser-gated **Builder Profiles**.
+
+<Screenshot
+  lightSrc="/images/forms/forms-templates-light.png"
+  darkSrc="/images/forms/forms-templates-dark.png"
+  alt="Forms Templates library showing Email Templates tab with Aegean Charter Desk Notification and Guest Autoresponder Receipt"
+  caption="Manage reusable Email Templates, PDF layouts, Export Profiles, and Builder governance profiles in one library."
+/>
+
+**Settings** (`forms` singleton) organizes global defaults into **General & Defaults**, **Protection**, and **Alerts & Digests** (including global UTM tracking parameters and Headless webhook forwarding).
+
+<Screenshot
+  lightSrc="/images/forms/forms-settings-light.png"
+  darkSrc="/images/forms/forms-settings-dark.png"
+  alt="Forms Settings displaying Default Sender, Default Frontend Theme, Headless webhook toggle, and Global Tracked URL Parameters"
+  caption="Configure default sender identity, frontend theme, spam protection, digests, and tracked UTM query parameters."
+/>
+
+<NextSteps
+  items={[
+    { title: 'Visual Builder, 45 Fields & Logic', href: '/forms/builder-fields-and-logic/', description: 'Explore all 45 field types, multi-step branching, dynamic options, and calculations.' },
+    { title: 'Submissions, Workflows & Exports', href: '/forms/submissions-workflows-and-exports/', description: 'Manage Kanban labels, redirects, streaming exports, and retention pruning.' },
+  ]}
+/>

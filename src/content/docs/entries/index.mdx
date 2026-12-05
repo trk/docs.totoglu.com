@@ -1,0 +1,58 @@
+---
+title: Entries
+description: Declarative YAML and PHP blueprint content modeling for ProcessWire 3, covering Singles, Collections, repeatable Blocks, Fieldsets, and Managed Tables.
+---
+
+import { Card, CardGrid } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Entries** (`trk/processwire-entries`) lets you model structured content in ProcessWire using version-controlled YAML or PHP blueprint files in `site/entries/`. Instead of creating dozens of hidden templates and `field_*` database tables for settings, taxonomies, or repeatable items, you declare each schema once and manage every record in a dedicated workspace under **Setup -> Entries**.
+
+<Screenshot
+  lightSrc="/images/entries/workspace-overview-light.png"
+  darkSrc="/images/entries/workspace-overview-dark.png"
+  alt="Entries Admin Workspace overview showing General Settings, Charter Bookings, Voyage Routes, Ports, Seasons, and Onboard Amenities"
+  caption="Setup -> Entries overview running the Aegean Voyages real-world example pack (available in site/modules/Entries/examples/real-world/)."
+/>
+
+## What you can build with Entries
+
+<CardGrid>
+  <Card title="Singles (Global Settings)" icon="setting">
+    Store site-wide settings, contact details, or legal notices in a single record with a fixed ID that stays identical across local, staging, and production environments.
+  </Card>
+  <Card title="Collections (Structured Lists)" icon="list-format">
+    Manage datasets such as pricing seasons, FAQs, release notes, or locations with sorting, filters, working drafts, revisions, and scheduled publishing.
+  </Card>
+  <Card title="Blocks & Fieldsets" icon="puzzle">
+    Build repeatable nested content blocks and reusable field groups (`@fieldset:*`) that work inside Singles, Collections, and standard ProcessWire pages.
+  </Card>
+  <Card title="Page Connector & Managed Tables" icon="document">
+    Attach blueprints directly to ProcessWire templates through `FieldtypeEntries`, or declare high-volume SQL Managed Tables when a dataset needs transactional queries.
+  </Card>
+</CardGrid>
+
+## Requirements at a glance
+
+| Requirement | Minimum | Notes |
+|---|---|---|
+| PHP | `8.4+` | Required for typed enums and readonly data objects |
+| ProcessWire | `3.0.271+` | Core API, `WireCache`, and multi-language support |
+| `Inertia` | Required | Server-driven admin protocol (`trk/processwire-inertia`) |
+| `React` | Required | Admin workspace, form controls, and viewports (`trk/processwire-react`) |
+
+<NextSteps
+  items={[
+    {
+      title: 'Why Entries?',
+      description: 'See when to use native ProcessWire pages and when Entries is the better fit.',
+      href: '/entries/why-entries/',
+    },
+    {
+      title: '5-Minute Quickstart',
+      description: 'Scaffold your first blueprint, add a record in the admin, and display it in a template.',
+      href: '/entries/quickstart/',
+    },
+  ]}
+/>

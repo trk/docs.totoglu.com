@@ -1,0 +1,92 @@
+---
+title: 5-Minute Quickstart
+description: Publish a release archive, issue a commercial license, verify a production domain, and install via Composer v2 in five minutes.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart follows the **Aegean Digital Studio** distribution workflow in `site/modules/Packages/examples/real-world/`.
+
+<Steps>
+  1. **Create a Tier and Package in Setup -> Packages**
+
+     Open **Setup -> Packages -> License Tiers** and create `pro` (`Pro Commercial`, model `one_time_updates`, 3 production sites, 365 update days, 30% renewal discount). Then open **Packages** and create `booking-kit` (`aegean/booking-kit`).
+
+  2. **Publish your first release ZIP via CLI**
+
+     ```bash
+     php vendor/bin/wire packages:publish booking-kit 2.1.0 ./build/aegean-booking-kit-2.1.0.zip \
+       --changelog="Added multi-currency EUR/USD seasonal matrix and Composer v2 checksums." \
+       --json
+     ```
+
+  3. **Issue a customer license via CLI or PHP**
+
+     ```bash
+     php vendor/bin/wire packages:license:issue claire@riviera-brokerage.example \
+       --package=booking-kit \
+       --tier=pro \
+       --model=one_time_updates \
+       --days=365 \
+       --domains=3 \
+       --quantity=1 \
+       --json
+     ```
+
+     The CLI prints the plaintext license key once (stored sealed via `KeyCodec`).
+
+  4. **Verify a production domain**
+
+     Your commercial module calls `POST /packages/api/verify`:
+
+     ```bash
+     curl -X POST https://packages.aegeanvoyages.example/packages/api/verify \
+       -H "Content-Type: application/json" \
+       -d '{
+         "license_key": "PKG-XXXX-XXXX-XXXX",
+         "package_slug": "booking-kit",
+         "domain": "aegeanvoyages.example",
+         "module_version": "2.1.0"
+       }'
+     ```
+
+  5. **Install via Composer v2**
+
+     Add the private Composer v2 repository to the customer project's `composer.json` (see `site/modules/Packages/examples/real-world/composer-consumer.json`):
+
+     ```json
+     {
+       "repositories": [
+         {
+           "type": "composer",
+           "url": "https://packages.aegeanvoyages.example/composer"
+         }
+       ],
+       "require": {
+         "aegean/booking-kit": "^2.1"
+       }
+     }
+     ```
+
+     Authenticate with HTTP Basic using the customer email and either their license key or a `pkg_tok_...` Composer token generated in `/portal/tokens`:
+
+     ```bash
+     composer config http-basic.packages.aegeanvoyages.example \
+       claire@riviera-brokerage.example \
+       pkg_tok_your_generated_token
+     composer require aegean/booking-kit
+     ```
+</Steps>
+
+<Aside type="tip" title="Starter Pack Files">
+  Explore `site/modules/Packages/examples/real-world/storefront-catalog-and-checkout.php`, `license-provisioning-and-verify.php`, and `composer-consumer.json`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'The Admin Workspace', href: '/packages/admin-workspace/', description: 'Tour all views inside Setup -> Packages.' },
+    { title: 'Tiers, Bundles & Licensing', href: '/packages/tiers-bundles-and-licensing/', description: 'Configure pricing matrices, all-access bundles, and domain enforcement.' },
+    { title: 'Composer v2, ZIPs & Mirroring', href: '/packages/composer-zip-and-mirroring/', description: 'Automate releases with GitHub webhooks and CI push endpoints.' },
+  ]}
+/>

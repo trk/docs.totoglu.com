@@ -1,0 +1,66 @@
+---
+title: The Media Workspace & File Explorer
+description: Master Setup > Media (ProcessMedia), keyboard shortcuts, Quick Look lightbox, right-click color labels, hybrid folder and collection navigation, and the Asset Inspector Drawer.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessMedia` (**Setup > Media**, or launched full-screen from **Admin > Workspace**) delivers a desktop-grade file explorer with zero page reloads, instant keyboard navigation, and slide-over inspection.
+
+<Screenshot
+  lightSrc="/images/media/media-library-grid-light.png"
+  darkSrc="/images/media/media-library-grid-dark.png"
+  alt="Media Library Grid showing Aegean Voyages subfolders, 6 coastal image cards, Smart Views sidebar, color label filters, and thumbnail zoom slider"
+  caption="Hybrid navigation separates global Smart Views, Color Labels, and Collections in the left sidebar from physical subfolders in the main canvas."
+/>
+
+## Desktop File Explorer Interaction Model
+
+| Interaction | Behavior |
+|---|---|
+| **Single click** on a card | Selects the asset and updates the docked Preview Pane and bulk selection count |
+| **`Shift + Click`** | Selects a contiguous range of assets |
+| **`Cmd / Ctrl + Click`** | Toggles an individual asset in multi-selection |
+| **Double click** or **`Enter`** | Opens the slide-over **Asset Inspector Drawer** |
+| **`Space`** | Opens or closes the fullscreen **Quick Look** lightbox (images with zoom, video/audio players, PDF viewer, prev/next arrows, favorites, color dots, metadata HUD) |
+| **Arrow keys** | Navigates selection across the grid or list |
+| **`Cmd / Ctrl + A`** | Selects all visible assets |
+| **`Escape`** | Closes the active modal, lightbox, or context menu, or clears selection |
+| **`Delete` / `Backspace`** | Prompts to move selected assets to Trash |
+| **Right click** | Opens `MediaContextMenu` (Quick Look, Inspect, Crop Studio, Favorite, Copy URL, Share, inline 7 color-label dots, Move to Trash) |
+| **Drag & drop onto sidebar** | Drag one or more selected assets onto any folder (updates `folder_id`) or collection (adds membership) |
+
+## Hybrid Folder & Collection Navigation
+
+- **Left Sidebar:** Houses global virtual views and tags: **Smart Views** (`All Assets`, `Favorites`, `Unused`, `Expiring / Expired`, `Missing Alt Text`, `Duplicates (SHA-256)`, `Pending Review`, `Embargoed`), **Color Labels** (7 customizable dots `red` through `gray`), and curated or dynamic **Collections**.
+- **Main File Explorer Canvas:** Owns the physical folder hierarchy. Immediate child subfolders render above direct assets as clickable, right-clickable, and drag-and-drop-enabled folder cards (Grid/Masonry) or folder rows (List/Table), with hover quick actions (Rename, Share, Delete), a contextual **New Folder** button, breadcrumb parent navigation, and hierarchical bulk **Move to folder**.
+- **Compact Search & Filters Toolbar:** Keeps live search front and center, places the continuous thumbnail zoom slider (`140px` to `320px`) beside the Grid/List view switcher, and groups Type, Orientation (`Landscape`, `Portrait`, `Square`), Min Width, Storage Disk, Approval Status, and Sort order inside a **Filters & Sort** popover with an active filter count badge.
+- **Docked Preview Pane:** Toggle the right-hand preview pane for rapid metadata triage without leaving the grid.
+
+## Slide-Over Asset Inspector Drawer
+
+Double-click any asset (or press `Enter`) to open the **Asset Inspector Drawer** without losing your scroll position:
+
+- Inspect dimensions, file size, MIME type, SHA-256 hash, focal point, dominant color, and live usage count.
+- Edit localized `title`, `alt`, and `caption` fields across all active ProcessWire languages, manage tags, color labels, credit, license, license expiry, approval status, and embargo date.
+- Launch **Crop Studio**, **Download As** renditions (`Original`, `WebP 1600px`, `JPEG 1200px`, or named presets), open **Print / PDF** A4 Spec Sheet, replace the file in place, or roll back via **Version History**.
+
+<Screenshot
+  lightSrc="/images/media/media-inspector-drawer-light.png"
+  darkSrc="/images/media/media-inspector-drawer-dark.png"
+  alt="Asset Inspector Drawer opened over Media Library showing Gocek 12 Islands Sunset preview, localized metadata tabs, focal point, tags, and rendition actions"
+  caption="The slide-over Asset Inspector Drawer edits localized metadata, governance status, tags, and focal points while keeping the library visible."
+/>
+
+<Aside type="tip">
+  Press `Cmd+V` or `Ctrl+V` anywhere inside the Media Library (outside text inputs) to upload an image straight from your clipboard into the active folder.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Uploads, Browser Resize & Naming Rules', description: 'Configure Upload Studio, chunked uploads, filename rules, and Stock Media.', href: '/media/uploads-and-naming/' },
+    { title: 'Crop Studio, Focus Points & Presets', description: 'Lock manual crops and configure named presets.', href: '/media/crops-and-focus-studio/' },
+  ]}
+/>

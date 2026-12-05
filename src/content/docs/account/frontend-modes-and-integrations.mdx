@@ -1,0 +1,70 @@
+---
+title: Frontend Modes & Integrations
+description: Choose between Inertia virtual routes, Classic server-rendered templates, or the pure PHP engine, and connect Headless, Media, and Payments.
+---
+
+import { Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Account adapts to any ProcessWire frontend architecture through three progressive integration stages and optional sibling module integrations.
+
+<Screenshot
+  lightSrc="/images/account/account-settings-light.png"
+  darkSrc="/images/account/account-settings-dark.png"
+  alt="Account Settings screen highlighting the Interactive App Views and Classic Server HTML toggle"
+  caption="Switch between Inertia virtual views and Classic server-rendered HTML directly from Setup -> Account -> Settings."
+/>
+
+## Three Integration Stages
+
+<Tabs>
+  <TabItem label="Stage 1: Inertia (Default)">
+    With `frontendMode = 'inertia'`, Account automatically intercepts virtual routes under `/auth/*` (`login`, `register`, `magic`, `verify`, `forgot`, `reset`, `mfa`, `oauth/{slug}`, `oauth/{slug}/callback`) and `/account/*` (`overview`, `security`, `sessions`, `notifications`, `saved`, `billing`, `privacy`) and renders its built-in `Account/AuthScreen` and `Account/AccountScreen` Inertia pages. Zero ProcessWire pages or templates are required.
+  </TabItem>
+  <TabItem label="Stage 2: Classic Server HTML">
+    With `frontendMode = 'classic'`, render forms inside your existing `site/templates/*.php` layout using `$account->render()` and enqueue `getFrontendStyleAssets()` + `getFrontendScriptAssets()` (`dist/AccountFrontend.{js,css}`):
+
+    ```php
+    <?php namespace ProcessWire;
+
+    $account = Account::requireInstance($wire);
+    echo $account->render('login', ['redirect' => '/account/']);
+    ```
+  </TabItem>
+  <TabItem label="Stage 3: Pure Engine">
+    Drive authentication, profile updates, and privacy actions programmatically from custom controllers or API endpoints with typed `AccountRequest` and `AccountResult` objects:
+
+    ```php
+    <?php namespace ProcessWire;
+
+    use Totoglu\Account\Flow\AccountRequest;
+
+    $account = Account::requireInstance($wire);
+    $props = $account->flowProps('login');
+    $result = $account->handle(new AccountRequest(
+        action: 'login',
+        payload: ['identifier' => 'claire@riviera-brokerage.example', 'password' => $pass],
+    ));
+    ```
+  </TabItem>
+</Tabs>
+
+## Optional Sibling Module Integrations
+
+Sibling integrations live strictly under `src/Integration/<Module>/` and activate only when the target module is installed:
+
+- **`Headless` (`/api/v1/identity/*`):** Exposes member authentication, profile, saved items, inbox, and session endpoints as versioned JSON APIs with JWT/PAT/Session auth.
+- **`Media`:** Enriches `PageSavedItemResolver` thumbnails and allows selecting member avatars from the shared media library when `allowLibrary` is enabled.
+- **`Payments`:** Powers `/account/billing` with active subscriptions, invoices, saved payment sources, and `customerPortalUrl()` links. When a member requests a GDPR `privacy_export`, payment records are included under `$result->data['archive']['payments']`. When `account.deleted` fires, active subscriptions are canceled cleanly.
+
+<Aside type="note" title="Override Virtual Route Rendering">
+  Hook `Account::renderInertia` or `Account::flowProps` to inject custom branding, navigation items, or tenant context into the built-in `/auth/*` and `/account/*` screens without forking the module.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Permissions & Security', href: '/account/permissions-and-security/', description: 'Review AccountGuard, CSRF, SSRF protection, and secret redaction.' },
+    { title: 'PHP API, Hooks & CLI', href: '/account/api-hooks-and-cli/', description: 'Full reference for hooks and CLI commands.' },
+  ]}
+/>

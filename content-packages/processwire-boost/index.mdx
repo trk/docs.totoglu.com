@@ -1,0 +1,45 @@
+---
+title: ProcessWire Boost
+description: Optional AI context bridge and 28-tool JSON-RPC MCP server for ProcessWire 3, syncing live schemas, guidelines, and pw-* skills across 15 coding agents.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**ProcessWire Boost (`trk/processwire-boost`)** connects AI coding assistants directly to your live ProcessWire installation. Instead of letting coding agents guess template names, field types, or ProcessWire idioms, Boost generates live schema snapshots (`.agents/map.json`), synchronizes tailored guidelines and `pw-*` skills across 15 coding agents, and exposes a 28-tool Model Context Protocol (MCP) server over stdio.
+
+<Aside type="note" title="Optional Development Package">
+  `trk/processwire-boost` is **completely optional** and designed primarily as a `--dev` Composer package for local AI-assisted development. ProcessWire and every `trk/` module work normally without it, and you never need to deploy Boost to production servers.
+</Aside>
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="28-Tool JSON-RPC MCP Server" icon="server">
+    Let AI agents query pages, inspect live templates and fields, manage modules and RBAC, tail logs, flush caches, and create SQL backups through `wire boost:mcp`.
+  </Card>
+  <Card title="15 Supported Coding Agents" icon="laptop">
+    Configure `Amp`, `Antigravity`, `ClaudeCode`, `Codex`, `Copilot`, `Cursor`, `Factory`, `Gemini`, `GrokBuild`, `Junie`, `Kiro`, `OpenCode`, `Pi`, `Trae`, and `Zed` from one interactive command.
+  </Card>
+  <Card title="Live Schema Map & Guidelines" icon="document">
+    Generates `.agents/map.json` from your real ProcessWire templates and fields alongside 7 core ProcessWire engineering and security guidelines.
+  </Card>
+  <Card title="18 Core + Auto-Discovered Module Skills" icon="puzzle">
+    Ships 18 `pw-*` workflow playbooks and automatically discovers `.agents/skills/` bundled inside installed `trk/` modules plus audited remote GitHub skills.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Version |
+| --- | --- |
+| PHP | `8.3+` (`ext-ctype`, `ext-json`) |
+| ProcessWire | `3.0+` |
+| Required Package | [`trk/processwire-console`](/processwire-console/) (`^0.2.3`) |
+
+<NextSteps
+  items={[
+    { title: 'Installation & Upgrades', href: '/processwire-boost/installation/', description: 'Install trk/processwire-boost as a Composer dev dependency and run boost:install.' },
+    { title: 'MCP Server & 28 Tools', href: '/processwire-boost/mcp-server-and-tools/', description: 'Explore every MCP tool exposed by php vendor/bin/wire boost:mcp.' },
+  ]}
+/>

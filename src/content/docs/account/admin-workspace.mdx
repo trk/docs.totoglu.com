@@ -1,0 +1,87 @@
+---
+title: The Admin Workspace
+description: Tour every section of Setup -> Account, including Overview, Members, Sessions, Notification Templates, Delivery Log, Audit Log, and Settings.
+---
+
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessAccount` registers a dedicated React + Inertia workspace at **Setup -> Account**, gated by the `account-admin` permission. The sidebar organizes operations into five groups: **Overview**, **Members & Access**, **Federation & Compliance**, **Notifications**, and **Configuration**.
+
+## Overview & Quick Actions
+
+The **Overview** screen displays real-time counters for member profiles, active sessions, enrolled passkeys and TOTP devices, 24-hour sign-in activity, sent and failed notifications, templates, and unread inbox items. From this screen you can also issue a single-use member invitation or trigger a live preview / test dispatch for any notification template.
+
+<Screenshot
+  lightSrc="/images/account/account-overview-light.png"
+  darkSrc="/images/account/account-overview-dark.png"
+  alt="Account Overview screen with KPI cards, active frontend route summary, notification runtime status, and member invitation form"
+  caption="Overview combines identity metrics, active virtual route prefixes, notification channel status, and one-click member invitations."
+/>
+
+## Members & Active Sessions
+
+The **Members** view lists all member profiles (stored in `account-profiles`, or opening `page-edit/?id={id}` when `profile_source` is set to `user`). Operators can filter by approval state, approve pending registrations (`approve`) directly from row actions, inspect verification timestamps, and export member lists.
+
+<Screenshot
+  lightSrc="/images/account/account-profiles-light.png"
+  darkSrc="/images/account/account-profiles-dark.png"
+  alt="Account Members table showing Claire Beaumont profile with phone number, verification timestamp, and published status"
+  caption="Members provides searchable, filterable profile management with table and card views."
+/>
+
+The **Sessions** view surfaces persistent remember-me device tokens with device labels, masked IP addresses, and one-click revocation.
+
+<Screenshot
+  lightSrc="/images/account/account-sessions-light.png"
+  darkSrc="/images/account/account-sessions-dark.png"
+  alt="Account Sessions table showing an active Safari 18 on macOS device session for Claire Beaumont"
+  caption="Sessions lets operators inspect active remember-me devices and revoke compromised sessions immediately."
+/>
+
+## Notification Templates & Delivery Log
+
+**Notification Templates** manages all 12 built-in starter templates plus custom templates across `email`, `sms`, `webhook`, and `in_app` channels.
+
+<Screenshot
+  lightSrc="/images/account/account-templates-light.png"
+  darkSrc="/images/account/account-templates-dark.png"
+  alt="Account Notification Templates list showing all 12 built-in templates including security-otp-alert, account-activity, payment-receipt, and order-confirmation"
+  caption="Enable, disable, reorder, and edit localized templates directly inside Setup -> Account -> Notification Templates."
+/>
+
+**Delivery Log** queries the managed `entries_tbl_account_deliveries` table (`account:deliveries` provider) with search by template, recipient, subject, or batch ID, plus on-demand retention pruning (`prune-deliveries`).
+
+<Screenshot
+  lightSrc="/images/account/account-deliveries-light.png"
+  darkSrc="/images/account/account-deliveries-dark.png"
+  alt="Account Delivery Log filtered for Riviera Brokerage showing a sent account-activity email delivery"
+  caption="Delivery Log tracks every channel attempt, status badge, and dispatch timestamp."
+/>
+
+## Locked Audit Log & Settings
+
+**Audit Log** displays immutable (`locked: true`) security events recorded in `account-audit`, including passkey sign-ins, profile updates, sudo checks, session theft alerts, privacy exports, and account deletions.
+
+<Screenshot
+  lightSrc="/images/account/account-audit-light.png"
+  darkSrc="/images/account/account-audit-dark.png"
+  alt="Account Audit Log filtered for Claire Beaumont showing locked account.login.passkey and account.profile.updated events"
+  caption="Audit Log records append-only compliance events that cannot be edited by operators."
+/>
+
+**Settings** organizes configuration into tabs covering **Routing & Presentation**, **Registration & Sign-In**, **Passkeys & Multi-Factor**, **Security & Rate Limits**, **Federated Sign-In**, and notification runtime options.
+
+<Screenshot
+  lightSrc="/images/account/account-settings-light.png"
+  darkSrc="/images/account/account-settings-dark.png"
+  alt="Account Settings screen showing Routing and Presentation options including /auth and /account prefixes, frontend engine toggle, and member profile source selector"
+  caption="Settings switches between Interactive App Views (inertia) and Classic Server HTML, and controls single-owner profile storage."
+/>
+
+<NextSteps
+  items={[
+    { title: 'Authentication, Sessions & MFA', href: '/account/authentication-and-security/', description: 'Learn how Magic Links, Passkeys, TOTP MFA, OAuth/OIDC, and session rotation work.' },
+    { title: 'Notifications & Templates', href: '/account/notifications-and-templates/', description: 'Configure channels, condition rules, queues, and test assertions.' },
+  ]}
+/>

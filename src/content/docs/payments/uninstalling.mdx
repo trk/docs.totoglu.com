@@ -1,0 +1,56 @@
+---
+title: Upgrading & Uninstalling
+description: How to upgrade Payments safely and what ___uninstall() removes during teardown.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Upgrading Payments
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-payments
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire payments:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Payments`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Payments/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Payments
+
+Uninstalling **Payments** from **Modules** (or via `php vendor/bin/wire module:uninstall Payments`) triggers `___uninstall()`, which removes:
+
+- All internal `PaymentsBlueprints` collections and singletons (gateways, plans, payment links, saved sources, settings).
+- All managed SQL tables under `entries_tbl_payments_*` (ledger transactions, `payments_subscriptions`, `payments_subscription_events`, invoices, and webhook logs).
+- The companion `ProcessPayments` admin page at **Setup -> Payments**.
+- All four RBAC permissions (`payments-admin`, `payments-manage`, `payments-refund`, `payments-view`).
+
+<Aside type="caution" title="Export Accounting Records Before Uninstalling">
+  Uninstalling Payments permanently drops the `entries_tbl_payments_*` ledger tables. Export your transactions, subscriptions, and invoices from **Setup -> Payments** before uninstalling in any production environment.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Introduction', href: '/payments/', description: 'Return to the Payments overview.' },
+    { title: 'Installation & Requirements', href: '/payments/installation/', description: 'Review prerequisites and setup commands.' },
+  ]}
+/>

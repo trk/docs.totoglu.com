@@ -1,0 +1,60 @@
+---
+title: Upgrading & Uninstalling
+description: How to upgrade Account safely and what ___uninstall() removes and preserves.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Upgrading Account
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-account
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire account:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Account`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Account/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Account
+
+When you uninstall **Account** from **Modules** (or via `php vendor/bin/wire module:uninstall Account`), `___uninstall()` performs a clean, predictable teardown:
+
+- **Removed:**
+  - All 9 internal `Entries` blueprints (`account`, `account-profiles`, `account-credentials`, `account-identities`, `account-challenges`, `account-sessions`, `account-consents`, `account-audit`, `account-templates`) and their stored items.
+  - All 3 managed SQL tables owned by `AccountNotificationStore::OWNER` (`entries_tbl_account_deliveries`, `entries_tbl_account_inbox`, `entries_tbl_account_saved_items`).
+  - The companion `ProcessAccount` admin page and the `account-admin` permission.
+  - The `@fieldset:account-profile` blueprint registration.
+- **Preserved:**
+  - All ProcessWire `User` accounts and core roles remain intact.
+  - If you previously opted into `account:scaffold:user --allow-user-template`, uninstalling Account unregisters `@fieldset:account-profile` **without deleting embedded fields or data already stored on the ProcessWire `user` template**, preventing accidental data loss.
+
+<Aside type="caution" title="Export Compliance Logs Before Uninstalling">
+  Because `account-consents` and `account-audit` are purged on uninstall, export any legally required consent or audit records from **Setup -> Account** before removing the module.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Introduction', href: '/account/', description: 'Return to the Account overview.' },
+    { title: 'Installation & Requirements', href: '/account/installation/', description: 'Review installation steps and prerequisites.' },
+  ]}
+/>

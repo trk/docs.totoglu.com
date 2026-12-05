@@ -1,0 +1,81 @@
+---
+title: Upgrading & Uninstalling
+description: Safely upgrade or uninstall ProcessWire Seo, export redirect rules before removal, and review what ___uninstall() purges versus preserves.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Before removing `Seo` from a site, export your redirect rules and remove `$seo->render($page)` calls from your frontend templates so pages do not reference an uninstalled API variable.
+
+## Pre-Uninstall Checklist
+
+<Steps>
+  1. **Export redirect rules and 404 logs** from **Setup -> SEO -> Redirects -> Export All** (CSV or JSON) or via CLI:
+
+     ```bash
+     php vendor/bin/wire seo:redirect --json > seo-redirects-backup.json
+     ```
+
+  2. **Remove template calls** to `$seo->render()`, `$seo->renderBodyOpen()`, `$seo->renderBodyClose()`, and any custom `SchemaProviderInterface` registrations in `site/ready.php` or `site/classes/`.
+
+  3. **Uninstall `ProcessSeo` first, then `Seo`**:
+
+     ```bash
+     php vendor/bin/wire module:uninstall ProcessSeo --json
+     php vendor/bin/wire module:uninstall Seo --json
+     ```
+
+     Or open **Modules -> Site** in ProcessWire Admin, uninstall **SEO** (`ProcessSeo`), and then uninstall **SEO** (`Seo`).
+</Steps>
+
+## What `Seo::___uninstall()` Removes vs. Preserves
+
+| Artifact | Action on Uninstall | Details |
+| --- | --- | --- |
+| **Internal Blueprints & Records** (`seo-settings`, `seo-identity`, `seo-mappings`, `seo-redirects`, `seo-404s`) | **Purged** | Removed via `$entries->purgeTypes(SeoBlueprints::internalTypes(), ['seo', 'seo-fieldset'])` and unregistered from `Entries`. |
+| **Unused Embedded SEO Fields** | **Deleted if unattached** | Any `FieldtypeEntries` field bound to `'seo'` whose `numFieldgroups() === 0` is deleted automatically. |
+| **Attached Page SEO Data (`@fieldset:seo`)** | **Preserved** | If your templates still attach an embedded SEO field (such as `metadata`), `Seo` leaves the field and stored page metadata intact so you never lose editorial copy unexpectedly. |
+| **Permission (`seo-admin`)** | **Removed** | Deleted from ProcessWire permissions. |
+| **Admin Page (`Setup -> SEO`)** | **Removed** | Removed when `ProcessSeo` uninstalls. |
+| **`WireCache` & Runtime Hooks** | **Cleared** | Health caches, sitemap caches, and pull-discovery caches are cleared. |
+
+<Aside type="caution" title="Backup Redirects Before Uninstalling">
+  Uninstalling `Seo` permanently purges all `seo-redirects` and `seo-404s` entries. Always export your redirect list first if you plan to migrate rules to `.htaccess` or another server layer.
+</Aside>
+
+## Upgrading Seo
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-seo
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire seo:audit --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Seo`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Seo/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+<NextSteps
+  items={[
+    { title: 'Installation & Requirements', href: '/seo/installation/', description: 'Review installation steps for a fresh environment.' },
+    { title: 'PHP API, Hooks & CLI', href: '/seo/api-hooks-and-cli/', description: 'Inspect seo:setup, seo:audit, and seo:redirect commands.' },
+  ]}
+/>

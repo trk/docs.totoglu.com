@@ -1,0 +1,55 @@
+---
+title: Packages for ProcessWire
+description: Private Composer v2 repository, versioned ZIP distribution, commercial license tiers and bundles, domain activation quotas, GitHub/CI mirroring, Customer Portal, and Payments checkout for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Packages** (`trk/processwire-packages`) turns ProcessWire 3 into a self-hosted private Composer v2 registry, versioned ZIP release server, commercial licensing engine, and self-service Customer Portal. Distribute commercial modules, agency starter kits, or internal libraries with domain activation quotas, automated GitHub/CI publishing, and native `Payments` checkout from **Setup -> Packages**.
+
+<Screenshot
+  lightSrc="/images/packages/packages-overview-light.png"
+  darkSrc="/images/packages/packages-overview-dark.png"
+  alt="Setup Packages Overview dashboard showing managed packages, published releases, active licenses, domain activations, registry endpoint URLs, and quick operations"
+  caption="Setup -> Packages displays live registry metrics, copyable Composer/ZIP/CI/GitHub endpoints, and one-click license issuance."
+/>
+
+## What You Can Build With Packages
+
+<CardGrid>
+  <Card title="Private Composer v2 & ZIP Server" icon="download">
+    Serve authenticated `/composer/packages.json`, `/composer/p2/{vendor}/{package}.json`, and `/composer/dist/...` feeds alongside versioned `/packages/download/{slug}/{version}.zip` and `.sha256` checksums.
+  </Card>
+  <Card title="Tiers, Bundles & Domain Quotas" icon="approve-check-circle">
+    Model `one_time_updates`, `subscription`, `lifetime`, and `trial` licenses with reusable `packages-tiers`, multi-package `packages-bundles`, `strict` domain enforcement, and exempt dev/staging hostnames.
+  </Card>
+  <Card title="Customer Portal & Storefront API" icon="laptop">
+    Ship a built-in `/portal/*` workspace for downloads, licenses, billing, and `pkg_tok_` Composer tokens, plus a Storefront PHP API (`catalog()`, `packageForPage()`, `packageForDocsPage()`).
+  </Card>
+  <Card title="CI Publishing & Payments Checkout" icon="rocket">
+    Mirror releases from GitHub webhooks (`X-Hub-Signature-256`) or push ZIPs from CI (`Bearer pkg_ci_...`), and sell one-time or recurring licenses directly via `Payments`.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | `zip`, `sodium`, and `openssl` extensions required for archives and `KeyCodec` sealing. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; zero overhead on unrelated site pages. |
+| Required Modules | `Inertia`, `React`, `Entries` | Uses `PackagesBlueprints` plus 4 managed SQL tables (`entries_tbl_packages_*`). |
+| Companion Module | `ProcessPackages` | Installed automatically at **Setup -> Packages**. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every storefront snippet, license verification flow, `composer.json` consumer config, and screenshot in this guide follows **Aegean Digital Studio** (`aegean/booking-kit`, `aegean/charter-sync`, and `Aegean Complete Suite`) in `site/modules/Packages/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Packages?', href: '/packages/why-packages/', description: 'Compare self-hosted ProcessWire Packages against third-party Composer registries and ad-hoc ZIP downloads.' },
+    { title: 'Installation & Requirements', href: '/packages/installation/', description: 'Install Packages, harden Nginx archive storage, and verify with packages:doctor.' },
+    { title: '5-Minute Quickstart', href: '/packages/quickstart/', description: 'Publish a release ZIP, issue a license, verify a domain, and install via Composer v2.' },
+  ]}
+/>

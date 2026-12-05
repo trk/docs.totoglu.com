@@ -1,0 +1,95 @@
+---
+title: Redirects & 404 Monitor
+description: Configure zero-overhead 404 redirects (exact, wildcard, regex), auto-301 rules on slug changes, CSV imports, buffered 404 telemetry, and one-click 404 promotion.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`RedirectEngine` attaches to `ProcessPageView::pageNotFound` so valid ProcessWire pages pay **zero** redirect lookup cost. Only requests that would otherwise return `404 Not Found` are evaluated against `seo-redirects` and logged to `seo-404s`.
+
+## Managing Redirect Rules (`seo-redirects`)
+
+Open **Setup -> SEO -> Redirects** to create, filter, import, and export redirect rules.
+
+<Screenshot
+  lightSrc="/images/seo/seo-redirects-light.png"
+  darkSrc="/images/seo/seo-redirects-dark.png"
+  alt="Setup SEO Redirects table showing exact 301 Permanent, wildcard 301 Permanent, 302 Temporary, and 410 Gone redirect rules with hit counts, Import CSV, and Export All"
+  caption="Redirects tracks exact, wildcard, and regex rules with total hit counters, saved status views, CSV import, and Export All."
+/>
+
+### Match Types & Status Codes
+
+| Match Type | Example `source_path` | Example `target_url` | Behavior |
+| --- | --- | --- | --- |
+| **`exact`** | `/old-fleet/` | `/fleet/` | Matches normalized path exactly (trailing-slash normalized, query strings preserved). |
+| **`wildcard`** | `/yachts-2025/*` | `/fleet/$1` | `*` captures path segments into `$1`, `$2`, etc. |
+| **`regex`** | `^/charter/([0-9]{4})/([a-z-]+)$` | `/fleet/$2/?year=$1` | Evaluated safely with regex syntax validation (`isValidRegex()`) and pattern cap (`MAX_PATTERN_RULES = 500`). |
+
+Supported HTTP status codes:
+
+- **`301`** (Permanent) and **`308`** (Permanent Strict, preserves HTTP method).
+- **`302`** (Temporary) and **`307`** (Temporary Strict).
+- **`410`** (Gone, informs crawlers a URL such as `/brochures/2024-rates.pdf` was permanently removed; no destination URL required).
+
+### Automatic 301s on Page Slug Changes
+
+When **Auto-Create 301 on Slug / URL Change** (`redirects_auto_create`) is enabled in Settings, renaming or moving a published ProcessWire page automatically creates a `301` redirect (`is_auto = 1`) from its previous path to its new URL, while collapsing redirect chains up to `MAX_CHAIN_HOPS = 5` hops.
+
+### Bulk CSV / TXT Import
+
+Click **Import CSV** in **Setup -> SEO -> Redirects** (or run `php vendor/bin/wire seo:redirect --import=...`) using a UTF-8 CSV file up to **5 MB** (`MAX_IMPORT_BYTES = 5242880`) and **5,000 rows** (`MAX_IMPORT_ROWS = 5000`). See `site/modules/Seo/examples/real-world/redirects.csv`:
+
+```csv
+source_path,target_url,status_code,match_type,notes
+/old-fleet/,/fleet/,301,exact,Legacy fleet index migrated to /fleet/
+/yachts-2025/*,/fleet/$1,301,wildcard,2025 seasonal yacht URLs redirected to canonical fleet slugs
+/summer-promo/,/gocek-12-islands-route/,302,exact,Temporary early-booking campaign landing redirect
+/brochures/2024-rates.pdf,,410,exact,Retired 2024 charter rate sheet permanently removed
+```
+
+## 404 Monitor (`seo-404s`) & Buffered Telemetry
+
+Open **Setup -> SEO -> 404 Monitor** to inspect unhandled broken URLs sorted by hit frequency, filter by `Unresolved`, `Resolved`, or `Frequent (5+ Hits)`, and convert any broken path into an active redirect with one click.
+
+<Screenshot
+  lightSrc="/images/seo/seo-monitor-light.png"
+  darkSrc="/images/seo/seo-monitor-dark.png"
+  alt="Setup SEO 404 Monitor listing broken Aegean Voyages URLs with Hits, Last Seen, Referrer, Resolved toggle, and Actions menu"
+  caption="404 Monitor records broken URLs with hit counts and referrers so you can promote high-traffic 404s directly into 301 redirects."
+/>
+
+To protect database write throughput during crawler bursts:
+
+- **Static Asset Filtering**: 15 static extensions (`IGNORED_404_EXTENSIONS`, such as `.ico`, `.map`, `.css`, `.js`, `.png`, `.woff2`) are ignored automatically.
+- **Buffered Writes (`RedirectTelemetryBuffer`)**: Deduplicates repeated 404 paths within a 60-second window (`DEDUP_404_TTL = 60`), buffers hit increments in `WireCache` (`HIT_FLUSH_INTERVAL = 60`), and flushes atomically via `Entries::atomicIncrementBatch()`.
+- **Rate Limiting & Pruning**: Respects `monitor_404_rate_limit` (default `60` new entries/min) and automatically prunes oldest logs beyond `monitor_max_404_logs` (default `5000`).
+
+## Managing Redirects via CLI
+
+```bash
+# List active redirects
+php vendor/bin/wire seo:redirect
+
+# Create or update a wildcard 301 rule (dry-run first)
+php vendor/bin/wire seo:redirect --from="/yachts-2025/*" --to="/fleet/$1" --code=301 --match=wildcard --dry-run --json
+
+# Promote a 404 Monitor entry UUID to a 301 redirect
+php vendor/bin/wire seo:redirect --promote-404=<404-uuid> --to="/destinations/gocek/" --code=301 --json
+
+# Import a CSV file
+php vendor/bin/wire seo:redirect --import=site/modules/Seo/examples/real-world/redirects.csv --json
+```
+
+<Aside type="tip" title="Validate Before Importing">
+  Pass `--dry-run --json` with `--import`, `--from`, or `--promote-404` to validate paths, regex syntax, and status codes without writing to the database.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Templating & Overrides', href: '/seo/templating-and-overrides/', description: 'Control metadata, scripts, and Schema.org output inside ProcessWire templates.' },
+    { title: 'PHP API, Hooks & CLI', href: '/seo/api-hooks-and-cli/', description: 'Review RedirectEngine methods and all CLI command options.' },
+  ]}
+/>

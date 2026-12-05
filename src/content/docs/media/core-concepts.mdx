@@ -1,0 +1,62 @@
+---
+title: Core Concepts & Architecture
+description: Understand Media's hidden Entries blueprints, Managed SQL Tables, MediaAssetItem entities, and strict separation between the public library and private vaults.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Media` sits in the `Entries`-dependent domain layer (`Inertia -> React -> Entries -> Media`). It uses hidden `Entries` blueprints for metadata and Managed SQL Tables for high-volume relational records, keeping ProcessWire's `pages` table completely clean.
+
+```mermaid
+flowchart LR
+    UI["ProcessMedia (Setup > Media) & InputfieldMedia"] --> SVC["Media Service ($wire->media)"]
+    SVC --> BP["Hidden Entries Blueprints (assets, folders, presets, settings)"]
+    SVC --> SQL["Managed SQL Tables (crops, usage, shares)"]
+    SVC --> ENG["ImageEngine (Intervention Image v4.4: Vips -> Imagick -> GD)"]
+    SVC --> DISK["DiskRegistry (public, private, S3/R2, SFTP, FTP)"]
+```
+
+## Storage Schema (Zero `pages` Table Pollution)
+
+### Hidden `Entries` Blueprints
+
+| Blueprint | Purpose |
+|---|---|
+| `media_assets` | Stores asset metadata, localized `title`/`alt`/`caption`, `asset_kind`, dimensions, `sha256`, `phash`, `focus_top`/`focus_left`, `color_labels`, `approval_status`, `embargo_until`, `file_version`, and `owner`. |
+| `media_collections` | Stores physical folders (`is_folder = 1` with `parent_id` hierarchy) and curated or dynamic Smart Collections (`is_folder = 0` with `smart_rules`). |
+| `media_crop_presets` | Stores named crop presets (`handle`, `width`, `height`, `aspect_ratio`, `format`, `quality`, `auto_generate`, `upscale`, `watermark_enabled`). |
+| `media_settings` | Singleton holding all global settings rendered inline across 6 tabs in **Setup > Media > Settings**. |
+| `media_disk_config` | Repeatable block blueprint for remote Flysystem v3 storage disks inside `media_settings`. |
+| `media_rename_rule` | Repeatable block blueprint for scoped automatic upload filename renaming rules. |
+
+<Aside type="caution" title="Querying Asset Kind Directly">
+  Because `kind` is a reserved `EntryItem::SYSTEM_KEYS` column, `media_assets` stores the asset type in `asset_kind`. When querying via `$media->find('kind=image, limit=25')`, `AssetRepository` rewrites `kind=` to `asset_kind=` transparently. If you query `$entries->find()` directly, always use `asset_kind=image`.
+</Aside>
+
+### Managed SQL Tables
+
+| Table | Purpose |
+|---|---|
+| `entries_tbl_media_crops` | Tracks generated and pending delayed crop variations, manual-lock flags (`is_manual`), file paths, dimensions, and composite indexes (`idx_asset_manual`, `idx_status`). |
+| `entries_tbl_media_usage` | Indexes every asset reference across ProcessWire Pages (`FieldtypeMedia`), `Entries` fields, and Tiptap rich text (`data-media-id`). |
+| `entries_tbl_media_shares` | Stores public share gallery records with SHA-256 `token_hash`, expiration, password hash, atomic download counters, and `idx_active_created`. |
+
+## Public Editorial Library vs Module Private Vaults
+
+Every asset in `Media` belongs to one of two strictly isolated worlds:
+
+- **Public Editorial Library (`owner = 'site'`, `visibility = 'public'`, `hidden_from_library = 0`):** Browsable in **Setup > Media**, selectable in `FieldtypeMedia` / `InputfieldMedia` and Tiptap dialogs, eligible for responsive rendering, public shares, and `Headless` / `Seo` delivery (subject to `isPublished()` approval and embargo checks).
+- **Module-Scoped Private Vaults (`owner = '<module>'`, `visibility = 'private'`, `hidden_from_library = 1`):** Created exclusively via `$media->uploadPrivate($owner, $source)`. Fail-closed excluded from library browsing, pickers, public shares, and `Headless`. Served only through HMAC-SHA256 signed download URLs (`/_media/download/{token}`) after passing owner policy authorization.
+
+## Core PHP Entities
+
+- **`MediaAssetItem` (`Totoglu\Media\Entity\MediaAssetItem`):** Immutable domain wrapper around a `media_assets` entry exposing ProcessWire-familiar properties, crop/responsive helpers, visual intelligence (`dominantColor`, `palette`, `imageHash`), and `signedUrl()`.
+- **`MediaAssetArray` (`Totoglu\Media\Entity\MediaAssetArray`):** Typed `WireArray` collection returned by `$media->find()` and multi-value `FieldtypeMedia` fields.
+
+<NextSteps
+  items={[
+    { title: 'Installation & Requirements', description: 'Install trk/processwire-media and verify codecs.', href: '/media/installation/' },
+    { title: '5-Minute Quickstart', description: 'Upload your first asset and render a responsive picture.', href: '/media/quickstart/' },
+  ]}
+/>

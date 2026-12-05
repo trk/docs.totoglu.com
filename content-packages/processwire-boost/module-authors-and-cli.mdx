@@ -1,0 +1,60 @@
+---
+title: Module Authors, CLI & Troubleshooting
+description: Complete reference for all 5 ProcessWire Boost CLI commands and flags, bundling .agents/skills/ and FieldSchemaExtender in custom modules, and troubleshooting.
+---
+
+import { FileTree, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## All 5 CLI Commands & Flags (`vendor/bin/wire`)
+
+| Command | Arguments & Options | Purpose |
+| --- | --- | --- |
+| `boost:install` | `--guidelines`, `--skills`, `--mcp`, `--modules`, `--agents`, `--json` | Interactive or scripted setup for guidelines, skills, MCP server entries, and module auto-discovery. |
+| `boost:update` | `--discover`, `--no-discover`, `--ignore-skills`, `--json` | Re-syncs `.agents/map.json`, guidelines, and skills from `.agents/boost.json` after schema or module changes. |
+| `boost:add-skill` | `<repo>`, `--list`, `--all`, `--skill`, `--force`, `--skip-audit`, `--skip-update`, `--json` | Lists or installs audited skills from a remote GitHub repository. |
+| `boost:validate` | `--module`, `--strict`, `--json` | Validates module and site Boost resources (`API.md`, `AGENTS.md`, `.agents/skills`, `.agents/guidelines`, `field-extenders`). |
+| `boost:mcp` | *(none)* | Starts the ProcessWire JSON-RPC 2.0 MCP server over stdio. |
+
+## Bundling Boost Resources Inside Your Own Module
+
+Any ProcessWire module can expose self-discoverable AI skills, guidelines, and schema extenders by shipping this layout inside `site/modules/<ModuleName>/`:
+
+<FileTree>
+- site/modules/MyModule/
+  - API.md
+  - AGENTS.md
+  - .agents/
+    - guidelines/
+      - my-module.md
+    - skills/
+      - pw-my-module/
+        - SKILL.md
+</FileTree>
+
+Run `php vendor/bin/wire boost:validate --module=MyModule --strict --json` to verify frontmatter, skill structure, and `API.md` integrity before releasing your module.
+
+### Extending Schema Snapshots (`FieldSchemaExtender`)
+
+Custom `Fieldtype` modules can implement `Totoglu\Console\Boost\Schema\FieldSchemaExtender` (following `CoreFieldSchemaExtender` and `RepeaterFieldSchemaExtender`) so `.agents/map.json` and `pw_schema_read` expose rich domain-specific field metadata automatically.
+
+## Troubleshooting
+
+### `boost:install` Commands Are Not Listed in `wire`
+
+- Confirm `trk/processwire-console` (`^0.2.3`) is installed and run `composer dump-autoload` so `extra.processwire-console.commands` is picked up.
+
+### Agent Does Not See Newly Added Templates or Fields
+
+- Run `php vendor/bin/wire boost:update --json` after running migrations or creating templates in ProcessWire Admin so `.agents/map.json` reflects the current schema.
+
+<Aside type="tip" title="Use Live MCP Tools Over Static Snapshots">
+  When `boost:mcp` is connected, agents can call `pw_schema_read` and `pw_query` directly to verify live schema changes even before running `boost:update`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'ProcessWire Console', href: '/processwire-console/', description: 'Explore all 75 CLI commands powering vendor/bin/wire.' },
+    { title: 'Getting Started', href: '/getting-started/', description: 'Return to the trk/ ecosystem overview and installation order.' },
+  ]}
+/>

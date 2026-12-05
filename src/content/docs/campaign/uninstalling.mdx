@@ -1,0 +1,96 @@
+---
+title: Upgrading & Uninstalling
+description: Safely uninstall Campaign, understand what ___uninstall() removes versus preserves, and anonymize subscriber data before removal.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Before uninstalling `Campaign` from a production site, export any required subscriber lists and decide whether you want to anonymize or archive historical delivery logs.
+
+## Upgrading Campaign
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-campaign
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire campaign:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Campaign`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Campaign/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+## Pre-Uninstall Checklist
+
+1. **Export active subscribers** for each mailing list so you retain consent records:
+
+```bash
+php vendor/bin/wire campaign:export --list=aegean-voyages --status=all --output-file=aegean-subscribers.csv --json
+```
+
+2. **Disable inbound ESP webhooks** at your email provider dashboard (Amazon SES, Postmark, Mailgun, SendGrid, Resend, Brevo, or MailerSend) so providers do not continue posting to `/_campaign/webhook/{provider}` after the module is removed.
+3. **Remove scheduled cron hooks** or custom PHP hooks referencing `Campaign::*` in `site/ready.php` or custom modules.
+4. **Optional GDPR anonymization**: If you are decommissioning the marketing database permanently, anonymize historical tracking and recipient rows first:
+
+```bash
+php vendor/bin/wire campaign:anonymize --older-than=0 --force --json
+```
+
+## Uninstalling via ProcessWire Admin or CLI
+
+Because `ProcessCampaign` depends on `Campaign`, uninstall `ProcessCampaign` first, then `Campaign`:
+
+1. Open **Modules > Site** in the ProcessWire Admin.
+2. Click **ProcessCampaign**, check **Uninstall**, and submit.
+3. Click **Campaign**, check **Uninstall**, and submit.
+
+Or via the ProcessWire Console CLI:
+
+```bash
+php vendor/bin/wire module:uninstall ProcessCampaign --json
+php vendor/bin/wire module:uninstall Campaign --json
+```
+
+## What `___uninstall()` Removes vs. Preserves
+
+| Artifact | Behavior on Uninstall | Notes |
+| --- | --- | --- |
+| **Managed SQL Tables** (`campaign_subscriptions`, `campaign_sendout_recipients`, `campaign_events`, `campaign_suppressions`, `campaign_links`) | **Dropped** | Removed cleanly by `Campaign::___uninstall()` via `CampaignTables::dropTables()`. |
+| **RBAC Permissions** (`campaign-admin`, `campaign-manage`, `campaign-view`) | **Removed** | Deleted from ProcessWire permissions when `Campaign` uninstalls. |
+| **Admin Page** (`Setup > Campaigns`) | **Removed** | Deleted when `ProcessCampaign` uninstalls. |
+| **Module Cache & Metadata** | **Cleared** | Any `WireCache` entries scoped to `Campaign` are purged. |
+| **Contacts Records** (`Contacts` module) | **Preserved** | Underlying contact profiles in `Contacts` remain intact for `Forms`, `Account`, `Commerce`, or other modules. |
+| **Custom Email Templates** (`site/templates/campaigns/*.php`) | **Preserved** | Your project template files on disk are never deleted. |
+
+<Aside type="caution" title="Destructive SQL Table Removal">
+  Dropping the five managed SQL tables permanently erases subscription timestamps, Double Opt-In consent proofs, suppression lists, and open/click event history. Always take a database backup or run `campaign:export` before uninstalling.
+</Aside>
+
+## Post-Uninstall Cleanup
+
+If you also want to remove the `Entries` blueprints or seeded entries created during testing, run the repository cleanup or delete the `campaign-*` entries from **Setup > Entries** while `Entries` remains installed.
+
+<NextSteps
+  items={[
+    { title: 'CLI & Troubleshooting', href: '/campaign/cli-and-troubleshooting/', description: 'Review campaign:export, campaign:anonymize, and campaign:doctor commands.' },
+    { title: 'Getting Started', href: '/campaign/getting-started/', description: 'Re-install and seed starter blueprints when setting up a fresh environment.' },
+  ]}
+/>

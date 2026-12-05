@@ -1,0 +1,110 @@
+---
+title: Channels, Addresses & Timeline
+description: Manage repeatable communication channels (9 ChannelTypes), typed address books (7 AddressTypes via ContactAddressService), and interaction notes with scheduled staff follow-ups.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Every `ContactEntry` and `OrganizationEntry` supports structured multi-channel communication rows, an ownership-verified address book, and an aggregated chronological interaction timeline.
+
+## Communication Channels (`contacts-channel`)
+
+`Totoglu\Contacts\Domain\ChannelType` supports 9 channel types:
+
+`email`, `phone`, `mobile`, `whatsapp`, `telegram`, `website`, `linkedin`, `instagram`, and `other`.
+
+`ContactNormalizer` automatically normalizes email channels to lowercase, formats phone/mobile/WhatsApp numbers to E.164, and guarantees at most one `is_primary` row per channel type.
+
+## Address Book (`contacts-address` & `ContactAddressService`)
+
+`Totoglu\Contacts\Domain\AddressType` supports 7 address types:
+
+`billing`, `shipping`, `office`, `warehouse`, `mailing`, `home`, and `other`.
+
+Use `$contacts->addresses()` (`ContactAddressService`) for ownership-verified CRUD and default flag management (`primary`, `billing`, `shipping`):
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$contacts = Contacts::requireInstance($this);
+$addressService = $contacts->addresses();
+
+// Create or update an address owned by $contact
+$addr = $addressService->upsertFor($contact, [
+	'address_type' => 'billing',
+	'line1' => '14 Promenade des Anglais',
+	'city' => 'Nice',
+	'postal_code' => '06000',
+	'country_code' => 'FR',
+	'is_default_billing' => true,
+]);
+
+// Promote an existing address to primary, billing, or shipping default
+$addressService->setDefaultFor($contact, $addr->id, 'shipping');
+
+// List or pick typed defaults directly from the entity
+$allAddresses = $addressService->listFor($contact);
+$billing = $contact->defaultBillingAddress();
+$shipping = $contact->defaultShippingAddress();
+$primary = $contact->primaryAddress();
+
+// Remove an address (ownership verified)
+$addressService->removeFor($contact, $addr->id);
+```
+
+## Notes Timeline & Scheduled Follow-Ups (`contacts-notes`)
+
+Open **Setup -> Contacts -> Notes** to track calls, emails, meetings, internal notes, and system events across your entire directory, with optional follow-up reminder dates (`follow_up_at`), staff assignees (`assigned_user_id`), and completion toggles (`is_completed`).
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-notes-light.png"
+  darkSrc="/images/contacts/contacts-notes-dark.png"
+  alt="Setup Contacts Notes table showing Phone Call and Email interactions for Claire Beaumont with Follow-Up timestamp and Status badges"
+  caption="Interaction Notes track calls, emails, meetings, and system events with scheduled follow-ups surfaced on the Overview dashboard."
+/>
+
+`Totoglu\Contacts\Domain\InteractionKind` defines 5 kinds: `note`, `call`, `email`, `meeting`, and `system`.
+
+### Logging Interactions & Aggregating Participant Timelines
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$contacts = Contacts::requireInstance($this);
+
+// Log an actionable follow-up call
+$note = $contacts->logInteraction([
+	'title' => 'Confirmed July Gocek 12 Islands charter hold',
+	'interaction_kind' => 'call',
+	'contact_ref' => $contact->id,
+	'organization_ref' => $org->id,
+	'follow_up_at' => time() + 86400,
+	'assigned_user_id' => $this->wire()->user->id,
+	'is_completed' => false,
+	'body' => 'Client requested provisioning menu and crew profile PDF before Friday.',
+]);
+
+// Fetch unified timeline (native notes + Contacts::collectTimelineItems from participant modules)
+$timeline = $contacts->timelineFor($contact, limit: 30);
+```
+
+<Aside type="note" title="Safe Timeline Links">
+  `Contacts::timelineFor()` automatically sanitizes every external item's `href` to relative or same-origin URLs, sorts all events descending by `timestamp`, and caps results between `1` and `100`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Deduplication & Merging', href: '/contacts/deduplication-and-merging/', description: 'Detect duplicate contacts and merge timelines, channels, and addresses atomically.' },
+    { title: 'Privacy, Consents & Retention', href: '/contacts/privacy-consents-and-retention/', description: 'Record purpose-scoped consents and run GDPR exports or anonymization.' },
+  ]}
+/>

@@ -1,0 +1,131 @@
+---
+title: 5-Minute Quickstart
+description: Author a custom Feature Banner block blueprint, expose resolved blocks from DefaultPage, and render in React 19 / Inertia v3 or native PHP templates.
+---
+
+import { Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This walkthrough creates a `feature_banner` block blueprint and renders it cleanly on a ProcessWire page.
+
+<Steps>
+
+1. **Create `site/blocks/feature_banner.yaml`**
+
+   ```yaml
+   title: Feature Banner
+   description: Highlighted callout banner with primary action link.
+   icon: speakerphone
+   category: Marketing
+   role: element
+   blockMode: single
+   allowedParents: [row]
+   presettable: true
+   dynamic: true
+   advanced: true
+   allowWidth: true
+   colSpan: 12
+
+   tabs:
+     content:
+       label: Content
+       fields:
+         heading:
+           type: text_language
+           label: Heading
+           required: true
+         summary:
+           type: textarea_language
+           label: Summary
+         '@fieldset:content_link': ~
+     settings:
+       label: Settings
+       fields:
+         tone:
+           type: select
+           label: Visual Tone
+           default: default
+           colSpan: 6
+           options:
+             default: Default Surface
+             brand: Primary Brand
+             inverted: Inverted Dark
+   ```
+
+2. **Expose `blocks` from `site/classes/DefaultPage.php` (for React / Inertia)**
+
+   ```php
+   <?php
+
+   declare(strict_types=1);
+
+   namespace ProcessWire;
+
+   use Totoglu\Inertia\InteractWithInertia;
+
+   class DefaultPage extends Page
+   {
+   	use InteractWithInertia;
+
+   	/**
+   	 * @return array<string, mixed>
+   	 */
+   	public function inertiaWithData(): array
+   	{
+   		$blocks = Blocks::instance($this);
+
+   		return [
+   			'blocks' => $blocks !== null ? $blocks->forPage($this) : null,
+   		];
+   	}
+   }
+   ```
+
+3. **Render the page blocks**
+
+   <Tabs>
+     <TabItem label="React 19 / Inertia v3">
+       ```tsx
+       import { BlockRenderer } from '../../blocks/BlockRenderer';
+       import type { BlockPageComposition } from '../../blocks/types';
+
+       export default function Show({ blocks }: { blocks?: BlockPageComposition | null }) {
+         return <BlockRenderer composition={blocks} />;
+       }
+       ```
+       Place your component at `site/templates/assets/js/blocks/FeatureBannerBlock.tsx`. `BlockRenderer` auto-discovers `./*Block.tsx` files and maps `PascalCaseBlock.tsx` to `snake_case` block handles.
+     </TabItem>
+     <TabItem label="Native PHP Template">
+       ```php
+       <?php
+
+       declare(strict_types=1);
+
+       namespace ProcessWire;
+
+       /** @var Page $page */
+       $blocks = Blocks::instance($page);
+       $bodyHtml = $blocks !== null ? $blocks->renderPage($page) : '';
+
+       // Output deduplicated per-block assets in <head> and before </body>
+       $headAssets = $blocks !== null ? $blocks->assets()->renderHead() : '';
+       $footerAssets = $blocks !== null ? $blocks->assets()->renderFooter() : '';
+       ```
+       Place your PHP view at `site/templates/blocks/feature_banner.php`.
+     </TabItem>
+   </Tabs>
+
+4. **Validate your blueprints with `blocks:doctor`**
+
+   ```bash
+   php vendor/bin/wire blocks:doctor --json
+   ```
+
+</Steps>
+
+<NextSteps
+  items={[
+    { title: 'The Blocks Workspace & Visual Studio', description: 'Author blocks visually with live responsive preview.', href: '/blocks/workspace-and-studio/' },
+    { title: 'Layouts: Template, Page, Global & Panel', description: 'Wrap pages with shared headers, footers, and mega-menu panels.', href: '/blocks/layouts/' },
+  ]}
+/>

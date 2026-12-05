@@ -1,0 +1,74 @@
+---
+title: Upgrading & Uninstalling
+description: Safely upgrade trk/processwire-headless, flush Headless caches, and understand everything Headless::___uninstall() removes.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Headless` uses zero custom SQL tables; all settings, keys, tokens, and webhooks live inside its four hidden `Entries` blueprints (`headless`, `headless-keys`, `headless-tokens`, `headless-webhooks`).
+
+## Upgrading Headless
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-headless
+       php vendor/bin/wire module:refresh
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Headless`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Headless/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Headless
+
+<Aside type="caution" title="Credentials & Webhooks Are Purged on Uninstall">
+  Uninstalling `Headless` permanently deletes all API keys (`headless-keys`), refresh tokens (`headless-tokens`), outbound webhooks (`headless-webhooks`), and global API settings (`headless`).
+</Aside>
+
+<Steps>
+1. **Remove `$headless->doHeadless()` and `Headless::registerProviders` hooks** from `site/ready.php` and any custom providers.
+
+2. **Uninstall `ProcessHeadless` and `Headless`:**
+
+   ```bash
+   php vendor/bin/wire module:uninstall ProcessHeadless
+   php vendor/bin/wire module:uninstall Headless
+   ```
+
+3. **Remove the Composer package (optional):**
+
+   ```bash
+   composer remove trk/processwire-headless
+   ```
+</Steps>
+
+## What `Headless::___uninstall()` Cleans Up Automatically
+
+- Detaches all lifecycle hooks (`removeLifecycleHooks()`).
+- Purges all 4 `HeadlessBlueprints` types via `$entries->purgeTypes(HeadlessBlueprints::allTypes(), ['headless'])`.
+- Clears `Headless`, `HlSecurity` (`HmacGuard::CACHE_NAMESPACE`), and `HlRateLimit` (`RateLimiter::CACHE_NAMESPACE`) cache namespaces.
+- Deletes the `headless` RBAC permission.
+
+<NextSteps
+  items={[
+    { title: 'Introduction', href: '/headless/', description: 'Return to the Headless overview.' },
+    { title: 'PHP API, Hooks & CLI', href: '/headless/api-hooks-and-cli/', description: 'Review all 4 headless:* CLI commands.' },
+  ]}
+/>

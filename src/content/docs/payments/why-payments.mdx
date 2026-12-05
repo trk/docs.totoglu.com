@@ -1,0 +1,36 @@
+---
+title: Why Payments?
+description: Compare ProcessWire Payments against raw gateway SDK integrations, custom webhook scripts, and unindexed transaction tables.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Integrating a payment processor directly inside ProcessWire templates looks simple until a real business needs partial captures, partial refunds, idempotency under double-clicks, multi-currency gateway routing, recurring subscriptions, asynchronous webhook retries, encrypted API keys, and GDPR-safe customer anonymization.
+
+## Direct Gateway SDKs vs. Payments
+
+| Concern | Ad-Hoc Gateway SDK Code | ProcessWire Payments |
+| --- | --- | --- |
+| Double-charge protection | Manual unique keys per endpoint | Built-in idempotency fingerprinting + `SELECT ... FOR UPDATE` database locks |
+| Multi-gateway routing | Hardcoded `if/else` per currency or region | `GatewayRepository` priority and currency routing across any number of configured gateway instances |
+| Credential storage | Plaintext API keys in database or scattered `.env` reads | `SecretBox` supporting `$env:VAR`, `$config:key`, and authenticated `sodium_crypto_secretbox` (`enc:v1:`) |
+| Hosted invoice collection | Build custom token routes and expiry checks | One call to `createPaymentLink()` generates a SHA-256 hashed `/pay/{token}` checkout URL |
+| Recurring billing & usage | Duplicate webhook handlers and status sync scripts | Managed `payments_subscriptions` + append-only `payments_subscription_events` tables, metered usage, and `ReconcileSubscriptionsTask` |
+| Webhook reliability | Synchronous endpoint prone to timeouts and duplicate delivery | Verified `/_payments/webhook/{gatewayHandle}` ingestion with `ProcessWebhookQueue` (`payments-webhooks`) and replayable audit log |
+| Compliance & privacy | Deleting a user breaks financial ledgers or leaks PII | `contactsParticipant` and `entriesUserDeleteListener` anonymize PII (`anonymizeForContact`, `anonymizeForUser`) while keeping ledger totals intact |
+
+## One Contract for Every Domain Module
+
+Because `Payments` exposes a single gateway-agnostic API and pull-discovered hooks (`paymentsWebhookListener`, `paymentsHooks`), upper-layer modules such as `Packages`, `Commerce`, `Charter`, and `Account` share the same configured gateways, billing plans, invoices, and customer portal links with zero duplicated driver code.
+
+<Aside type="note" title="Zero Floating-Point Money Bugs">
+  Every monetary amount in Payments uses integer minor units via `Money::fromMinor()` or `Money::fromMajor()` paired with ISO 4217 currency codes validated through `Currency`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/payments/core-concepts/', description: 'Understand Money value objects, gateways, capabilities, managed SQL tables, and SecretBox.' },
+    { title: 'Installation & Requirements', href: '/payments/installation/', description: 'Install Payments and run payments:doctor.' },
+  ]}
+/>

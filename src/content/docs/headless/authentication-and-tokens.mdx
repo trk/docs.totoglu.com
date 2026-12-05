@@ -1,0 +1,60 @@
+---
+title: Authentication & Tokens
+description: Configure all 5 Headless AuthMode guards (Public, ApiKey whk_*, BearerJwt + whr_* refresh rotation, Hmac with nonce replay guard, Session + CSRF) and preview tokens.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Headless` ships five composable authentication modes (`Totoglu\Headless\Auth\AuthMode`) plus signed preview tokens for viewing unpublished pages and draft entries safely.
+
+## All 5 `AuthMode` Guards
+
+| `AuthMode` | Guard Class | Header / Mechanism | Best For |
+| --- | --- | --- | --- |
+| `AuthMode::Public` | N/A | No auth header required | Public catalogs, marketing pages, OpenAPI schemas |
+| `AuthMode::ApiKey` | `ApiKeyGuard` | `X-Api-Key: whk_...` or `Authorization: Bearer whk_...` | Server-to-server builds, static site generators, partner integrations |
+| `AuthMode::BearerJwt` | `BearerJwtGuard` | `Authorization: Bearer <hs256-jwt>` issued by `POST /auth/login` or `issueJwtToken()` | Mobile apps and SPAs using short-lived JWTs + rotating `whr_*` refresh tokens |
+| `AuthMode::Hmac` | `HmacGuard` | `X-Headless-Signature`, `X-Headless-Timestamp`, `X-Headless-Nonce` | High-security server-to-server integrations requiring body integrity + replay protection |
+| `AuthMode::Session` | `SessionCookieGuard` | Logged-in ProcessWire session + `X-CSRF-Token` on `POST`/`PUT`/`PATCH`/`DELETE` | Same-origin hybrid frontends and admin preview widgets |
+
+## 1. Personal Access Tokens (`whk_*`)
+
+<Screenshot
+  lightSrc="/images/headless/headless-keys-light.png"
+  darkSrc="/images/headless/headless-keys-dark.png"
+  alt="Setup Headless API Keys DataViewport showing Aegean Frontend Storefront key with whk_ prefix, bound user, 240 req rate limit, and Published status"
+  caption="API Keys lists scoped whk_* Personal Access Tokens with per-key rate limits, expiration dates, and last-used timestamps."
+/>
+
+Each key binds a ProcessWire user, explicit scopes (e.g., `pages:read`, `entries:read`, `pages:write`), an optional custom rate limit, and an expiration date. Only `key_prefix` and `key_hash` are persisted.
+
+## 2. JWT Access Tokens & Rotating Refresh Tokens (`whr_*`)
+
+<Screenshot
+  lightSrc="/images/headless/headless-tokens-light.png"
+  darkSrc="/images/headless/headless-tokens-dark.png"
+  alt="Setup Headless Refresh Tokens DataViewport showing Aegean Broker Mobile App refresh token, bound user, expiration timestamp, and Prune Refresh Tokens button"
+  caption="Refresh Tokens tracks active whr_* sessions issued via POST /api/v1/auth/login with atomic rotation and reuse detection."
+/>
+
+- **`POST /api/v1/auth/login`:** Exchanges ProcessWire credentials (throttled) for an HS256 JWT (`jwt_ttl`, default `3600s`) and a `whr_*` refresh token (`refresh_ttl`).
+- **`POST /api/v1/auth/refresh`:** Atomically consumes and rotates the `whr_*` token; if a previously consumed token is replayed, reuse detection revokes the user's token family immediately.
+- **`POST /api/v1/auth/logout`** & **`GET /api/v1/auth/me`:** Revoke the active refresh token or inspect the active `HeadlessPrincipal` (`id`, `name`, `email`, `scheme`, `scopes`, `roles`).
+
+## 3. HMAC Signatures (`HmacGuard`) & Preview Tokens
+
+- **`HmacGuard`:** Verifies `X-Headless-Signature`, `X-Headless-Timestamp` (default `300s` tolerance), and `X-Headless-Nonce`, recording used nonces in `WireCache` (`HlSecurity`) to prevent replay attacks. Compute signatures in PHP with `HmacGuard::computeSignature()`.
+- **Preview Tokens:** Issue time-limited draft/unpublished preview tokens via `$headless->issuePreviewToken($target, 3600, 'pages')` and pass `?preview_token=...` on `GET /pages/{id}` or `GET /entries/{type}/{id}`.
+
+<Aside type="tip" title="Prune Expired Refresh Tokens Regularly">
+  Schedule `php vendor/bin/wire headless:token:prune --force --json` (or click **Prune Refresh Tokens** in Overview/Tokens) to keep `headless-tokens` lean.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Pages, Entries & Schema API', href: '/headless/pages-entries-and-schema-api/', description: 'Explore every built-in /pages, /entries, and /schema REST endpoint.' },
+    { title: 'Resources, Actions & Providers', href: '/headless/resources-actions-and-providers/', description: 'Register custom ResourceBlueprints, HeadlessActions, and providers.' },
+  ]}
+/>

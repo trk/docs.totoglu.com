@@ -1,0 +1,84 @@
+---
+title: Editorial Studio, Rules & Bulk
+description: Author grounded editorial rules, brand voices, and assistants, embed InputfieldAiChat in Page/Entry editors, and run queued BulkEditorialService batches with diff-and-apply rollback.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`AI` turns ProcessWire's page and entry editors into a governed editorial studio powered by `EditorialEngine`, `ConversationService`, `ProposalApplier`, `MainRuleCatalog`, `FieldScopeMatcher`, and `BulkEditorialService`.
+
+## Editorial Rules & Field Scopes
+
+<Screenshot
+  lightSrc="/images/ai/ai-rules-light.png"
+  darkSrc="/images/ai/ai-rules-dark.png"
+  alt="Setup AI Editorial Rules and Field Scopes list showing built-in rules and custom Yacht Listing Grounding Rule with scope badges and read/write field scopes"
+  caption="Editorial Rules combine reusable Markdown guardrails with explicit read/write FieldScopeMatcher policies."
+/>
+
+Rules (`ai-rules` + built-in `MainRuleCatalog`) keep generated copy factually grounded and structurally safe:
+
+- **Target Scopes:** Narrow a rule to `global`, `task:writing`, `task:structured`, `task:translation`, `task:audit`, `task:vision`, `task:artifact`, `template:<name>`, or `blueprint:<type>`.
+- **Field Scopes (`FieldScopeMatcher`):** Restrict which fields an assistant may read or write using glob and negation patterns (for example `seo.*, metadata.*, -seo.robots_noindex`).
+- **Quality Validation (`EditorialQualityValidator`):** Validates generated proposals against length limits, banned phrases, and structural constraints before presenting them to editors.
+
+## Brand Voices
+
+<Screenshot
+  lightSrc="/images/ai/ai-voices-light.png"
+  darkSrc="/images/ai/ai-voices-dark.png"
+  alt="Setup AI Brand Voices screen displaying Aegean Editorial Voice set as default for Mediterranean yacht charter guests alongside the built-in Clear Editorial Voice"
+  caption="Brand Voices standardize tone, target audience, sentence rhythm, and banned phrases across all editorial assistants."
+/>
+
+Define one default site voice (`is_default`) or specialized voices per audience (for example `aegean-editorial` for luxury charter guests vs. a concise technical voice for broker portals). Each voice carries `target_audience`, `tone_summary`, and `banned_phrases`.
+
+## Assistants & Embedded `InputfieldAiChat`
+
+<Screenshot
+  lightSrc="/images/ai/ai-assistants-light.png"
+  darkSrc="/images/ai/ai-assistants-dark.png"
+  alt="Setup AI Assistants catalog showing custom database assistants and built-in assistants including SEO and Search Optimizer, Contextual Localizer, and Editorial Copywriter"
+  caption="Assistants bind a model tier, ordered rules, a brand voice, field scopes, and target workspaces (Page Edit, Entry Edit, Sandbox, MCP)."
+/>
+
+Built-in assistants (`SEO & Search Optimizer`, `Contextual Localizer`, `Editorial Copywriter`, `Structured Content & Block Composer`, `Visual Accessibility & Media Intelligence`, `Pre-Publish Editorial Auditor`, and `Knowledge & Site Search Assistant`) work immediately inside:
+
+- **Page Edit & Entry Edit (`InputfieldAiChat`):** Embeds a self-contained AI drawer (`dist/InputfieldAiChat.{js,css}`) backed by `ConversationService` so editors chat with context from the current page and review field diffs via `ProposalApplier` before saving.
+- **Editorial Sandbox:** Test prompts, rules, and field proposals safely in **Setup -> AI -> Editorial Sandbox**.
+
+## Bulk Editorial Operations (`BulkEditorialService`)
+
+Run an assistant across dozens or hundreds of pages or entries asynchronously through `BulkEditorialQueue`:
+
+```php
+$ai = Ai::requireInstance($wire);
+$bulk = $ai->bulk();
+
+// 1. Dispatch a queued batch of proposals
+$batchId = $bulk->dispatchBulk([
+	'assistant' => 'seo-optimizer',
+	'selector' => 'template=yacht, limit=50',
+	'dry_run' => false,
+]);
+
+// 2. Inspect progress and generated proposals
+$summary = $bulk->batchSummary($batchId);
+
+// 3. Apply approved proposals (or roll back the entire batch safely)
+$bulk->applyBatch($batchId);
+// $bulk->rollbackBatch($batchId);
+```
+
+<Aside type="tip" title="Safe Rollback on Bulk Edits">
+  `ProposalApplier` snapshots prior field values before writing, so `BulkEditorialService::rollbackBatch($batchId)` (and the **Bulk Operations** UI) can revert an entire batch cleanly if an editor spots an issue.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Translation, Vision, Audit & Artifacts', href: '/ai/translation-vision-audit-and-artifacts/', description: 'Localize pages with protected glossaries, analyze media, audit quality, and render brochures.' },
+    { title: 'Agents, RAG & Public Chat Widget', href: '/ai/agents-rag-and-chat-widget/', description: 'Build custom AbstractAssistant classes and embed the grounded visitor chat widget.' },
+  ]}
+/>

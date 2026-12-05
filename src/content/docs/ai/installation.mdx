@@ -1,0 +1,84 @@
+---
+title: Installation & Requirements
+description: Install trk/processwire-ai, verify PHP extensions and companion modules, and run ai:doctor to validate your setup.
+---
+
+import { Steps, Aside, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## System Requirements
+
+- **PHP:** `8.4` or higher (`ext-curl`, `ext-pdo_sqlite`, and `ext-openssl` or `ext-sodium` for `SecretBox`)
+- **ProcessWire:** `3.0.271` or higher
+- **Required First-Party Modules:** `Inertia`, `React`, `Entries`
+- **Companion Modules Included:** `ProcessAi` (**Setup -> AI**) and `InputfieldAiChat` (inline AI drawer in Page/Entry editors)
+- **CLI Tooling:** `trk/processwire-console` for all 8 `ai:*` / `make:assistant` commands, 4 queue workers, and `PruneAiUsageLogsTask`
+
+## Installing the Module
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Require the package and its `neuron-core/neuron-ai` runtime dependency:
+
+       ```bash
+       composer require trk/processwire-ai
+       ```
+
+    2. Refresh and install `Ai` (and its companions):
+
+       ```bash
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire module:install Ai
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Ensure `neuron-core/neuron-ai` (`^4.1`) is available via your project's Composer `vendor/autoload.php`.
+    2. Log in as a superuser and navigate to **Modules -> New**.
+    3. Use **Add Module from Directory** (enter `Ai`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    4. Click **Modules -> Refresh**, locate `Ai` under the **Site** tab, and click **Install**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Ensure `neuron-core/neuron-ai` (`^4.1`) is installed in `vendor/autoload.php`.
+    2. Download and extract the release archive into `site/modules/Ai/`.
+    3. Open **Modules -> Refresh** in the ProcessWire admin (or run `php vendor/bin/wire module:refresh`).
+    4. Click **Install** next to `Ai` under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+Installing `Ai` automatically registers all 7 `Entries` blueprints (`AiBlueprints`), creates the 3 telemetry tables (`ai_usage_logs`, `ai_conversations`, `ai_mcp_logs`), creates the 5 RBAC permissions (`ai-admin`, `ai-use`, `ai-translate`, `ai-image`, `ai-audit`), and installs `ProcessAi` at **Setup -> AI**.
+
+### Verify Installation
+
+```bash
+php vendor/bin/wire ai:doctor --json
+# Or auto-repair missing blueprints, tables, cache dirs, or permissions:
+php vendor/bin/wire ai:doctor --fix --force --json
+```
+
+Navigate to **Setup -> AI** in the ProcessWire admin to add your first provider connection and assign default model tiers.
+
+## Companion Modules
+
+| Module | Role |
+| --- | --- |
+| `Ai` | Core service (`$this->wire()->ai` / `Ai::requireInstance($wire)`), gateway, editorial engine, agent runner, vector index, and MCP server. |
+| `ProcessAi` | Full React/Inertia administrative workspace mounted at **Setup -> AI** (`Overview`, `Providers`, `Models`, `Routing & Governance`, `MCP Access`, `Rules`, `Brand Voices`, `Glossaries`, `Assistants`, `Editorial Sandbox`, `Bulk Operations`, `Activity & Logs`). |
+| `InputfieldAiChat` | Self-contained companion Inputfield (`dist/InputfieldAiChat.{js,css}`) for embedding grounded AI chat and proposal review directly inside Page and Entry edit forms. |
+
+<Aside type="tip" title="Environment Variable Secrets">
+  You never have to store raw API keys in the database. In **Providers**, enter `$env:OPENROUTER_API_KEY` (or any `$env:VAR_NAME` reference) to resolve credentials dynamically from your server environment, or paste a key to store it encrypted with `SecretBox` (`enc:v1:`).
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/ai/quickstart/', description: 'Connect a provider, draft charter copy, and localize a page.' },
+    { title: 'Permissions & Security', href: '/ai/permissions-and-security/', description: 'Assign the 5 RBAC permissions and harden PII scrubbing and SSRF controls.' },
+  ]}
+/>

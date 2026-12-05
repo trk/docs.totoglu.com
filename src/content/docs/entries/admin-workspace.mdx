@@ -1,0 +1,74 @@
+---
+title: The Admin Workspace
+description: Tour the Setup -> Entries React workspace, its sidebar sections, Single and Collection editors, command search, and maintenance tools.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Open **Setup -> Entries** in the ProcessWire admin to browse every Single, Collection, Block, Fieldset, and Managed Table registered on your site.
+
+<Screenshot
+  lightSrc="/images/entries/workspace-overview-light.png"
+  darkSrc="/images/entries/workspace-overview-dark.png"
+  alt="Entries Admin Workspace overview showing KPI summary cards and sidebar navigation"
+  caption="Setup -> Entries overview dashboard with quick counts for Singles, Collections, items, Blocks, and Fieldsets."
+/>
+
+## Sidebar navigation
+
+The left sidebar organizes the workspace into three sections:
+
+| Section | Items | What you do here |
+|---|---|---|
+| **Content** | **Overview**, **Singles**, **Collections** | Create, edit, search, filter, and publish records |
+| **Schema** | **Managed Tables**, **Blocks**, **Fieldsets**, **Blueprint Schemas** | Inspect registered YAML/PHP schemas, field definitions, and SQL tables |
+| **Maintenance** | **Health & Index**, **Activity Log**, **Transfer & Seed** | Rebuild search indexes, clear caches, view audit history, seed starter data, and import/export archives |
+
+At the top of the sidebar, you can switch directly to other installed `React` workspaces (or click **Open in Workspace** at the bottom when `ProcessReactWorkspace` is enabled).
+
+## Quick navigation with Command Search
+
+Press `Cmd+K` on macOS or `Ctrl+K` on Windows/Linux from anywhere inside the workspace to jump directly to a Single, Collection, or recent record without leaving the keyboard.
+
+## Editing Singles
+
+Clicking any Single opens its form directly in a tabbed card layout with built-in draft saving, auto-save toggle, named drafts, and multi-language field tabs.
+
+<Screenshot
+  lightSrc="/images/entries/single-editor-light.png"
+  darkSrc="/images/entries/single-editor-dark.png"
+  alt="General Settings Single editor for Aegean Voyages showing tabs, multi-language inputs, and draft controls"
+  caption="Editing the General Settings Single (general_settings) with bilingual tabs, draft controls, and live search preview."
+/>
+
+## Maintenance and transfer tools
+
+Administrators with `entries-admin` can open **Health & Index** to run maintenance tasks without touching the terminal: rebuild the search index, inspect Managed Tables for schema drift, browse the Activity Log, seed starter records, or download portable JSON/ZIP backups.
+
+<Screenshot
+  lightSrc="/images/entries/maintenance-health-light.png"
+  darkSrc="/images/entries/maintenance-health-dark.png"
+  alt="Entries Maintenance, Transfer and Schema Tools screen"
+  caption="Maintenance, Transfer & Schema Tools under Setup -> Entries -> Health & Index."
+/>
+
+<Aside type="tip">
+  If you have TracyDebugger installed in development, Entries also registers an `EntriesTracyPanel` showing loaded blueprints, query counts, and cache hit status for the current request.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'Creating Blueprints',
+      description: 'Learn how YAML and PHP blueprint files control fields, columns, and rules.',
+      href: '/entries/blueprints/',
+    },
+    {
+      title: 'Views: Table, Cards, Kanban & Calendar',
+      description: 'Switch collection layouts and customize saved views.',
+      href: '/entries/views-and-layouts/',
+    },
+  ]}
+/>

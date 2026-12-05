@@ -1,0 +1,71 @@
+---
+title: Installation & Requirements
+description: Install ProcessWire Packages, configure Nginx 403 archive protection, and run packages:doctor.
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Prerequisites
+
+- **PHP 8.4+** with `zip`, `sodium`, and `openssl` extensions.
+- **ProcessWire 3.0.271+** with `Inertia`, `React`, and `Entries` installed and active.
+- **Optional sibling modules:** `Payments` (checkout & recurring billing), `Account` (customer identity & notifications), `Currency` (multi-currency formatting), and `Headless` (API access).
+
+## Install the Module
+
+<Tabs>
+  <TabItem label="Composer">
+    ```bash
+    composer require trk/processwire-packages
+    php vendor/bin/wire module:install Packages --json
+    ```
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Log in as a superuser and navigate to **Modules -> New**.
+    2. Use **Add Module from Directory** (enter `Packages`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
+    3. Click **Modules -> Refresh**, locate **Packages** under the **Site** tab, and click **Install**. ProcessWire automatically installs `ProcessPackages` at **Setup -> Packages**.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Download and extract the release directory into `site/modules/Packages/`.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`).
+    3. Click **Install** next to **Packages** under **Modules -> Site**.
+    </Steps>
+  </TabItem>
+</Tabs>
+
+Installation provisions `PackagesBlueprints`, creates the 4 managed SQL tables (`entries_tbl_packages_downloads`, `entries_tbl_packages_activations`, `entries_tbl_packages_rate_limits`, `entries_tbl_packages_credentials`), and installs the 3 RBAC permissions (`packages-view`, `packages-manage`, `packages-admin`).
+
+## Block Direct Web Access to Archive Storage
+
+Packages stores release ZIPs inside `site/assets/packages/`. Always add an Nginx `403` rule (Apache is already protected via `.htaccess`) so archives can only be downloaded through authenticated endpoints:
+
+```nginx
+location ^~ /site/assets/packages/ {
+    return 403;
+}
+```
+
+## Verify Your Registry
+
+Run `packages:doctor` (add `--fix` to repair missing directories or storage guards automatically):
+
+```bash
+php vendor/bin/wire packages:doctor --json
+php vendor/bin/wire packages:doctor --fix --json
+```
+
+<Aside type="tip" title="Set Your Canonical Public Base URL">
+  In **Setup -> Packages -> Registry Settings**, set **Canonical Public Base URL** (for example `https://packages.aegeanvoyages.example`) so generated Composer v2 metadata and download URLs remain consistent behind reverse proxies.
+</Aside>
+
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/packages/quickstart/', description: 'Create a package, publish a release ZIP, issue a license, and verify a domain.' },
+    { title: 'The Admin Workspace', href: '/packages/admin-workspace/', description: 'Tour every section inside Setup -> Packages.' },
+  ]}
+/>

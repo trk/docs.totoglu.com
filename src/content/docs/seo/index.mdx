@@ -1,0 +1,55 @@
+---
+title: Seo for ProcessWire
+description: Layered search metadata, deterministic 0 to 100 readiness scoring, topology-aware Schema.org JSON-LD, XML sitemaps, URL redirects, and 404 monitoring for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Seo** (`trk/processwire-seo`) is a complete search engine optimization, structured data, sitemap, and redirect suite built specifically for ProcessWire 3. It combines four-layer metadata inheritance, real-time Google and social share previews, topology-aware Schema.org JSON-LD `@graph` composition, paginated XML image sitemaps, environment indexing safeguards, and zero-overhead 404 redirect matching inside a single **Setup -> SEO** workspace.
+
+<Screenshot
+  lightSrc="/images/seo/seo-overview-light.png"
+  darkSrc="/images/seo/seo-overview-dark.png"
+  alt="Setup SEO Overview workspace showing average SEO score, enabled templates, active redirects, unresolved 404 alerts, pages needing attention, and public crawler manifest links"
+  caption="Setup -> SEO surfaces site-wide readiness scores, pages needing attention, active redirects, 404 alerts, and live crawler manifests."
+/>
+
+## What You Can Build With Seo
+
+<CardGrid>
+  <Card title="4-Layer Metadata & Live Scoring" icon="magnifier">
+    Combine Global Settings, Template Rules with field tokens, per-page embedded SEO fields, and request-scoped PHP overrides with deterministic 0 to 100 readiness scoring.
+  </Card>
+  <Card title="Topology-Aware Schema.org @graph" icon="document">
+    Emit linked Organization, WebSite, WebPage, Article, Product, Event, Service, LocalBusiness, CollectionPage, ItemList, and BreadcrumbList JSON-LD graphs declaratively or code-first via `SchemaBuilder`.
+  </Card>
+  <Card title="Dynamic Sitemaps & Crawler Manifests" icon="sitemap">
+    Serve `/sitemap.xml` with XSL styling, image tags, and `hreflang` alternates alongside `/robots.txt`, `/humans.txt`, `/.well-known/security.txt`, `/ads.txt`, and `/llms.txt`.
+  </Card>
+  <Card title="Zero-Overhead Redirects & 404 Monitor" icon="rocket">
+    Match exact, wildcard, and regex redirects (`301`, `302`, `307`, `308`, `410`) on 404, auto-create 301 rules on page slug changes, and promote frequent 404 hits with one click.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Requires `ext-mbstring`. |
+| ProcessWire | `3.0.271+` | Works with multi-language sites (`LanguageSupport` + `LanguageSupportPageNames`). |
+| Required Modules | `Inertia`, `React`, `Entries` | Stores all rules, settings, redirects, and 404 logs in `Entries` blueprints with zero custom SQL tables. |
+| Optional Siblings | `Ai`, `Currency`, `Headless`, `Media` | Discovered lazily when installed. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every code snippet and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) yacht charter site. Copy-pasteable files live in `site/modules/Seo/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Seo?', href: '/seo/why-seo/', description: 'Compare Seo against manual template meta tags and scattered redirect scripts.' },
+    { title: 'Installation & Requirements', href: '/seo/installation/', description: 'Install Seo via Composer or ProcessWire Admin and verify with seo:audit.' },
+    { title: '5-Minute Quickstart', href: '/seo/quickstart/', description: 'Attach an SEO field, configure your brand identity, and render tags in your layout.' },
+  ]}
+/>

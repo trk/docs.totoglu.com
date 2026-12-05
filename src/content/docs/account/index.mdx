@@ -1,0 +1,55 @@
+---
+title: Account for ProcessWire
+description: Member authentication, WebAuthn Passkeys, TOTP MFA, OAuth/OIDC, multi-channel notifications, multi-list saved items, device sessions, single-owner profiles, and GDPR privacy for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Account** (`trk/processwire-account`) is the complete customer identity, security, notification, and self-service member hub for ProcessWire 3. Manage passwordless Magic Links, 6-digit OTPs, WebAuthn Passkeys, TOTP MFA, OAuth/OIDC federation, active device sessions, multi-channel transactional notifications, multi-list saved items, single-owner member profiles, and GDPR consent/export/erasure workflows from **Setup -> Account**.
+
+<Screenshot
+  lightSrc="/images/account/account-overview-light.png"
+  darkSrc="/images/account/account-overview-dark.png"
+  alt="Setup Account Overview dashboard showing member profiles, active sessions, passkeys, notifications sent, active frontend endpoints, and member invitation form"
+  caption="Setup -> Account gives operators a live overview of member sign-ins, active sessions, notification dispatch health, and single-use invitation links."
+/>
+
+## What You Can Build With Account
+
+<CardGrid>
+  <Card title="Modern Auth & Passkeys" icon="padlock">
+    Ship login, registration, Magic Link + OTP, WebAuthn Passkeys (with Conditional UI autofill), TOTP MFA, sudo re-authentication, and OAuth/OIDC sign-in without exposing the ProcessWire admin panel.
+  </Card>
+  <Card title="Multi-Channel Notifications" icon="email">
+    Dispatch localized `email`, `sms`, `webhook`, and `in_app` notifications from 12 built-in templates with `ConditionRuleEvaluator` rules, async `SendNotificationQueue` delivery, and deterministic test fakes.
+  </Card>
+  <Card title="Single-Owner Profiles & Saved Items" icon="star">
+    Store member metadata cleanly in `account-profiles` (zero `user` template mutation by default) or opt into `@fieldset:account-profile`, and offer multi-list saved items (`favorites`, `wishlist`, `compare`) with signed guest cookies.
+  </Card>
+  <Card title="Three Integration Stages" icon="rocket">
+    Use zero-template virtual `/auth/*` and `/account/*` Inertia routes, drop classic server-rendered forms into any PHP template via `$account->render()`, or call the pure `$account->handle(AccountRequest)` engine directly.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Typed enums, readonly value objects, and strict service contracts. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; zero overhead on unrelated frontend requests. |
+| Required Modules | `Inertia`, `React`, `Entries` | Uses 9 internal `Entries` blueprints plus 3 managed SQL tables (`account_*`). |
+| Companion Module | `ProcessAccount` | Installed automatically at **Setup -> Account**. |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every workflow, template snippet, and screenshot in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) charter member portal in `site/modules/Account/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Account?', href: '/account/why-account/', description: 'Compare Account against hand-rolled ProcessWire login templates and raw user fields.' },
+    { title: 'Installation & Requirements', href: '/account/installation/', description: 'Install Account, verify prerequisites with account:doctor, and pick your profile mode.' },
+    { title: '5-Minute Quickstart', href: '/account/quickstart/', description: 'Launch /auth/* and /account/* routes, send a test notification, and toggle saved yachts.' },
+  ]}
+/>

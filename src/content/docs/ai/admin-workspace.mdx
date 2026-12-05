@@ -1,0 +1,45 @@
+---
+title: The Admin Workspace
+description: Tour every section of Setup -> AI (ProcessAi) including Overview telemetry, Providers, Models, Routing & Governance, MCP Access, Rules, Brand Voices, Glossaries, Assistants, Editorial Sandbox, Bulk Operations, and Activity & Logs.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessAi` mounts the unified AI control plane at **Setup -> AI** (`/{admin}/setup/ai/`). Every screen runs inside the `React` + `Inertia` workspace shell with full Light and Dark theme support, keyboard Quick Jump (`Cmd+K`), and `ai-admin` RBAC enforcement.
+
+<Screenshot
+  lightSrc="/images/ai/ai-overview-light.png"
+  darkSrc="/images/ai/ai-overview-dark.png"
+  alt="Setup AI Overview screen showing token totals, monthly spend, active providers, 30-day latency and error metrics, privacy status, and active editorial assistants"
+  caption="Overview surfaces real-time token consumption, 30-day p50/p95 latency, privacy governance flags, and active editorial assistants."
+/>
+
+## Workspace Navigation Map
+
+| Sidebar Group | Section | Purpose |
+| --- | --- | --- |
+| **Workspace** | **Overview** | Daily tokens, monthly USD spend, active providers, indexed vector chunks, 30-day p50/p95 latency, PII scrubbing status, and active assistants. |
+| **Providers & Access** | **Providers** | Manage `ai-connections` across 10 drivers with encrypted `SecretBox` multi-key pools (`failover` / `round_robin`). |
+| **Providers & Access** | **Models** | Fetch live `/models` catalogs, enable models, assign default `ModelTier` tags, and toggle capability badges (`Chat`, `JSON Schema`, `Stream`, `Translate`, `Vision`, `Image Gen`, `Embedding`). |
+| **Providers & Access** | **Routing & Governance** | Configure default models per task tier, backup route chains, vector store backend, spend/token caps, PII scrubbing, MCP logging, and public visitor chat settings (`ai-settings`). |
+| **Providers & Access** | **MCP Access** | Issue and revoke hashed `pwai_*` MCP access keys, copy client transport snippets, and inspect discovered MCP tools. |
+| **Editorial** | **Rules** | Author reusable Markdown grounding rules and read/write `FieldScopeMatcher` allowlists (`ai-rules`). |
+| **Editorial** | **Brand Voices** | Define reusable tone, target audience, and banned phrase profiles (`ai-voices`). |
+| **Editorial** | **Glossaries** | Maintain protected terminology and `Source => Target` translation pairs (`ai-glossaries`). |
+| **Editorial** | **Assistants** | Compose specialized copilots combining a model route, ordered rules, voice, glossary, workspaces, and allowed tools (`ai-assistants`). |
+| **Operations** | **Editorial Sandbox** | Test assistants interactively against real pages or entries before rolling them out to editors. |
+| **Operations** | **Bulk Operations** | Launch, monitor, apply, or roll back queued `BulkEditorialQueue` and `BulkTranslateQueue` batches. |
+| **Operations** | **Activity & Logs** | Inspect `ai_usage_logs`, `ai_conversations`, and `ai_mcp_logs` with token, cost, and latency filters. |
+
+<Aside type="tip" title="Built-In & File Catalog Overrides">
+  Screens like **Rules**, **Brand Voices**, and **Assistants** display both **Custom Database Records** and the **Built-in & File Catalog** (including PHP classes in `site/ai/assistants/`). Click any built-in item to customize and override it in the database without modifying module source files.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Providers, Connections & Routing', href: '/ai/providers-connections-and-routing/', description: 'Configure the 10 provider drivers, key pools, model discovery, and 7 model tiers.' },
+    { title: 'Editorial Studio, Rules & Bulk', href: '/ai/editorial-studio-rules-and-bulk/', description: 'Author rules, brand voices, and assistants, and run bulk editorial batches.' },
+  ]}
+/>

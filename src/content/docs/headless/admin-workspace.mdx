@@ -1,0 +1,46 @@
+---
+title: The Admin Workspace
+description: Tour Setup -> Headless (ProcessHeadless), its 6 screens, OneTimeSecretBanner, and the 4 hidden HeadlessBlueprints.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessHeadless` mounts the **Setup -> Headless** workspace (`{admin}/setup/headless/`), combining a custom React overview & provider explorer with `Entries/RecordEditor` forms and `Headless/OneTimeSecretBanner` islands for displaying newly minted `whk_`, `whr_`, and `whsec_` secrets once.
+
+<Screenshot
+  lightSrc="/images/headless/headless-overview-light.png"
+  darkSrc="/images/headless/headless-overview-dark.png"
+  alt="Setup Headless Overview displaying API Keys, Refresh Tokens, Outbound Webhooks counters, Quick Issue Personal Access Token form, and Flush Caches or Prune Refresh Tokens buttons"
+  caption="Overview lets authorized operators issue a scoped PAT immediately, flush Headless caches, prune expired refresh tokens, or inspect generated OpenAPI/TypeScript schemas."
+/>
+
+## Settings Screen (`./settings/`)
+
+<Screenshot
+  lightSrc="/images/headless/headless-settings-light.png"
+  darkSrc="/images/headless/headless-settings-dark.png"
+  alt="Setup Headless Settings single-entry editor showing Routing and Mode tab with API Prefix, CORS Origins, Full Headless Mode, Resolve Page Paths, and Passthrough Paths"
+  caption="Settings (superuser-writable) manages API prefix, operating mode, CORS origins, passthrough paths, rate limits, JWT/refresh TTLs, and the signing secret."
+/>
+
+## The 4 Hidden `HeadlessBlueprints`
+
+| Blueprint Type | Kind | Key Fields | Notes |
+| --- | --- | --- | --- |
+| `headless` | `single` | `api_prefix`, `cors_origins`, `full_headless`, `resolve_paths`, `passthrough_paths`, `rate_limit`, `rate_window`, `jwt_ttl`, `refresh_ttl`, `secret_key` | Tabbed singleton (`tab_routing`, `tab_limits`, `tab_security`), `revisions=10`, `deletable=false`, write-only fingerprinted `secret_key`. |
+| `headless-keys` | `collection` | `title`, `user_id`, `full_access`, `scopes`, `rate_limit`, `expires_at`, `last_used_at`, `key_prefix`, `key_hash` | Scoped `whk_*` Personal Access Tokens; non-superusers see only their own keys. |
+| `headless-tokens` | `collection` | `title`, `user_id`, `full_access`, `scopes`, `expires_at`, `revoked_at`, `token_hash` | Rotating `whr_*` refresh tokens with reuse detection; non-superusers see only their own tokens. |
+| `headless-webhooks` | `collection` | `title`, `target_url`, `secret_key`, `all_events`, `events`, `custom_headers`, `last_status`, `last_triggered_at` | `whsec_*`-signed outbound webhooks; `custom_headers` and `secret_key` excluded from CSV/JSON exports. |
+
+<Aside type="tip" title="One-Time Secret Copy Banner">
+  Whenever you create or duplicate an API key, refresh token, or webhook (`cloneHeadlessItem()`), `Headless/OneTimeSecretBanner` displays the newly minted plaintext secret once in the session (`consumeOneTimeSecret()`) before discarding it permanently.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Authentication & Tokens', href: '/headless/authentication-and-tokens/', description: 'Inspect API Keys, Refresh Tokens, JWT, HMAC, Session, and preview tokens.' },
+    { title: 'Resources, Actions & Providers', href: '/headless/resources-actions-and-providers/', description: 'Explore the Providers & Routes screen and custom extensions.' },
+  ]}
+/>

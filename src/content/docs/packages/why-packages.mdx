@@ -1,0 +1,31 @@
+---
+title: Why Packages?
+description: Compare ProcessWire Packages against external private Composer hosting, manual ZIP attachments, and disconnected licensing SaaS tools.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Distributing commercial ProcessWire modules or private agency packages usually forces teams to stitch together four separate services: a private Composer host, a licensing API, a payment checkout provider, and a custom customer download portal. Packages consolidates all four directly inside your ProcessWire site.
+
+## Disconnected Tooling vs. Packages
+
+| Capability | External Registry + Licensing SaaS | ProcessWire Packages |
+| --- | --- | --- |
+| Private Composer v2 feed | Monthly per-seat SaaS fees and external auth sync | Native `/composer/packages.json`, `/composer/p2/...`, and `/composer/dist/...` authenticated by license key or `pkg_tok_` tokens |
+| Versioned ZIPs & checksums | Separate CDN or manual file uploads | Built-in `/packages/download/{slug}/latest.zip`, `/{version}.zip`, and `.sha256` with sealed storage |
+| License models & bundles | Rigid plans that do not understand CMS product pages | `one_time_updates`, `subscription`, `lifetime`, and `trial` models plus `packages-bundles` and 1:1 ProcessWire `product_page_id` linking |
+| Domain activation quotas | Manual allowlists that break local dev machines | Automatic exempt dev/staging domains (`localhost`, `*.local`, `*.test`, `*.ddev.site`, `staging.*`) with `strict` production enforcement |
+| Customer self-service | Separate login and branding | Built-in `/portal/*` workspace integrated with `Account` and `Payments` |
+| CI & GitHub automation | Custom webhook glue scripts | First-class `POST /packages/webhooks/github` (`X-Hub-Signature-256`) and `POST /packages/api/publish` (`Bearer pkg_ci_...`) |
+
+<Aside type="note" title="Own Your Distribution Infrastructure">
+  Archives are stored privately under `site/assets/packages/` (blocked from direct HTTP access by Nginx `403` rules) and served strictly through authenticated, rate-limited, and logged download endpoints.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/packages/core-concepts/', description: 'Understand Packages blueprints, 4 managed SQL tables, license models, and security architecture.' },
+    { title: 'Installation & Requirements', href: '/packages/installation/', description: 'Install Packages and run packages:doctor.' },
+  ]}
+/>

@@ -1,0 +1,57 @@
+---
+title: Introduction
+description: Complete email marketing, newsletter campaigns, mailing lists, dynamic segmentation, automated and recurring sendouts, Double Opt-In, RFC 8058 one-click unsubscribe, and ESP webhooks for ProcessWire 3.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Campaign** (`trk/processwire-campaign`) is a native email marketing and lifecycle messaging engine for ProcessWire 3 (`Campaign::requireInstance($this)`). Built on **Entries**, **Contacts**, **Inertia**, and **React**, it stores editorial records in hidden `Entries` blueprints and high-volume subscriber, recipient, link, event, and suppression ledgers in portable Managed SQL Tables.
+
+<Screenshot
+  lightSrc="/images/campaign/campaign-overview-light.png"
+  darkSrc="/images/campaign/campaign-overview-dark.png"
+  alt="Setup Campaigns Overview workspace showing active subscribers, sendouts, delivery analytics, and sidebar navigation"
+  caption="Setup > Campaigns (ProcessCampaign) centralizes campaigns, mailing lists, dynamic segments, sendouts, suppressions, and settings."
+/>
+
+```mermaid
+flowchart LR
+    AUTH["4 Authoring Modes (Rich Text, PHP, Blocks, Raw HTML)"] --> RENDER["CampaignRenderer (CSS Inliner + Plaintext + UTM)"]
+    LISTS["Mailing Lists + Dynamic Segments"] --> AUD["Eligible Audience Pipeline (Suppression Filter)"]
+    RENDER --> DISP["SendoutDispatcher (5 Sendout Types + Batch Queue)"]
+    AUD --> DISP
+    DISP --> ESP["WireMail / ESP Transport"]
+    ESP --> HOOKS["8 Signed ESP Webhooks + Open/Click Tracking"]
+```
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="Four Campaign Authoring Modes" icon="pencil">
+    Author emails with Rich Text + Brand Layout, confined PHP templates (`site/templates/campaigns/*.php`), modular `Blocks` layouts, or Raw HTML with automatic CSS inlining, plaintext conversion, and UTM tagging.
+  </Card>
+  <Card title="Five Sendout Types & Automation" icon="rocket">
+    Dispatch `regular`, `scheduled`, `automated` (5 triggers), `recurring` (daily, weekly, monthly, or UTC cron), and `singular` sendouts through throttled background queues.
+  </Card>
+  <Card title="Dynamic Segmentation & Double Opt-In" icon="list-format">
+    Target contacts by profile attributes, tags, roles, list membership, and open/click engagement, backed by Double Opt-In, RFC 8058 one-click unsubscribe, and a Subscriber Preferences Center.
+  </Card>
+  <Card title="Deliverability, Webhooks & GDPR" icon="approve-check">
+    Ingest signed bounce and complaint webhooks from 8 ESP providers, maintain a central suppression list, enable anonymous tracking, and anonymize aged tracking PII cleanly.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  `Campaign` and `ProcessCampaign` declare `'autoload' => false` and boot lazily via pull-discovery (`reactCapabilities`, `entriesBlueprints`, `entriesTables`, `entriesUrlPrefixes`, `contactsParticipant`, `headlessProviders`, `accountHooks`, `formsHooks`). Always resolve via `Campaign::instance($this)` or `Campaign::requireInstance($this)`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Campaign?', description: 'Compare external SaaS newsletters with native ProcessWire email marketing.', href: '/campaign/why-campaign/' },
+    { title: 'Core Concepts & Data Model', description: 'Understand hidden Entries blueprints and portable Managed SQL Tables.', href: '/campaign/concepts/' },
+    { title: 'Installation & Quickstart', description: 'Install Campaign, run campaign:doctor, and send your first campaign.', href: '/campaign/getting-started/' },
+    { title: 'Settings & Configuration', description: 'Configure all 23 CampaignSettings fields across 5 tabs.', href: '/campaign/configuration/' },
+  ]}
+/>

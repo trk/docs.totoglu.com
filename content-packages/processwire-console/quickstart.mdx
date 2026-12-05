@@ -1,0 +1,61 @@
+---
+title: 5-Minute Quickstart
+description: Run your first ProcessWire Console commands with --json output, preview a migration with --dry-run, initialize queues, and execute Pest tests.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+This quickstart walks through five daily workflows using `php vendor/bin/wire`.
+
+<Steps>
+1. **Inspect your site schema and pages as JSON:**
+
+   ```bash
+   php vendor/bin/wire template:list --json
+   php vendor/bin/wire page:find "template=home, limit=5" --json
+   ```
+
+   Every read command emits machine-readable JSON when `--json` is passed, making it easy to pipe into `jq` or CI assertions.
+
+2. **Create and preview a schema migration:**
+
+   ```bash
+   php vendor/bin/wire make:migration add_charter_fields --type=field --field=cabins --fieldtype=FieldtypeInteger --label="Cabins" --json
+   php vendor/bin/wire migrate --dry-run --json
+   php vendor/bin/wire migrate --force --json
+   ```
+
+   `--dry-run` previews every pending migration without mutating the database.
+
+3. **Initialize database queue tables and process one job:**
+
+   ```bash
+   php vendor/bin/wire queue:table --json
+   php vendor/bin/wire queue:work --once --json
+   ```
+
+4. **Create a timestamped SQL backup before deploying:**
+
+   ```bash
+   php vendor/bin/wire db:backup --json
+   php vendor/bin/wire backup:list --limit=5 --json
+   ```
+
+5. **Run automated Pest PHP tests:**
+
+   ```bash
+   php vendor/bin/wire test --json
+   ```
+</Steps>
+
+<Aside type="tip" title="Automatic Module Command Discovery">
+  Any installed `trk/` module shipping `commands/*Command.php` (such as `entries:doctor`, `payments:doctor`, `seo:audit`, or `ai:doctor`) is automatically discovered and registered on `php vendor/bin/wire` with zero manual configuration.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Migrations & Seeders', href: '/processwire-console/migrations-and-seeders/', description: 'Master all 10 migration and seeder commands.' },
+    { title: 'Queues & Scheduled Tasks', href: '/processwire-console/queues-and-scheduling/', description: 'Configure production queue workers and cron schedules.' },
+  ]}
+/>

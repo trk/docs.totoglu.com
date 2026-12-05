@@ -1,0 +1,89 @@
+---
+title: Contacts & Organizations
+description: Manage People (ContactEntry) and Organizations (OrganizationEntry), 7-tab record editors, OrganizationType enum, parent-company hierarchies, pivot memberships, and deduplicated upserts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+The core directory splits records into **Contacts** (`contacts-contacts` -> `ContactEntry`) and **Organizations** (`contacts-organizations` -> `OrganizationEntry`), connected by many-to-many **Pivot Memberships** (`contacts-membership`).
+
+## Contacts Directory & 7-Tab Editor
+
+Open **Setup -> Contacts -> Contacts** to search, filter by role, tag, or status, toggle Table/Cards layouts, or export CSV/JSON/vCard files.
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-directory-light.png"
+  darkSrc="/images/contacts/contacts-directory-dark.png"
+  alt="Setup Contacts directory table listing Claire Beaumont, Nikos Papadopoulos, Elena Lindqvist, and Marcus Weber with Organization, Roles, Phone, and Status columns"
+  caption="The Contacts directory supports Table and Cards views, saved filter views, live search, and multi-format export actions."
+/>
+
+Clicking a contact opens the 7-tab **Contact Editor** (**Identity**, **Organizations & Roles**, **Privacy**, **Settings** at top, plus **Channels**, **Addresses**, **Consents**, and **Notes** inline panels below):
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-editor-light.png"
+  darkSrc="/images/contacts/contacts-editor-dark.png"
+  alt="Contact Editor for Claire Beaumont showing Identity, Organizations and Roles, Privacy, Settings tabs, E.164 phone field, Country FR, Language fr, Photo uploader, and inline Channels, Addresses, Consents, and Notes tabs"
+  caption="Each Contact record normalizes emails and E.164 phone numbers automatically and embeds Channels, Addresses, Consents, and Notes in one view."
+/>
+
+## Organizations Directory & Hierarchies
+
+Open **Setup -> Contacts -> Organizations** to manage companies, agencies, brokerages, suppliers, and parent-subsidiary trees.
+
+<Screenshot
+  lightSrc="/images/contacts/contacts-organizations-light.png"
+  darkSrc="/images/contacts/contacts-organizations-dark.png"
+  alt="Setup Contacts Organizations table listing charter brokerages, family offices, marine ventures, and suppliers with Table/Cards toggle and New Organization button"
+  caption="Organizations store legal names, Tax/VAT IDs, billing emails, default currency, payment terms, and non-circular parent company links."
+/>
+
+### `OrganizationType` Enum Cases
+
+`Totoglu\Contacts\Domain\OrganizationType` defines 8 canonical types: `company`, `agency`, `brokerage`, `supplier`, `partner`, `family_office`, `government`, and `other`.
+
+### Pivot Memberships (`contacts-membership`)
+
+A single contact can belong to multiple organizations (for example, *Claire Beaumont* as Managing Broker at *Riviera Yacht Brokerage* and Advisory Board member at *Mediterranean Fleet Operations*). `ContactNormalizer` keeps `primary_organization` synchronized with the primary pivot membership row automatically, and blocks circular `parent_organization` chains on save.
+
+## Programmatic Lookup, Batching & Deduplicated Upsert
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$contacts = Contacts::requireInstance($this);
+
+// Fast single lookups
+$byEmail = $contacts->findContactByEmail('claire@riviera-brokerage.example');
+$byPhone = $contacts->findContactByPhone('+33493550106', 'FR');
+$byIdOrEmail = $contacts->getContact('claire@riviera-brokerage.example');
+$byUser = $contacts->findContactByUser($this->wire()->user);
+$org = $contacts->getOrganization('FR84912034512'); // UUID or Tax ID
+
+// Batch hydration in caller order (avoids N+1 queries)
+$batch = $contacts->getContactsByIds([$byEmail->id]);
+
+// Bounded directory queries (default limit: 50)
+$brokers = $contacts->findContacts('roles=broker, limit=25');
+$orgs = $contacts->findOrganizations('org_type=brokerage, limit=25');
+
+// Provision or link a contact for a logged-in ProcessWire user
+$userContact = $contacts->ensureContactForUser($this->wire()->user);
+```
+
+<Aside type="note" title="Deduplicated Upserts Return Match Metadata">
+  `$contacts->findOrCreateContact($data, $options)` returns `['contact' => ContactEntry, 'created' => bool, 'matchedBy' => string]` (and `findOrCreateOrganization()` returns `['organization' => OrganizationEntry, 'created' => bool, 'matchedBy' => string]`), making it easy to log whether a lead was newly created or matched an existing profile.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Channels, Addresses & Timeline', href: '/contacts/channels-addresses-and-timeline/', description: 'Work with multi-channel rows, ContactAddressService, and follow-up notes.' },
+    { title: 'Deduplication & Merging', href: '/contacts/deduplication-and-merging/', description: 'Detect duplicate clusters and merge contacts or organizations atomically.' },
+  ]}
+/>

@@ -1,0 +1,55 @@
+---
+title: The Admin Workspace
+description: Tour Setup -> Charter (ProcessCharter), including Overview, Fleet catalogs (Destinations, Extras), CSV/JSON/ICS exports, and Charter Settings.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`ProcessCharter` mounts the **Setup -> Charter** brokerage workspace (`{admin}/setup/charter/`), organized into four sidebar groups: **Operations**, **Fleet**, **Pricing & Rules**, and **Configuration**.
+
+<Screenshot
+  lightSrc="/images/charter/charter-overview-light.png"
+  darkSrc="/images/charter/charter-overview-dark.png"
+  alt="Setup Charter Overview workspace displaying Active Bookings, Expiring Holds, Open Inquiries, Fleet counters, Upcoming Embarkations, and Quick Operations"
+  caption="Overview surfaces active options, 24-hour expiring holds, open inquiries, fleet pricing coverage, and upcoming embarkations."
+/>
+
+## Catalogs: Destinations, Marinas, Amenities, Features & Extras
+
+<Screenshot
+  lightSrc="/images/charter/charter-destinations-light.png"
+  darkSrc="/images/charter/charter-destinations-dark.png"
+  alt="Setup Charter Destinations DataViewport displaying cruising regions, countries, VAT percentage, APA percentage, Active toggles, and Export options"
+  caption="Destinations configure region-specific VAT and APA percentages that participate in PricingEngine's tax override chain."
+/>
+
+<Screenshot
+  lightSrc="/images/charter/charter-extras-light.png"
+  darkSrc="/images/charter/charter-extras-dark.png"
+  alt="Setup Charter Extras and Mandatory Fees table showing Transitlog, Final Cleaning, Professional Skipper, Chef/Hostess, Seabob Rental, and One-Way Delivery Fee with calculation modes and payable-at rules"
+  caption="Extras & Mandatory Fees separate invoice items (With Booking) from base check-in charges (At Base / Check-In) across all 5 calculation modes."
+/>
+
+## Charter Settings (`./settings/`, `charter-admin` Only)
+
+<Screenshot
+  lightSrc="/images/charter/charter-settings-light.png"
+  darkSrc="/images/charter/charter-settings-dark.png"
+  alt="Setup Charter Settings editor displaying General and Pricing tab with Default Currency EUR, Default VAT 20%, Default APA 30%, Weekly Rate Daily Divisor 7 nights vs 6 days, Default First Deposit 50%, and Global Max Discount Cap 20%"
+  caption="Charter Settings (`charter-settings` singleton) controls global pricing defaults, hold windows, frontend routing pages, Fleet Source Bridge, and notification/proposal branding."
+/>
+
+Every collection viewport in **Setup -> Charter** supports CSV, JSON, and ICS (`./export/?format=csv|json|ics`) exports via `CharterWorkspaceManager::exportCollection()` with CSV formula-injection escaping (`escapeCsvCell()`).
+
+<Aside type="tip" title="Command Palette Search">
+  `CharterCommandSearch` plugs into `React`'s global `Cmd+K` palette so authorized `charter-view` users can jump straight to any yacht (`Entry` or `Page`), booking code, or inquiry code.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Fleet, Dual-Source & Routing', href: '/charter/fleet-dual-source-and-routing/', description: 'Manage Entry or Page yachts, localized routing, and JSON imports.' },
+    { title: 'Seasonal Pricing & Rate Matrix', href: '/charter/pricing-and-rate-matrix/', description: 'Configure yearless rates and bulk price adjustments in Central Rates Manager.' },
+  ]}
+/>

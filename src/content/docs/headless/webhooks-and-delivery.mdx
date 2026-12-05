@@ -1,0 +1,53 @@
+---
+title: Webhooks & Queued Delivery
+description: Configure signed outbound webhooks in Setup -> Headless, register custom webhook events, understand SSRF pinned-IP transport, and process DeliverHeadlessWebhookQueue.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`Headless` notifies external frontends, static site builders, and partner backends whenever ProcessWire pages, `Entries`, or custom module events change.
+
+<Screenshot
+  lightSrc="/images/headless/headless-webhooks-light.png"
+  darkSrc="/images/headless/headless-webhooks-dark.png"
+  alt="Setup Headless Outbound Webhooks DataViewport displaying Charter Booking Sync targeting hooks.aegeanvoyages.example with pages.saved and entries.saved events and Published status"
+  caption="Outbound Webhooks manages whsec_-signed endpoints, subscribed event lists, custom headers, and last delivery HTTP status."
+/>
+
+## How `WebhookDispatcher` Delivers Events
+
+1. **Signing (`whsec_*`):** Every webhook entry in `headless-webhooks` is provisioned with a write-only `whsec_` signing secret used to compute an HMAC-SHA256 signature header on outbound JSON payloads.
+2. **SSRF & Pinned-IP Hardening:** `WebhookDispatcher::isValidHttpUrl()` and `buildHttpTransportOptions()` validate public HTTP/HTTPS targets, block private/loopback/metadata IPs, and pin the resolved IP on the HTTP transport to prevent DNS rebinding.
+3. **Header Sanitization:** `WebhookRepository::sanitizeCustomHeaders()` strips `RESERVED_WEBHOOK_HEADERS` and marks `custom_headers` sensitive so secrets never appear in API responses or CSV/JSON exports.
+4. **Queued vs. Synchronous Delivery (`DeliverHeadlessWebhookQueue`):**
+   - When `trk/processwire-console` queues are available (`shouldQueue()` returns `true`), `WebhookDispatcher::dispatch()` enqueues `ProcessWire\DeliverHeadlessWebhookQueue` (`webhook_id`, `event`, `timestamp`, `data`) so page saves never block on remote HTTP timeouts (default `2.0s`).
+   - Run `php vendor/bin/wire queue:work` (or inspect in **Setup -> Console -> Queues**) to process queued deliveries.
+
+## Registering & Dispatching Custom Webhook Events
+
+```php
+// 1. Register custom event names inside Headless::registerProviders
+$headless->registerWebhookEvents([
+	'charter.booking.confirmed' => 'Charter booking confirmed',
+	'charter.hold.expired' => 'Charter option hold expired',
+]);
+
+// 2. Dispatch from your module or hook
+$dispatched = $headless->webhookDispatcher()->dispatch('charter.booking.confirmed', [
+	'booking_code' => 'CH-2026-S003',
+	'yacht_ref' => 'MY-00001',
+]);
+```
+
+<Aside type="tip" title="Testing Webhooks Without Network Calls">
+  Pass a custom closure to `$headless->webhookDispatcher(function (string $url, array $payload, array $headers): int { ... })` or call `setTransport()` in Pest tests to capture payloads deterministically.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'PHP API, Hooks & CLI', href: '/headless/api-hooks-and-cli/', description: 'Review all 4 headless:* CLI commands, hooks, and troubleshooting.' },
+    { title: 'Upgrading & Uninstalling', href: '/headless/uninstalling/', description: 'Upgrade or cleanly uninstall Headless.' },
+  ]}
+/>

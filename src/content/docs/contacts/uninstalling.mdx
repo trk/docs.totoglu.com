@@ -1,0 +1,80 @@
+---
+title: Upgrading & Uninstalling
+description: Export directory backups, uninstall ProcessContacts and Contacts safely, and understand what ___uninstall() purges versus preserves.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Before uninstalling `Contacts`, export your contacts, organizations, and notes, and confirm no installed downstream module (such as `Campaign`, `Payments`, `Commerce`, `Charter`, or `Tour`) still requires `Contacts`.
+
+## Pre-Uninstall Checklist
+
+<Steps>
+  1. **Export contacts and organizations** to portable JSON or CSV files:
+
+     ```bash
+     php vendor/bin/wire contacts:export --type=contacts --format=json --output-file=contacts-backup.json --json
+     php vendor/bin/wire contacts:export --type=organizations --format=json --output-file=organizations-backup.json --json
+     php vendor/bin/wire contacts:export --type=notes --format=json --output-file=notes-backup.json --json
+     ```
+
+  2. **Remove custom hooks or field references** pointing to `Contacts::*`, `contact` / `organization` relation pickers, or `$contacts->resolveUserSubject()`.
+
+  3. **Uninstall `ProcessContacts` first, then `Contacts`**:
+
+     ```bash
+     php vendor/bin/wire module:uninstall ProcessContacts --json
+     php vendor/bin/wire module:uninstall Contacts --json
+     ```
+</Steps>
+
+## What `Contacts::___uninstall()` Removes vs. Preserves
+
+| Artifact | Action on Uninstall | Details |
+| --- | --- | --- |
+| **Directory Collections & Singleton** (`contacts-contacts`, `contacts-organizations`, `contacts-notes`, `contacts-roles`, `contacts-tags`, `contacts-settings`, `contacts-consent`) | **Purged** | Removed via `$entries->purgeTypes($ownedTypes, 'contacts')`; child channels/addresses/memberships owned by purged directory roots cascade-delete automatically. |
+| **Public Composable Fieldsets & Shared Block Schemas** (`contacts-profile`, `contacts-organization`, `contacts-memberships`, plus `contacts-channel`, `contacts-address`, `contacts-membership` records embedded on Pages/Users) | **Preserved** | Unregistered from the schema registry without deleting embedded Page/User profile records so uninstalling `Contacts` never wipes user template data. |
+| **Permissions** (`contacts-admin`, `contacts-manage`, `contacts-view`) | **Removed** | Deleted from ProcessWire permissions. |
+| **Admin Page (`Setup -> Contacts`)** | **Removed** | Removed when `ProcessContacts` uninstalls. |
+| **Deferred React Registrations & Pull-Discovery Caches** | **Cleared** | Cleared cleanly via `React::forgetDeferredRegistrations()` and `resetPullDiscoveryCache()`. |
+
+<Aside type="caution" title="Backup Before Uninstalling">
+  Uninstalling `Contacts` permanently deletes all standalone directory contacts, organizations, notes, consents, roles, and tags. Always run `contacts:export` first.
+</Aside>
+
+## Upgrading Contacts
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-contacts
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire contacts:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Contacts`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Contacts/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+<NextSteps
+  items={[
+    { title: 'Installation & Requirements', href: '/contacts/installation/', description: 'Review installation steps for a fresh site.' },
+    { title: 'PHP API, Hooks & CLI', href: '/contacts/api-hooks-and-cli/', description: 'Inspect all 7 contacts:* CLI commands.' },
+  ]}
+/>

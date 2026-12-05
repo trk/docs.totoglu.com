@@ -1,0 +1,55 @@
+---
+title: Charter for ProcessWire
+description: Complete yacht charter operations engine for ProcessWire 3 with dual-source Entry/Page fleet search, yearless seasonal pricing, Central Rates Manager, half-open availability locking, inquiry-to-booking pipelines, and HMAC shareable proposals.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Charter** (`trk/processwire-charter`) is the complete yacht charter operations and brokerage platform for ProcessWire 3 mounted at **Setup -> Charter**. Manage dual-source (`Entry` or `Page`) yacht fleets, yearless seasonal tariffs, half-open `[check_in, check_out)` availability locks, Kanban inquiry pipelines, calendar bookings with automatic option hold expiration, and HMAC-signed branded or unbranded guest proposals.
+
+<Screenshot
+  lightSrc="/images/charter/charter-overview-light.png"
+  darkSrc="/images/charter/charter-overview-dark.png"
+  alt="Setup Charter Overview workspace displaying Active Bookings, Expiring Holds, Open Inquiries, Fleet counters, Upcoming Embarkations table, and Quick Operations shortcuts"
+  caption="Setup -> Charter unifies upcoming embarkations, option hold monitoring, inquiry pipelines, and fleet pricing status in one workspace."
+/>
+
+## What You Can Build With Charter
+
+<CardGrid>
+  <Card title="Dual-Source Fleet & Routing" icon="rocket">
+    Run your yacht catalog from built-in `charter-yachts` Entries, attach composable `@fieldset:charter-*` fieldsets to existing ProcessWire `Page` templates (`charter:scaffold:page`), and resolve canonical localized URLs via `CharterRouter`.
+  </Card>
+  <Card title="Yearless Seasonal Pricing & Rates Matrix" icon="analytics">
+    Calculate exact `Money` minor-unit quotes (`Date Range > Monthly > Pro-Rata`), apply stackable/non-stackable discounts, VAT override chains, APA, and extras, and manage fleet-wide tariffs in **Central Rates Manager**.
+  </Card>
+  <Card title="Half-Open Availability & Option Holds" icon="clock">
+    Prevent double-bookings with `[check_in, check_out)` interval checks and multi-dialect `CharterWriteLock` advisory locks, while `ExpireCharterHoldsTask` (`*/15 * * * *`) automatically expires overdue option holds.
+  </Card>
+  <Card title="HMAC Proposals & 4 Sibling Integrations" icon="approve-check">
+    Share branded or unbranded printable proposals at `/_charter/proposal/{token}` with internal notes and owner details strictly redacted, plus native `Ai`, `Forms`, `Seo`, and `Media` integrations.
+  </Card>
+</CardGrid>
+
+## Requirements at a Glance
+
+| Requirement | Minimum Version | Notes |
+| --- | --- | --- |
+| PHP | `8.4+` | Uses backed enums, exact `Money` arithmetic, and `CharterWriteLock`. |
+| ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; installs `ProcessCharter` at **Setup -> Charter**. |
+| Required Modules | `Inertia`, `React`, `Entries`, `Contacts`, `Currency` | 26 `CharterBlueprints` schemas (zero custom SQL tables). |
+| CLI & Cron | `processwire-console` | 5 `charter:*` CLI commands + `ExpireCharterHoldsTask` (`*/15 * * * *`). |
+
+<Aside type="tip" title="Real-World Example Pack Included">
+  Every fleet search, multi-currency quote, booking conversion, HMAC proposal, and template route in this guide follows the **Aegean Voyages** (`aegeanvoyages.example`) charter operations examples in `site/modules/Charter/examples/real-world/`.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Charter?', href: '/charter/why-charter/', description: 'Compare Charter against generic booking plugins and spreadsheet brokerage workflows.' },
+    { title: 'Core Concepts', href: '/charter/core-concepts/', description: 'Understand dual-source fleets, yearless seasonal calendars, half-open intervals, and write locks.' },
+    { title: '5-Minute Quickstart', href: '/charter/quickstart/', description: 'Seed starter catalogs, search available yachts, and generate an HMAC proposal.' },
+  ]}
+/>

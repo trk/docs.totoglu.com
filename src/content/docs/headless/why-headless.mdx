@@ -1,0 +1,31 @@
+---
+title: Why Headless?
+description: Compare ProcessWire Headless against hand-written JSON URL hooks and external API gateways.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Building a few JSON endpoints with ProcessWire URL hooks is straightforward, but production frontend apps, mobile clients, and partner integrations quickly demand scoped API keys, refresh token rotation, HMAC replay protection, selector injection defense, OpenAPI/TypeScript contracts, rate limiting, and signed webhooks.
+
+## Headless Module vs. Ad-Hoc JSON URL Hooks
+
+| Capability | Manual URL Hooks | ProcessWire `Headless` Module |
+| --- | --- | --- |
+| Authentication & rotation | Custom bearer string checks; no refresh rotation | 5 built-in guards (`Public`, `ApiKey` `whk_*`, `BearerJwt` + `whr_*` reuse detection, `Hmac` nonce guard, `Session` + CSRF) |
+| Selector & access safety | Easy to leak system templates or unpublished pages | `PageAccessPolicy` + `SelectorGuard` + `PageCollectionPaginator` enforce `$page->viewable()` and block system templates |
+| Schema & DX | Hand-maintained docs and TypeScript interfaces | Live OpenAPI 3.1.0, JSON Schema Draft 2020-12, and `.d.ts` TypeScript generation (`/api/v1/schema/*`) |
+| `Entries` CRUD & revisions | Repetitive serialization per blueprint | Full `EntriesProvider` supporting filters, cursors, aggregates, batch upsert, working drafts, revisions/diff/restore, CSV/ICS |
+| Ecosystem extensibility | Copy-pasted routes per module | Lazy `headlessProviders` pull-discovery: `Blocks`, `Forms`, `Media`, `Navigation`, `Ai`, `Commerce`, and custom providers plug in automatically |
+| Webhooks & rate limits | Custom `curl` calls blocking requests | `RateLimiter` (`HlRateLimit` cache) + `WebhookDispatcher` with SSRF protection and `DeliverHeadlessWebhookQueue` |
+
+<Aside type="note" title="Zero Custom SQL Tables">
+  `Headless` persists settings, hashed API keys, refresh tokens, and webhooks exclusively in four hidden `Entries` blueprints (`headless`, `headless-keys`, `headless-tokens`, `headless-webhooks`), keeping your database schema clean.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/headless/core-concepts/', description: 'Trace the request kernel, auth guard chain, and provider/transformer architecture.' },
+    { title: 'Installation & Requirements', href: '/headless/installation/', description: 'Install trk/processwire-headless and verify endpoints with headless:routes.' },
+  ]}
+/>

@@ -1,0 +1,67 @@
+---
+title: Installation & Upgrades
+description: Install, configure, upgrade, and remove trk/processwire-boost via Composer in your ProcessWire development workspace.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`trk/processwire-boost` is a **Composer development package** (`"type": "library"`), not a ProcessWire Admin module. It registers its five `boost:*` commands onto `php vendor/bin/wire` automatically through `trk/processwire-console`.
+
+<Aside type="note" title="Optional Dev Dependency">
+  Install Boost with `--dev` so your production deployment stays lean while your local development team gets full schema awareness, skills, and MCP tooling.
+</Aside>
+
+## Install via Composer
+
+<Steps>
+1. Require the package as a development dependency from your ProcessWire project root:
+
+   ```bash
+   composer require --dev trk/processwire-boost
+   ```
+
+2. Run the interactive installer to pick your coding agents, guidelines, skills, and MCP server registration:
+
+   ```bash
+   php vendor/bin/wire boost:install
+   ```
+
+   For non-interactive CI or scripted setups, pass explicit flags:
+
+   ```bash
+   php vendor/bin/wire boost:install --guidelines --skills --mcp --modules --agents=ClaudeCode,Cursor,Antigravity --json
+   ```
+
+3. Validate all generated resources and module skill packages:
+
+   ```bash
+   php vendor/bin/wire boost:validate --json
+   ```
+</Steps>
+
+## Upgrading & Re-Syncing
+
+Whenever you install a new `trk/` module or update your ProcessWire templates/fields, refresh Boost's guidelines, skills, and `.agents/map.json`:
+
+```bash
+composer update trk/processwire-boost
+php vendor/bin/wire boost:update --json
+```
+
+## Removing
+
+Remove the Composer package cleanly without affecting your ProcessWire database or modules:
+
+```bash
+composer remove --dev trk/processwire-boost
+```
+
+Optionally delete `.agents/boost.json`, `.agents/map.json`, and generated agent config files if you no longer use AI coding assistants in the repository.
+
+<NextSteps
+  items={[
+    { title: '5-Minute Quickstart', href: '/processwire-boost/quickstart/', description: 'Generate your live schema map, validate skills, and test the MCP server.' },
+    { title: '15 Agents, Guidelines & Skills', href: '/processwire-boost/agents-guidelines-and-skills/', description: 'Review all 15 supported agents, 7 core guidelines, and 18 bundled skills.' },
+  ]}
+/>

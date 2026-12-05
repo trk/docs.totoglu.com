@@ -1,0 +1,36 @@
+---
+title: Why Account?
+description: Compare ProcessWire Account against custom login templates, ad-hoc user fields, and scattered notification scripts.
+---
+
+import { Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+ProcessWire ships a strong core `User` and `Session` layer designed primarily for CMS editors. Once a project needs customer-facing registration, passwordless login, Passkeys, TOTP MFA, device session revocation, multi-channel notifications, saved favorites, and GDPR export/erasure, building and maintaining those flows by hand introduces security risk and schema clutter.
+
+## Hand-Rolled Templates vs. Account
+
+| Capability | Custom PHP Templates | ProcessWire Account |
+| --- | --- | --- |
+| Authentication methods | Usually password-only forms with manual CSRF and throttle code | Password, Magic Link + 6-digit OTP, WebAuthn Passkeys, TOTP MFA, OAuth/OIDC, and sudo mode |
+| Device sessions | Single PHP session cookie with no device list or theft detection | Split `selector.validator` `account_remember` rotation, device labels, per-device revocation, and `account.session.theft_detected` audit events |
+| Member profile storage | Adds dozens of custom fields directly onto the core `user` template | Single-owner `profile_source`: built-in `account-profiles` collection by default (zero `user` template mutation), or opt-in `@fieldset:account-profile` |
+| Customer notifications | Scattered `wireMail()` calls with hardcoded HTML and no delivery logs | 4 channels (`email`, `sms`, `webhook`, `in_app`), 12 starter templates, condition rules, async queue, delivery logs, and in-app inbox |
+| Saved items & wishlists | Custom session arrays or page fields that lose guest state | Multi-list `account_saved_items` (`favorites`, `wishlist`, `compare`) with HMAC-signed `account_saved` guest cookie merged automatically on sign-in |
+| Privacy & compliance | Manual SQL dumps and ad-hoc user deletion scripts | Locked `account-consents` and `account-audit` ledgers, self-service JSON archive export, and coordinated erasure hooks |
+| Admin guardrails | Easy to accidentally allow `superuser` or `guest` login on public forms | `AccountGuard` blocks `superuser`/`guest`, rejects numeric ID lookups (`ctype_digit`), enforces `allowedRoles`, and sanitizes redirects |
+
+## Built for Progressive Adoption
+
+Account never forces an all-or-nothing frontend rewrite. You can start with Stage 1 virtual Inertia routes (`/auth/*` and `/account/*`) for a working member portal in minutes, switch to Stage 2 classic server-rendered PHP helpers (`$account->render()`) inside existing templates, or drive Stage 3 pure domain actions (`$account->handle(new AccountRequest(...))`) from your own controllers or `/api/v1/identity/*` headless clients.
+
+<Aside type="note" title="Zero Overhead When Idle">
+  Account registers with `'autoload' => false` and defers blueprint and workspace wiring until an Account route, admin screen, CLI command, or explicit API call runs. Public marketing pages pay zero boot cost.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Core Concepts', href: '/account/core-concepts/', description: 'Understand the 9 blueprints, 3 managed SQL tables, 3 integration stages, and single-owner profiles.' },
+    { title: 'Installation & Requirements', href: '/account/installation/', description: 'Install Account and verify the runtime with account:doctor.' },
+  ]}
+/>

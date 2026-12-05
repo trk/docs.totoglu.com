@@ -1,0 +1,85 @@
+---
+title: Upgrading & Uninstalling
+description: Safely upgrade Entries, export full backups before removal, and understand what uninstalling cleans up.
+---
+
+import { Aside, Steps, Tabs, TabItem } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+## Upgrading Entries
+
+Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading in production.
+
+<Tabs>
+  <TabItem label="Composer">
+    <Steps>
+    1. Update the package and refresh modules so ProcessWire runs `___upgrade()` automatically:
+
+       ```bash
+       composer update trk/processwire-entries
+       php vendor/bin/wire module:refresh
+       php vendor/bin/wire entries:doctor --json
+       ```
+    </Steps>
+  </TabItem>
+  <TabItem label="Admin">
+    <Steps>
+    1. Open **Setup -> Upgrades** (with `ProcessWireUpgrade`) or navigate to **Modules -> New** and use **Add Module from Directory** (`Entries`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive) to replace the module files.
+    2. Click **Modules -> Refresh** so ProcessWire detects the new version and executes `___upgrade()` automatically.
+    </Steps>
+  </TabItem>
+  <TabItem label="Manual">
+    <Steps>
+    1. Replace `site/modules/Entries/` with the new release directory.
+    2. Open **Modules -> Refresh** in the ProcessWire Admin (or run `php vendor/bin/wire module:refresh`) so `___upgrade()` executes cleanly.
+    </Steps>
+  </TabItem>
+</Tabs>
+## Uninstalling Entries
+
+<Aside type="caution" title="Uninstalling deletes stored entry data">
+  Uninstalling `Entries` drops its database tables (`entries_items`, `entries_index`, `entries_history`) and removes isolated entry media under `site/assets/files/entries/`. Export a backup first if you may need the data later.
+</Aside>
+
+<Steps>
+1. **Export a backup archive**
+
+   ```bash
+   php vendor/bin/wire entries:export backups/entries-final-backup.zip --format=zip --include-tables
+   ```
+
+2. **Remove `FieldtypeEntries` fields from templates**
+
+   Delete or reassign any ProcessWire fields that use `FieldtypeEntries` under **Setup -> Fields** before uninstalling the module.
+
+3. **Uninstall dependent modules first**
+
+   If other `trk/` modules that require `Entries` (such as `Blocks`, `Forms`, `Seo`, or `Campaign`) are installed, uninstall them first.
+
+4. **Uninstall `Entries`**
+
+   Open **Modules -> Entries -> Uninstall**, or run:
+
+   ```bash
+   php vendor/bin/wire module:uninstall --name=Entries --json
+   ```
+</Steps>
+
+### What stays untouched
+
+Uninstalling never deletes your YAML or PHP blueprint files inside `site/entries/`. Your schema definitions remain safely in Git if you reinstall later.
+
+<NextSteps
+  items={[
+    {
+      title: 'CLI Commands, Seeding & Troubleshooting',
+      description: 'Learn all export, import, reindex, and doctor commands.',
+      href: '/entries/cli-and-maintenance/',
+    },
+    {
+      title: 'The Admin Workspace',
+      description: 'Explore Setup -> Entries and built-in transfer tools.',
+      href: '/entries/admin-workspace/',
+    },
+  ]}
+/>

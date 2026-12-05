@@ -1,0 +1,261 @@
+---
+title: Creating Blueprints
+description: Organize site/entries/ folders, author schemas in YAML or PHP, and configure inheritance, uniqueness, exclusive toggles, views, locking, and schema exports.
+---
+
+import { Aside, FileTree, Tabs, TabItem } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Entries automatically discovers blueprint files inside `site/entries/`. Each subfolder maps to one blueprint kind, and the filename (without extension) becomes the blueprint machine handle.
+
+## Directory layout
+
+<FileTree>
+- site/
+  - entries/
+    - singles/
+      - website-settings.yaml
+      - WebsiteSettingsSingle.php
+    - collections/
+      - seasons.yaml
+      - SeasonsCollection.php
+      - SeasonItem.php
+    - blocks/
+      - itinerary_day.yaml
+      - ItineraryDayBlock.php
+    - fieldsets/
+      - seo.yaml
+    - tables/
+      - booking_holds.yaml
+    - options/
+      - countries.php
+    - seeds/
+      - ports.php
+</FileTree>
+
+<Screenshot
+  lightSrc="/images/entries/blueprints-schema-light.png"
+  darkSrc="/images/entries/blueprints-schema-dark.png"
+  alt="Entries Blocks schema cards showing registered block blueprints and field counts"
+  caption="Inspect registered blueprints and their field definitions under the Schema section in Setup -> Entries."
+/>
+
+## YAML vs. PHP blueprints
+
+Write blueprints in YAML for clean version-controlled schemas, or in PHP when you need closures (such as computed fields), dynamic labels, or shared PHP constants.
+
+<Tabs syncKey="blueprint-format">
+  <TabItem label="YAML (.yaml)">
+    ```yaml title="site/entries/collections/seasons.yaml"
+    title: Charter Seasons
+    kind: collection
+    icon: calendar
+    labelField: title
+    columns: [title, code, rate_multiplier, is_default]
+    filters: [is_peak]
+    sort: sort
+    unique: code
+    exclusive: is_default
+    publishable: true
+    revisions: 10
+    drafts: true
+    restrictOnDelete: true
+
+    fields:
+      title:
+        type: text
+        label: Season Name
+        required: true
+        index: true
+        columnWidth: 50
+      code:
+        type: text
+        label: Season Code
+        required: true
+        index: true
+        columnWidth: 25
+      is_default:
+        type: toggle
+        label: Default Season
+        columnWidth: 25
+      rate_multiplier:
+        type: float
+        label: Rate Multiplier
+        default: 1.0
+        index: true
+    ```
+  </TabItem>
+  <TabItem label="PHP (.php)">
+    ```php title="site/entries/collections/seasons.php"
+    <?php
+
+    declare(strict_types=1);
+
+    return [
+    	'title' => 'Charter Seasons',
+    	'kind' => 'collection',
+    	'icon' => 'calendar',
+    	'labelField' => 'title',
+    	'columns' => ['title', 'code', 'rate_multiplier', 'is_default'],
+    	'filters' => ['is_peak'],
+    	'sort' => 'sort',
+    	'unique' => 'code',
+    	'exclusive' => 'is_default',
+    	'publishable' => true,
+    	'revisions' => 10,
+    	'drafts' => true,
+    	'restrictOnDelete' => true,
+    	'fields' => [
+    		'title' => [
+    			'type' => 'text',
+    			'label' => 'Season Name',
+    			'required' => true,
+    			'index' => true,
+    			'columnWidth' => 50,
+    		],
+    		'code' => [
+    			'type' => 'text',
+    			'label' => 'Season Code',
+    			'required' => true,
+    			'index' => true,
+    			'columnWidth' => 25,
+    		],
+    		'is_default' => [
+    			'type' => 'toggle',
+    			'label' => 'Default Season',
+    			'columnWidth' => 25,
+    		],
+    		'rate_multiplier' => [
+    			'type' => 'float',
+    			'label' => 'Rate Multiplier',
+    			'default' => 1.0,
+    			'index' => true,
+    		],
+    	],
+    ];
+    ```
+  </TabItem>
+</Tabs>
+
+### Single blueprint example (YAML)
+
+For global settings or singleton configuration, set `kind: single` inside `site/entries/singles/`:
+
+```yaml title="site/entries/singles/general_settings.yaml"
+title: General Settings
+kind: single
+icon: adjustments-horizontal
+revisions: 5
+
+fields:
+  site_name:
+    type: text
+    label: Site Name
+    required: true
+    useLanguages: true
+    inheritLanguage: true
+    columnWidth: 50
+
+  support_email:
+    type: email
+    label: Support Email
+    columnWidth: 50
+
+  announcement_enabled:
+    type: toggle
+    label: Show Announcement Banner
+```
+
+## Complete blueprint options reference
+
+| Option | Type | What it controls |
+|---|---|---|
+| `title` | `string` | Human-readable label shown in the admin sidebar and headings |
+| `kind` | `string` | `single`, `collection`, `block`, or `fieldset` |
+| `icon` | `string` | Icon name displayed beside the blueprint in the workspace |
+| `labelField` | `string` | Field used as the primary display label in tables, pickers, and breadcrumbs |
+| `titleFormat` | `string` | Auto-generated label template combining fields (for example, `"{code} - {title}"`) |
+| `summaryFormat` | `string` | Compact summary shown on collapsed block headers |
+| `columns` | `string[]` | Default columns displayed in the collection table viewport |
+| `columnTruncate` | `array<string, int>` | Per-column character truncation limits (for example, `{ title: 42 }`) |
+| `filters` | `string[]` | Quick filter dropdowns shown above the collection table |
+| `views` | `array` | Named saved filter presets rendered as quick-filter tabs (`selector`, `label`, `icon`, `layout`, `sort`) |
+| `layout` | `string` | Default collection view (`table`, `cards`, `kanban`, or `calendar`; alias `viewMode`) |
+| `layouts` | `string[]` | Allowlisted collection views (`[table, cards, kanban, calendar]`) |
+| `kanbanField` | `string` | Single-option `select` or `radios` field used for Kanban lanes |
+| `calendarStartField` | `string` | Start date/datetime field for the Calendar viewport |
+| `calendarEndField` | `string` | Optional end date/datetime field for multi-day Calendar spans |
+| `sort` | `string` | Default sort order (`sort`, `-created`, `-published_date`) |
+| `sluggable` | `bool` | Set to `false` (or `useSlug: false`) when records identify only by UUID or custom keys |
+| `hierarchical` | `bool` | Enables two-level parent/child nesting inside a collection |
+| `unique` | `string \| array` | Enforces unique values on one field or a composite tuple (`[season, yacht_id]`) |
+| `exclusive` | `string \| array` | Ensures only one record (optionally scoped by another field) has a toggle enabled |
+| `publishable` | `bool` | Adds `publish_from` and `publish_until` scheduling fields |
+| `drafts` | `bool` | Enables or disables working drafts (`true` by default) |
+| `revisions` | `bool \| int` | Stores up to `N` point-in-time snapshots per record |
+| `locked` | `bool` | Tier 1 blueprint-level lock: prevents editing, trashing, or deleting all records of this blueprint |
+| `restrictOnDelete` | `bool` | Prevents deleting a record while other entries or pages reference it |
+| `permission` / `permissions` | `string \| array` | Blueprint-level or action-scoped RBAC permissions (`view`, `create`, `edit`, `delete`, `export`) |
+| `seed` | `array \| string` | Inline starter records or path to a PHP/YAML seed file (`seeds/ports.php`) |
+| `extends` | `string` | Inherits fields and settings from another base blueprint |
+| `hidden` | `bool` | Hides internal module blueprints from the generic **Setup -> Entries** list |
+
+## Blueprint inheritance (`extends`)
+
+Share common base fields across sibling collections with `extends`:
+
+```yaml title="site/entries/collections/press_releases.yaml"
+extends: journal_articles
+title: Press Releases
+fields:
+  embargo_date:
+    type: date
+    label: Embargo Date
+    index: true
+```
+
+## TypeScript and JSON Schema generation
+
+Generate TypeScript interfaces for your frontend directly from blueprints:
+
+```bash
+php vendor/bin/wire entries:types --typescript --output=resources/types/entries.d.ts
+```
+
+In PHP, export standard JSON Schema or permission-filtered editorial JSON Schema for headless APIs or form tooling:
+
+```php
+<?php
+
+declare(strict_types=1);
+
+namespace ProcessWire;
+
+$entries = wire()->entries;
+$bp = $entries->registry()->get('seasons');
+
+if ($bp !== null) {
+	$jsonSchema = $bp->toJsonSchema($entries->registry(), [], $entries->optionsResolver());
+	$editorialSchema = $bp->toEditorialJsonSchema($entries->registry(), [], wire()->user, $entries->optionsResolver());
+}
+```
+
+<Aside type="caution" title="Avoid reserved system keys">
+  Do not name custom fields `id`, `root_id`, `parent_id`, `type`, `kind`, `field_name`, `page_id`, `name`, `status`, `depth`, `sort`, `created`, `modified`, `created_users_id`, or `modified_users_id`. Use descriptive names such as `field_key` or `item_status` instead.
+</Aside>
+
+<NextSteps
+  items={[
+    {
+      title: 'Fields, Conditions & Validation',
+      description: 'See YAML and PHP examples for every field type, dynamic options, and validation rules.',
+      href: '/entries/fields-and-validation/',
+    },
+    {
+      title: 'Blocks & Reusable Fieldsets',
+      description: 'Compose repeatable nested blocks and reusable @fieldset mixins.',
+      href: '/entries/blocks-and-fieldsets/',
+    },
+  ]}
+/>

@@ -1,0 +1,47 @@
+---
+title: Introduction
+description: Centralized Digital Asset Management (DAM) for ProcessWire 3 with pluggable S3/R2/SFTP/FTP disks, private vaults, focus-point Crop Studio, usage tracking, and shareable galleries.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import Screenshot from '../../../components/Screenshot.astro';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**Media** (`trk/processwire-media`) brings centralized Digital Asset Management (DAM) to ProcessWire 3 (`$this->wire()->media`). Built on hidden `Entries` blueprints and Managed SQL Tables, it stores assets, folders, collections, crop variations, usage references, and share links with zero pollution to ProcessWire's `pages` table.
+
+<Screenshot
+  lightSrc="/images/media/media-library-grid-light.png"
+  darkSrc="/images/media/media-library-grid-dark.png"
+  alt="ProcessWire Media Library workspace showing Aegean Voyages folders, image asset cards, color label dots, Smart Views sidebar, and search toolbar"
+  caption="Setup > Media (ProcessMedia) provides a desktop-style file explorer with folders, smart views, color labels, Quick Look, and bulk triage."
+/>
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="Desktop File Explorer & Upload Studio" icon="laptop">
+    Browse physical folders and dynamic Smart Collections with `Space` Quick Look, right-click context menus, 7 color labels, browser-side image resizing, resumable chunked uploads, and built-in Unsplash, Pexels, and Pixabay search.
+  </Card>
+  <Card title="Focus-Point Crop Studio & Responsive HTML" icon="pencil">
+    Define named crop presets, lock manual frames in Crop Studio, queue on-demand delayed transforms, and output ratio-preserving `<picture>` elements with AVIF/WebP sources, art direction, LQIP, and LCP priority.
+  </Card>
+  <Card title="Pluggable Disks & Module Private Vaults" icon="setting">
+    Store public assets on local storage, AWS S3, Cloudflare R2, MinIO, SFTP, or FTP/FTPS via Flysystem v3, and isolate confidential module files inside fail-closed private vaults with single-use signed URLs.
+  </Card>
+  <Card title="Usage Tracking, Governance & Galleries" icon="approve-check">
+    Track every Page, Entry, and Tiptap reference before deletion, enforce approval workflows and embargo dates, keep file revision history, merge SHA-256 duplicates, and publish password-protected share galleries.
+  </Card>
+</CardGrid>
+
+<Aside type="note">
+  Installing `Media` automatically installs `ProcessMedia` (`Setup > Media`), `FieldtypeMedia`, and `InputfieldMedia`, provisions the five RBAC permissions (`media-admin`, `media-view`, `media-upload`, `media-delete`, `media-share`), and creates the `entries_tbl_media_*` Managed SQL Tables.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Why Media?', description: 'Compare page-scoped Pageimages with centralized Digital Asset Management.', href: '/media/why-media/' },
+    { title: 'Core Concepts & Architecture', description: 'Understand blueprints, Managed SQL Tables, and Public vs Private Vault isolation.', href: '/media/core-concepts/' },
+    { title: 'Installation & Requirements', description: 'Install trk/processwire-media and verify PHP image drivers.', href: '/media/installation/' },
+    { title: '5-Minute Quickstart', description: 'Upload assets, render responsive pictures, and query FieldtypeMedia fields.', href: '/media/quickstart/' },
+  ]}
+/>
