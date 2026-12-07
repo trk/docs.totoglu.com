@@ -22,7 +22,7 @@ Open **Setup -> SEO -> Template Rules** to view every eligible frontend template
 
 Click **Sync Templates** (or run `php vendor/bin/wire seo:setup --all-templates`) to create default rules for new templates and prune rules for removed templates. Each Template Rule has three tabs:
 
-1. **General & Templates (`tab_general`)**:
+1. **General (`tab_general`)**:
    - **`title` & `target_name`**: Human label and exact ProcessWire template name (for example, `page`, `article`, `yacht`).
    - **`title_template`** & **`description_template`**: Tokenized strings interpolated by `TokenInterpolator`. Supported tokens include `{title}`, `{headline}`, `{summary}`, `{site_name}`, `{sep}`, `{page.parent.title}`, or any scalar field name on the page.
    - **`image_field`**: Fallback image (or `Media`) field name on the page used for Open Graph, Schema.org, and `<image:image>` sitemap entries when `og_image` is blank.
@@ -56,6 +56,8 @@ Each page's embedded SEO field stores:
 - **Social**: `og_image` (1200x630 with focal point and `Media` library picker), `og_title`, `og_description`, `og_type`, and `twitter_card`.
 - **Schema & Sitemap**: `schema_type` (or Inherit), `sitemap_include` (`inherit`, `include`, `exclude`), `sitemap_priority`, and `schema_custom_json`.
 - **Advanced**: `extra_meta` key/value custom `<meta>` tags (overrides global tags with the same name) and read-only indexed `seo_score`.
+
+The **Live Search & Social Preview** panel is always visible in **Setup -> SEO -> Content SEO -> Page SEO Editor**. In classic ProcessWire Page Edit and `Entries` collection editors, the embedded preview panel is opt-in via **Setup -> SEO -> Settings** (`preview_in_page_edit` and `preview_in_entries`, both off by default; `Entries` singleton settings are always excluded).
 
 ## Discovering & Attaching Embedded SEO Fields in PHP
 

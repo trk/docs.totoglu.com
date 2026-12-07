@@ -37,7 +37,7 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 | Requirement | Minimum Version | Notes |
 | --- | --- | --- |
-| PHP | `8.4+` | `zip`, `sodium`, and `openssl` extensions required for archives and `KeyCodec` sealing. |
+| PHP | `8.4+` | `zip`, `openssl`, `curl`, `json`, `mbstring`, and `pdo` extensions required. |
 | ProcessWire | `3.0.271+` | Lazy `'autoload' => false` boot; zero overhead on unrelated site pages. |
 | Required Modules | `Inertia`, `React`, `Entries` | Uses `PackagesBlueprints` plus 4 managed SQL tables (`entries_tbl_packages_*`). |
 | Companion Module | `ProcessPackages` | Installed automatically at **Setup -> Packages**. |

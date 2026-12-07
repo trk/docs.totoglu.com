@@ -54,7 +54,7 @@ External modules hooking `Forms::*` declare `'formsHooks'` (`true | string | lis
 | `Forms::afterSubmit` | `(FormDefinition $form, ?EntryItem $submission, SubmissionResult $result): void` | After | Fires after a valid non-spam submission is stored. |
 | `Forms::enrichSubmissionValues` | `(FormDefinition $form, array $values, array $context = []): array` | After | Normalizes or enriches submitted field values right before persistence and notifications. |
 | `Forms::evaluateAiSpam` | `(FormDefinition $form, array $values, array $context = []): ?array` | After | Plugs custom or `Ai`-powered semantic spam classification into `SpamGuard`. |
-| `Forms::forwardWebhook` | `(string $event, array $payload): void` | After | Inspects or forwards outbound `forms.*` webhook payloads. |
+| `Forms::forwardWebhook` | `(string $event, array $payload): void` | After | Inspects or forwards outbound `form.submitted` webhook payloads. |
 | `Forms::processPaymentIntent` | `(FormDefinition $form, ?EntryItem $submission, array $values, array $context = []): ?array` | After | Handles `payment` field checkout links or subscriptions (`Payments`). |
 | `Forms::resolveMoneyObject` | `(float\|int\|string $amountMajor, string $currency): ?object` | After | Converts major-unit amounts into minor-unit `Money` value objects (`Currency`). |
 | `Forms::executeElementMapping` | `(FormDefinition $form, ?EntryItem $submission, array $values): array` | Before / After | Maps validated submission fields onto ProcessWire Pages or `Entries` items. |
@@ -73,8 +73,8 @@ declare(strict_types=1);
 namespace ProcessWire;
 
 use Totoglu\Entries\Entity\EntryItem;
-use Totoglu\Forms\Model\FormDefinition;
-use Totoglu\Forms\Submission\SubmissionResult;
+use Totoglu\Forms\Domain\FormDefinition;
+use Totoglu\Forms\Domain\SubmissionResult;
 
 // 1. Normalize values before persistence (uppercase charter reference codes)
 $wire->addHookAfter('Forms::enrichSubmissionValues', function (HookEvent $event): void {
@@ -108,7 +108,7 @@ $wire->addHookAfter('Forms::evaluateAiSpam', function (HookEvent $event): void {
 	$values = (array) $event->arguments(1);
 	$message = strtolower((string) ($values['message'] ?? ''));
 	if (str_contains($message, 'buy cheap backlinks')) {
-		$event->return = ['isSpam' => true, 'score' => 0.99, 'reason' => 'Blocked keyword pattern'];
+		$event->return = ['is_spam' => true, 'score' => 0.99, 'reason' => 'Blocked keyword pattern'];
 	}
 });
 ```
@@ -139,12 +139,15 @@ php vendor/bin/wire queue:work --tries=3 --sleep=3
 
 ```json
 {
-  "event": "forms.submission.created",
-  "timestamp": "2026-06-15T12:15:00Z",
-  "data": {
-    "form": "charter-inquiry",
-    "submission_id": "0196f8d2-3c1a-7b40-9e12-8a4c5d6e7f01",
-    "values": {
+  "event": "form.submitted",
+  "form": {
+    "slug": "charter-inquiry",
+    "title": "Charter Inquiry"
+  },
+  "submission": {
+    "id": "0196f8d2-3c1a-7b40-9e12-8a4c5d6e7f01",
+    "submitted_at": "2026-06-15T12:15:00+00:00",
+    "data": {
       "email": "claire@riviera-brokerage.example",
       "yacht_class": "gulet"
     }

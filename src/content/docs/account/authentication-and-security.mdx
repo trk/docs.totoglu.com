@@ -34,6 +34,16 @@ When a member chooses "Remember this device", Account issues an HTTP-only `accou
 2. Each automatic re-authentication rotates the validator atomically.
 3. If an attacker replays a previously rotated validator for an existing selector, Account revokes all active sessions for that member and writes a locked `account.session.theft_detected` event to `account-audit`.
 
+### Auto-Restoring Sessions Outside `/auth` and `/account`
+
+Because `Account` boots lazily (`'autoload' => false`), remember-me cookies are restored automatically on `/auth/*` and `/account/*` routes with zero boot overhead for normal visitors. To restore remembered sessions automatically on all frontend pages while keeping zero boot cost for guests without a cookie, add this guard to `site/ready.php`:
+
+```php
+if ($user->isGuest() && (string) $input->cookie('account_remember') !== '') {
+    $modules->get('Account')?->restoreRememberedSession();
+}
+```
+
 <Screenshot
   lightSrc="/images/account/account-sessions-light.png"
   darkSrc="/images/account/account-sessions-dark.png"

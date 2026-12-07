@@ -1,6 +1,6 @@
 ---
 title: "PHP API, Hooks & CLI"
-description: Complete reference for Packages Storefront and Licensing PHP methods, all 15 ProcessWire hooks, all 5 Wire CLI commands, and troubleshooting.
+description: Complete reference for Packages Storefront and Licensing PHP methods, all 16 ProcessWire hooks, all 5 Wire CLI commands, and troubleshooting.
 ---
 
 import NextSteps from '../../../components/NextSteps.astro';
@@ -25,7 +25,7 @@ $packages->bundlesForDocsPage($page);
 
 // License provisioning, ledger & portal resolvers
 $packages->grantLicense($options);
-$packages->renewLicense($licenseId, $days);
+$packages->renewLicense($licenseId, null, null, $days);
 $packages->upgradeLicense($licenseId, $newTierKey);
 $packages->recordBillingRecord($payload);
 $packages->registerPortalAuthResolver($authClosure);
@@ -42,7 +42,7 @@ $packages->registerPortalInvoicePdfResolver($invoicePdfClosure);
 | `Packages::upgradeLicense` | `(string $idOrExternalRef, string $newTierIdOrKey, ?int $updatesUntil = null, ?int $expiresAt = null): EntryItem` | Before / After | Upgrades a license to a higher tier (for example `pro` -> `agency`). |
 | `Packages::suspendLicense` | `(string $idOrExternalRef, string $reason = ''): EntryItem` | Before / After | Temporarily suspends a license (for example on past-due billing). |
 | `Packages::revokeLicense` | `(string $idOrExternalRef, string $reason = ''): EntryItem` | Before / After | Permanently revokes a license (for example after a refund or chargeback). |
-| `Packages::recordBillingRecord` | `(array $payload): EntryItem` | Before / After | Writes an immutable billing ledger row for orders, renewals, or refunds. |
+| `Packages::recordBillingRecord` | `(array $payload): EntryItem` | Before / After | Upserts a transaction or subscription billing ledger row by `external_ref`. |
 | `Packages::syncPackage` | `(EntryItem $package, bool $force = false): array` | Before / After | Synchronizes release tags and archives from a configured GitHub repository. |
 | `Packages::publishArchive` | `(EntryItem $package, string $sourceZipPath, string $versionTag, string $changelogMarkdown = '', bool $isPrerelease = false, string $origin = 'ci_push', string $sourceRef = ''): array` | Before / After | Publishes a local ZIP archive as a versioned release with SHA-1 and SHA-256 checksums. |
 | `Packages::renderPortal` | `(string $screen = 'dashboard', array $props = [], ?array $flash = null): string` | Before / After | Renders classic server-rendered `/portal/*` HTML screens. |
@@ -97,7 +97,7 @@ Run all commands via `php vendor/bin/wire <command>`:
 | `packages:sync` | `[<slug>]`, `--all`, `--force`, `--json` | Synchronizes release tags and archives from configured GitHub repositories. |
 | `packages:publish` | `<slug>`, `<version>`, `<zip-path>`, `--changelog`, `--prerelease`, `--json` | Publishes a local ZIP archive directly as a versioned release with SHA-1 and SHA-256 checksums. |
 | `packages:license:issue` | `<email>`, `--package`, `--tier`, `--bundle`, `--model`, `--days`, `--domains`, `--quantity=1`, `--json` | Issues one or more customer licenses for a package or bundle and prints plaintext keys once. |
-| `packages:prune-logs` | `--days=90`, `--dry-run`, `-f`/`--force`, `--json` | Prunes aged rows from `packages_downloads` and `packages_rate_limits`. |
+| `packages:prune-logs` | `--days=90`, `--dry-run`, `-f`/`--force`, `--json` | Prunes aged rows from `packages_downloads`. |
 | `packages:doctor` | `--fix`, `--json` | Audits blueprints, 4 managed SQL tables, archive storage permissions, and route health (optionally repairing with `--fix`). |
 
 ## Webhook Payload, Frontend Portal Styling, Testing, Demo Mode & Localization
@@ -107,11 +107,14 @@ Run all commands via `php vendor/bin/wire <command>`:
 ```json
 {
   "event": "packages.license.granted",
-  "timestamp": "2026-06-15T13:00:00Z",
+  "timestamp": 1781528400,
   "data": {
-    "package": "booking-kit",
-    "tier": "pro",
-    "owner_email": "claire@riviera-brokerage.example"
+    "licenseId": "0196e5a8-0000-7000-8000-000000000001",
+    "hint": "PKG-****-ABCD",
+    "ownerEmail": "claire@riviera-brokerage.example",
+    "packageId": "0196e5a7-0000-7000-8000-000000000001",
+    "bundleId": "",
+    "tierKey": "pro"
   }
 }
 ```
@@ -130,15 +133,15 @@ Run all commands via `php vendor/bin/wire <command>`:
 
 ### `POST /packages/api/verify` Rejects Requests With `domain_required`
 
-- Strict domain enforcement (`strict`) is enabled in **Registry Settings**. Include a valid `domain` field in the JSON payload. Local/staging hosts (`localhost`, `*.test`, `*.ddev.site`, `staging.*`) are accepted without consuming production site slots.
+- Strict domain enforcement (`strict`) is enabled on the target package (`packages-items`). Include a valid `domain` field in the JSON payload. Local/staging hosts (`localhost`, `*.test`, `*.ddev.site`, `staging.*`) are accepted without consuming production site slots.
 
 ### Direct Requests to `/site/assets/packages/*.zip` Succeed Without Auth
 
 - Add the Nginx `location ^~ /site/assets/packages/ { return 403; }` block and run `php vendor/bin/wire packages:doctor --fix --json` to verify storage protection.
 
-### GitHub Release Webhook Returns `403`
+### GitHub Release Webhook Returns `401`
 
-- Confirm the shared secret in GitHub matches the secret stored in **Setup -> Packages -> Registry Settings** and that GitHub sends `application/json` with the `X-Hub-Signature-256` header.
+- Confirm the shared secret in GitHub matches the secret stored in **Setup -> Packages -> Registry Settings** and that GitHub sends `application/json` with the `X-Hub-Signature-256` header. (If the endpoint returns `403`, check whether `$config->demo = true` is enabled.)
 
 <NextSteps
   items={[

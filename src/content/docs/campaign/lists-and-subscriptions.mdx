@@ -7,9 +7,9 @@ import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-`Campaign` separates contact identity (`Contacts` module) from mailing-list consent (`campaign_subscriptions` SQL table). A single contact can subscribe to multiple mailing lists independently, with per-list Double Opt-In timestamps, IP/user-agent proof, and unsubscribe state.
+`Campaign` separates contact identity (`Contacts` module) from mailing-list consent (`campaign_subscriptions` SQL table). A single contact can subscribe to multiple mailing lists independently, with per-list Double Opt-In timestamps (`subscribed_at`, `confirmed_at`, `unsubscribed_at`), opt-in source (`source`, `source_ref`), and unsubscribe state (while blind-hashed IP and User-Agent telemetry are recorded on `campaign_events`).
 
-## Mailing Lists (`campaign-mailing-list`)
+## Mailing Lists (`campaign-lists`)
 
 Open **Setup > Campaigns > Mailing Lists** to create and configure lists.
 
@@ -22,10 +22,10 @@ Open **Setup > Campaigns > Mailing Lists** to create and configure lists.
 
 Key fields on each Mailing List entry:
 
-- **`title` & `handle`**: Human-readable name and stable machine handle (for example, `aegean-voyages`).
+- **`title` & `list_handle`**: Human-readable name and stable machine handle (for example, `aegean-voyages`).
 - **`double_opt_in`**: When enabled, new public subscriptions start in `pending` state and receive a confirmation email containing a signed `/_campaign/confirm/{token}` link.
 - **`is_public`**: Controls whether the list appears on the subscriber self-service preference center (`/_campaign/preferences/{token}`).
-- **`sync_user_roles`**: Optional ProcessWire role names (such as `vip-member` or `crew-partner`). Running role sync subscribes matching active ProcessWire users automatically and unsubscribes users who lose the role.
+- **`sync_roles`**: Optional ProcessWire role names (such as `vip-member` or `crew-partner`). Running role sync subscribes matching active ProcessWire users automatically.
 - **`confirm_redirect_url` & `unsubscribe_redirect_url`**: Optional landing URLs after confirmation or unsubscribe actions.
 
 ## Subscribers Workspace
@@ -51,7 +51,7 @@ Navigate to **Setup > Campaigns > Subscribers** to inspect active, pending, unsu
 
 ## Double Opt-In, RFC 8058 One-Click Unsubscribe & Preference Center
 
-`Campaign` serves complete public compliance endpoints under your configured `public_route_prefix` (default `/_campaign`):
+`Campaign` serves complete public compliance endpoints under your configured `route_prefix` (default `/_campaign`):
 
 - **Double Opt-In (`GET|POST /_campaign/confirm/{token}`)**: Validates the HMAC-signed token, transitions the subscription from `pending` to `subscribed`, records `confirmed_at`, and fires `Campaign::afterSubscribe` (which also triggers `list_subscribed` automated sendouts).
 - **One-Click Unsubscribe (`GET|POST /_campaign/unsubscribe/{token}`)**: Every outgoing email includes RFC 8058 headers (`List-Unsubscribe` and `List-Unsubscribe-Post: List-Unsubscribe=One-Click`). Mail clients sending an automated `POST` immediately unsubscribe the recipient without requiring a confirmation click; browser `GET` visits render a clean confirmation view.
@@ -67,12 +67,12 @@ declare(strict_types=1);
 
 namespace ProcessWire;
 
-$campaign = \Totoglu\Campaign\Campaign::requireInstance($wire);
+$campaign = \ProcessWire\Campaign::requireInstance($wire);
 
 echo $campaign->renderSubscribeForm('aegean-voyages', [
-	'show_name' => true,
-	'button_label' => __('Join Aegean Voyages Dispatch', __FILE__),
-	'redirect' => $page->url . '?subscribed=1',
+	'showNames' => true,
+	'submitLabel' => __('Join Aegean Voyages Dispatch', __FILE__),
+	'redirectUrl' => $page->url . '?subscribed=1',
 ]);
 ```
 
@@ -86,29 +86,31 @@ declare(strict_types=1);
 
 namespace ProcessWire;
 
-$campaign = \Totoglu\Campaign\Campaign::requireInstance($wire);
+$campaign = \ProcessWire\Campaign::requireInstance($wire);
 
 // Subscribe with Double Opt-In (default respects list setting)
-$result = $campaign->subscribe('elena@nordicmail.example', 'aegean-voyages', [
+$result = $campaign->subscribe('aegean-voyages', [
+	'primary_email' => 'elena@nordicmail.example',
 	'first_name' => 'Elena',
 	'last_name' => 'Lindholm',
+], [
 	'source' => 'booking_checkout',
-	'confirm' => false, // set true to confirm immediately
+	'skipDoubleOptIn' => false, // set true to confirm immediately
 ]);
 
 // Confirm via token
-$campaign->confirmDoubleOptIn($token);
+$campaign->subscriptions()->confirmDoubleOptIn($token);
 
-// Unsubscribe from a specific list (or pass null for all lists)
-$campaign->unsubscribe('elena@nordicmail.example', 'aegean-voyages', 'user_request');
+// Unsubscribe from a specific list (or pass $allLists = true for all lists)
+$campaign->unsubscribe('elena@nordicmail.example', 'aegean-voyages', false, 'user_request');
 ```
 
 ## CSV Import & Export
 
 You can import and export subscribers from **Setup > Campaigns > Subscribers** or from the CLI:
 
-- **CSV Import (`TransferService` / `campaign:import`)**: Accepts UTF-8 CSV files with `email` (required) plus optional `first_name`, `last_name`, `company_name`, `country_code`, `preferred_language`, and `tags` columns. Invalid emails and globally suppressed addresses are skipped and reported in the summary.
-- **CSV Export (`TransferService::writeSubscribersCsv()` / `campaign:export`)**: Streams formula-injection-safe CSV output filtered by mailing list and subscription status (`all`, `subscribed`, `pending`, `unsubscribed`, `bounced`, `complained`).
+- **CSV Import (`SubscriberTransferService` / `campaign:import`)**: Accepts UTF-8 CSV files with `email` (required) plus optional `first_name`, `last_name`, `company_name`, `country_code`, and `preferred_language` columns. Invalid emails and globally suppressed addresses are skipped and reported in the summary.
+- **CSV Export (`SubscriberTransferService::writeSubscribersCsv()` / `campaign:export`)**: Streams formula-injection-safe CSV output filtered by mailing list and subscription status (`all`, `subscribed`, `pending`, `unsubscribed`, `bounced`, `complained`).
 
 ```bash
 # Dry-run an import first
@@ -120,13 +122,13 @@ php vendor/bin/wire campaign:export --list=aegean-voyages --status=subscribed --
 
 ## ProcessWire User Role Synchronization
 
-When a mailing list specifies one or more `sync_user_roles`, click **Sync Roles** in the workspace or run `campaign:sync-roles`:
+When a mailing list specifies one or more `sync_roles`, click **Sync Roles** in the workspace or run `campaign:sync-roles`:
 
 ```bash
 php vendor/bin/wire campaign:sync-roles --list=aegean-voyages --json
 ```
 
-For large user bases, `ProcessCampaign` dispatches `SyncUserRolesQueue` in the background so admin requests return immediately.
+The admin **Sync Roles** action (`ProcessCampaign::executeSyncRoles`) runs synchronously and returns immediate counts, while `Account` user/role lifecycle events enqueue debounced background sync via `SyncUserRolesQueue`.
 
 <Aside type="note" title="Suppression Protection During Role Sync">
   Role synchronization never overrides a global suppression entry or re-subscribes a user who previously unsubscribed or complained.

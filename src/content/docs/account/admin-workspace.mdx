@@ -1,6 +1,6 @@
 ---
 title: The Admin Workspace
-description: Tour every section of Setup -> Account, including Overview, Members, Sessions, Notification Templates, Delivery Log, Audit Log, and Settings.
+description: Tour every section of Setup -> Account, including Overview, Members, Sessions, Templates, Delivery Log, Audit Log, and Settings.
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
@@ -39,15 +39,15 @@ The **Sessions** view surfaces persistent remember-me device tokens with device 
   caption="Sessions lets operators inspect active remember-me devices and revoke compromised sessions immediately."
 />
 
-## Notification Templates & Delivery Log
+## Templates & Delivery Log
 
-**Notification Templates** manages all 12 built-in starter templates plus custom templates across `email`, `sms`, `webhook`, and `in_app` channels.
+**Templates** manages all 12 built-in starter templates plus custom templates across `email`, `sms`, `webhook`, and `in_app` channels.
 
 <Screenshot
   lightSrc="/images/account/account-templates-light.png"
   darkSrc="/images/account/account-templates-dark.png"
   alt="Account Notification Templates list showing all 12 built-in templates including security-otp-alert, account-activity, payment-receipt, and order-confirmation"
-  caption="Enable, disable, reorder, and edit localized templates directly inside Setup -> Account -> Notification Templates."
+  caption="Enable, disable, reorder, and edit localized templates directly inside Setup -> Account -> Templates."
 />
 
 **Delivery Log** queries the managed `entries_tbl_account_deliveries` table (`account:deliveries` provider) with search by template, recipient, subject, or batch ID, plus on-demand retention pruning (`prune-deliveries`).

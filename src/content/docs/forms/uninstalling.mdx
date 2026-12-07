@@ -36,7 +36,7 @@ Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading
 </Tabs>
 ## Uninstalling Forms
 
-Uninstalling **Forms** from **Modules** (or via `php vendor/bin/wire module:uninstall Forms`) runs `___uninstall()`, which performs a complete teardown:
+Uninstalling **Forms** from **Modules** (or via `php vendor/bin/wire module:uninstall --name=Forms`) runs `___uninstall()`, which performs a complete teardown:
 
 - Discovers and purges all internal `FormsBlueprints` types and all compiled `forms-sub-{slug}` submission blueprints and items.
 - Drops all 3 managed SQL tables owned by `FormsTables::OWNER` (`forms_nonces`, `forms_rate_limits`, `forms_ab_counters`).

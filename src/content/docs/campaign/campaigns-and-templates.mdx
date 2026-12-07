@@ -9,9 +9,9 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 Every email in `Campaign` pairs a **Campaign Type** (which controls the authoring mode, layout chrome, CSS inlining, and auto-plaintext rules) with a **Campaign** entry (which holds the subject, preheader, body content, sender overrides, UTM parameters, and attachments).
 
-## Campaign Types (`campaign-type`)
+## Types (`campaign-types`)
 
-Open **Setup > Campaigns > Campaign Types** (requires `campaign-admin`) to define reusable email blueprints such as `newsletter`, `welcome`, and `announcement`.
+Open **Setup > Campaigns > Types** (requires `campaign-admin`) to define reusable email blueprints such as `newsletter`, `welcome`, and `announcement`.
 
 <Screenshot
   lightSrc="/images/campaign/campaign-types-light.png"
@@ -22,23 +22,23 @@ Open **Setup > Campaigns > Campaign Types** (requires `campaign-admin`) to defin
 
 Each Campaign Type configures:
 
-- **`title` & `handle`**: Human label and machine handle (for example, `newsletter`).
+- **`title` & `type_handle`**: Human label and machine handle (for example, `newsletter`).
 - **`authoring_mode`**: One of the four supported rendering pipelines (`rich_text`, `php_template`, `blocks`, `raw_html`).
-- **`php_template_file`**: Confined filename inside `site/templates/campaigns/` when `authoring_mode` is `php_template` (path traversal such as `../` is strictly rejected).
+- **`html_template` & `plain_template`**: Confined filenames inside `site/templates/campaigns/` when `authoring_mode` is `php_template` (path traversal such as `../` is strictly rejected).
 - **`inline_css`**: Runs `EmailCssInliner` over `<style>` blocks to produce email-client-safe inline `style=""` attributes.
 - **`auto_plaintext`**: Automatically derives a clean plain-text MIME part via `HtmlToPlainText` whenever a campaign leaves its manual plaintext field empty.
-- **`default_layout_wrapper`**: Optional brand HTML wrapper with `{{content}}`, `{{brand_name}}`, `{{brand_accent}}`, `{{unsubscribe_url}}`, and `{{preferences_url}}`.
+- **`wrap_brand_layout`**: Toggle controlling whether the rendered HTML body is wrapped inside the brand email layout (logo, accent color, footer, and action links).
 
 ## The 4 Authoring Modes
 
 | Mode | Best For | How `CampaignRenderer` Renders It |
 | --- | --- | --- |
 | **`rich_text`** | Editorial newsletters, announcements, welcome emails | Wraps the rich-text HTML body in the brand layout (logo, accent color, footer) and runs CSS inlining. |
-| **`php_template`** | Bespoke transactional or seasonal designs | Executes `site/templates/campaigns/<file>.php` in an isolated scope with `$campaign`, `$contact`, `$sendout`, and `$urls` variables. |
+| **`php_template`** | Bespoke transactional or seasonal designs | Executes `site/templates/campaigns/<file>.php` in an isolated scope with `$campaign`, `$contact`, `$sendout`, `$list`, and `$vars` variables. |
 | **`blocks`** | Modular drag-and-drop layouts | Renders a `Blocks` field via the optional `Blocks` integration (`Campaign::renderBlocksContent` hook). |
 | **`raw_html`** | Hand-coded responsive HTML tables | Sends your exact HTML document verbatim while still resolving merge variables, link wrapping, and optional CSS inlining. |
 
-## Authoring Campaigns (`campaign`)
+## Authoring Campaigns (`campaign-campaigns`)
 
 Navigate to **Setup > Campaigns > Campaigns** to list, filter, search, duplicate, and edit campaigns.
 
@@ -62,7 +62,7 @@ Opening a campaign reveals a five-tab editor (**Content**, **HTML, Plaintext & B
 
 `CampaignRenderer` evaluates merge tokens in the subject line, preheader, HTML body, and plain-text body for every recipient:
 
-- **Contact & Custom Fields**: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`, `{{contact.email}}`, `{{contact.company_name}}`, `{{contact.domain_meta.tier}}`.
+- **Contact & Custom Fields**: `{{contact.first_name}}`, `{{contact.last_name}}`, `{{contact.full_name}}`, `{{contact.email}}`, `{{contact.company}}`, `{{contact.meta.tier}}`.
 - **Fallback Filter**: `{{contact.first_name | default('Guest')}}` renders `Guest` when the contact has no first name.
 - **Conditionals**:
 
@@ -77,7 +77,7 @@ Opening a campaign reveals a five-tab editor (**Content**, **HTML, Plaintext & B
 - **System Link Shortcodes**:
   - `[unsubscribe]` or `{{unsubscribe_url}}`: Signed one-click unsubscribe URL (RFC 8058).
   - `[preferences]` or `{{preferences_url}}`: Signed subscriber preference center URL.
-  - `[view_in_browser]` or `{{view_in_browser_url}}`: Sandboxed web archive URL (`/_campaign/view/{token}`).
+  - `[browser_view]` or `{{browser_url}}`: Sandboxed web archive URL (`/_campaign/view/{token}`).
 
 ## Rendering Pipeline, CSS Inlining & Relative Images
 
@@ -85,9 +85,9 @@ Before handing a message to `WireMail`, `CampaignRenderer` executes a determinis
 
 1. **Content assembly**: Resolves `rich_text`, `php_template`, `blocks`, or `raw_html`.
 2. **Merge interpolation**: Evaluates `{{variable}}`, `{{#if}}`, and link shortcodes.
-3. **Relative image absolutization**: Rewrites root-relative `<img src="/site/assets/...">` URLs to full `https://` URLs using `site_base_url` (or `$config->httpHost`) so external email clients load images reliably.
+3. **Relative image absolutization**: Rewrites root-relative `<img src="/site/assets/...">` URLs to full `https://` URLs using `CampaignUrlSupport::resolveBaseOrigin()` (`$config->httpHost`) so external email clients load images reliably.
 4. **CSS inlining**: Applies `EmailCssInliner` when enabled on the Campaign Type.
-5. **UTM enrichment & click tracking**: Appends configured `utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, and `utm_term` parameters, then rewrites `http(s)` links through `/_campaign/c/{token}` when click tracking is enabled.
+5. **UTM enrichment & click tracking**: Appends configured `utm_source`, `utm_medium`, `utm_campaign`, and `utm_content` parameters, then rewrites `http(s)` links through `/_campaign/c/{token}` when click tracking is enabled.
 6. **Open pixel & plaintext**: Injects the `1x1` GIF open pixel (`/_campaign/o/{token}.gif`) if open tracking is enabled and generates the plain-text part via `HtmlToPlainText`.
 7. **Hooks**: Fires `Campaign::afterRender` and `Campaign::beforeSend`, allowing developers to inspect or modify the `RenderedEmail` value object.
 
@@ -102,13 +102,13 @@ declare(strict_types=1);
 namespace ProcessWire;
 
 /**
- * @var \Totoglu\Entries\Entity\EntryItem $campaign
- * @var \Totoglu\Entries\Entity\EntryItem $contact
- * @var array<string, string> $urls
+ * @var \Totoglu\Campaign\Entity\CampaignEntry $campaign
+ * @var ?\Totoglu\Contacts\Entity\ContactEntry $contact
+ * @var array<string, mixed> $vars
  */
-$firstName = $sanitizer->entities((string) ($contact->get('first_name') ?: 'Guest'));
-$subject = $sanitizer->entities((string) $campaign->get('subject'));
-$unsubscribeUrl = $sanitizer->entities($urls['unsubscribe'] ?? '');
+$firstName = htmlspecialchars((string) ($contact?->firstName() ?: 'Guest'), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$subject = htmlspecialchars((string) $campaign->subjectForLocale(), ENT_QUOTES | ENT_HTML5, 'UTF-8');
+$unsubscribeUrl = htmlspecialchars((string) ($vars['unsubscribe_url'] ?? ''), ENT_QUOTES | ENT_HTML5, 'UTF-8');
 ?>
 <!doctype html>
 <html lang="en">
@@ -133,9 +133,9 @@ $unsubscribeUrl = $sanitizer->entities($urls['unsubscribe'] ?? '');
 
 ## File Attachments, Live Preview & Test Sends
 
-- **Attachments**: Upload PDF itineraries, brochures, or ICS calendar files on the **Attachments** tab. `CampaignDispatcher` attaches them to the outgoing `WireMail` message.
+- **Attachments**: Upload PDF itineraries, brochures, or ICS calendar files on the **Attachments** tab. `SendoutDispatcher` attaches them to the outgoing `WireMail` message.
 - **Live Preview**: Click **Preview** in the editor toolbar (or **Preview** on the Overview card) to inspect rendered HTML and plain-text output across desktop and mobile widths without sending email.
-- **Test Sends**: Click **Send Test** in the editor or call `$campaign->sendTest($campaignEntry, ['qa@aegean-voyages.example'])` in PHP to verify inbox rendering across mail clients before launching a sendout.
+- **Test Sends**: Click **Send Test** in the editor or call `$campaign->sendTest($campaignEntry->id, 'qa@aegean-voyages.example')` in PHP to verify inbox rendering across mail clients before launching a sendout.
 
 <Aside type="tip" title="Always Test-Send Before Scheduling">
   Test sends bypass suppression lists and subscriber statuses for the explicit test recipient, do not create `campaign_sendout_recipients` analytics rows, and confirm that your `WireMail` transport, DKIM/SPF headers, and absolutized image URLs work end to end.

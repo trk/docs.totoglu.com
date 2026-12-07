@@ -7,7 +7,7 @@ import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-`ProcessSeo` mounts a dedicated React workspace at **Setup -> SEO** (requiring `seo-admin`), organizing seven views into four sidebar groups so technical and editorial tasks stay clearly separated.
+`ProcessSeo` mounts a dedicated React workspace at **Setup -> SEO** (requiring `seo-admin`), organizing seven views into three sidebar groups so technical and editorial tasks stay clearly separated.
 
 <Screenshot
   lightSrc="/images/seo/seo-overview-light.png"
@@ -20,13 +20,13 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 | Group | Section | Route | Backing Data |
 | --- | --- | --- | --- |
-| **Workspace** | **Overview** | `Setup -> SEO` (`./`) | Aggregated health summary, lowest-scoring pages, and crawler manifest status pills (`/sitemap.xml`, `/robots.txt`, `/humans.txt`, `/llms.txt`, `/.well-known/security.txt`, `/ads.txt`). |
+| **Content & Rules** | **Overview** | `Setup -> SEO` (`./`) | Aggregated health summary, lowest-scoring pages, and crawler manifest status pills (`/sitemap.xml`, `/robots.txt`, `/humans.txt`, `/llms.txt`, `/.well-known/security.txt`, `/ads.txt`). |
 | **Content & Rules** | **Content SEO** | `./content/` | `seo:content` React DataProvider (`SeoContentDataProvider`) listing every SEO-enabled frontend page with score, grade, meta source, and indexing badge. |
 | **Content & Rules** | **Template Rules** | `./templates/` | `seo:templates` React DataProvider (`SeoTemplatesDataProvider`) showing eligible frontend templates, attached SEO field status, page counts, Schema type, and sitemap toggles. |
 | **Routing & Monitor** | **Redirects** | `./redirects/` | `seo-redirects` collection DataViewport with saved views (`301 Permanent`, `302 / 307 Temporary`, `410 Gone`, `Auto-Generated`), hit sum card, CSV import, and Export All. |
 | **Routing & Monitor** | **404 Monitor** | `./monitor/` | `seo-404s` collection DataViewport with `Unresolved`, `Resolved`, and `Frequent (5+ Hits)` views, one-click Promote to Redirect, and Clear 404s actions. |
-| **Configuration** | **Identity** | `./identity/` | `seo-identity` singleton editor (`Entity & Contact`, `Location & LocalBusiness`, `Socials & @graph`, `Creator`, plus `Revisions`). |
-| **Configuration** | **Settings** | `./settings/` | `seo-settings` singleton editor (`General & Titles`, `Social & Open Graph`, `Verification & Scripts`, `Sitemaps & Redirects`, `Robots & AI`, plus `Revisions`). |
+| **Configuration** | **Identity** | `./identity/` | `seo-identity` singleton editor (`Profile & Contact`, `Location`, `Social & Schema`, `Creator`, plus `Revisions`). |
+| **Configuration** | **Settings** | `./settings/` | `seo-settings` singleton editor (`General`, `Social`, `Verification & Scripts`, `Sitemaps & Redirects`, `Robots & AI`, plus `Revisions`). |
 
 ## Content SEO Viewport (`seo:content`)
 

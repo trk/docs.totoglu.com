@@ -1,12 +1,12 @@
 ---
 title: PHP API, Hooks & CLI
-description: Complete reference for ProcessWire\Ai public methods, all 21 hooks, all 8 CLI commands and flags, 4 background queues, PruneAiUsageLogsTask, and troubleshooting.
+description: Complete reference for ProcessWire\Ai public methods, all 23 hooks, all 8 CLI commands and flags, 4 background queues, PruneAiUsageLogsTask, and troubleshooting.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import NextSteps from '../../../components/NextSteps.astro';
 
-`AI` exposes `$this->wire()->ai` (or `ProcessWire\Ai::requireInstance($wire)`), 21 ProcessWire hooks, 8 `processwire-console` CLI commands, 4 queue jobs, and 1 scheduled maintenance task.
+`AI` exposes `$this->wire()->ai` (or `ProcessWire\Ai::requireInstance($wire)`), 23 ProcessWire hooks, 8 `processwire-console` CLI commands, 4 queue jobs, and 1 scheduled maintenance task.
 
 ## Core PHP API (`ProcessWire\Ai`)
 
@@ -25,7 +25,7 @@ import NextSteps from '../../../components/NextSteps.astro';
 | `renderChatWidget(array $options = [])` | Renders the self-contained `ChatWidgetRenderer` frontend widget (`/_ai/chat`). |
 | `Ai::fake(array $responses = [])` | Swaps live provider calls for deterministic canned responses and activates `InMemoryVectorStore` for tests. |
 
-## All 22 ProcessWire Hooks (`Ai` & `ProcessAi`)
+## All 23 ProcessWire Hooks (`Ai` & `ProcessAi`)
 
 | Hook | Arguments & Return | Timing | What It Does |
 | --- | --- | --- | --- |
@@ -50,6 +50,7 @@ import NextSteps from '../../../components/NextSteps.astro';
 | `Ai::taskCompleted` | `(array $event): void` | After | Fires after any AI generation, audit, localization, or agent task completes. |
 | `Ai::registerCapabilities` | `(CapabilityRegistry $registry): void` | After | Registers custom `AiCapabilityProviderInterface` tool providers into `CapabilityRegistry`. |
 | `Ai::collectFieldAdapters` | `(): array` | After | Registers custom field read/write adapters for specialized ProcessWire `Fieldtype` modules. |
+| `Ai::collectEligibleBlueprints` | `(): array` | After | Opt-in allowlist for `hidden: true` domain-module `Entries` blueprints authorizing AI Studio, grounding, audit, and semantic indexing (financial, auth, PII, and internal operational blueprints remain excluded). |
 | `ProcessAi::translations` | `(): array` | After | Returns localized UI strings for the **Setup -> AI** React workspace. |
 
 ### Hook Examples (`site/ready.php`)
@@ -95,6 +96,13 @@ $wire->addHookAfter('Ai::taskCompleted', function (HookEvent $event): void {
 	$type = (string) ($task['task'] ?? 'unknown');
 	$tokens = (int) ($task['totalTokens'] ?? 0);
 	$event->wire()->log->save('ai-tasks', "Completed {$type} ({$tokens} tokens)");
+});
+
+// 4. Opt a hidden domain Entries blueprint into AI Studio and semantic indexing
+$wire->addHookAfter('Ai::collectEligibleBlueprints', function (HookEvent $event): void {
+	$eligible = (array) $event->return;
+	$eligible[] = 'editorial-guides';
+	$event->return = $eligible;
 });
 ```
 

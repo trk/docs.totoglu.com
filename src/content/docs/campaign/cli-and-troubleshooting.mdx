@@ -61,7 +61,7 @@ php vendor/bin/wire campaign:send --due --sync --dry-run --json
 
 ### 4. `campaign:sync-roles`
 
-Synchronizes ProcessWire user roles configured on Mailing Lists (`sync_user_roles`) into `campaign_subscriptions`.
+Synchronizes ProcessWire user roles configured on Mailing Lists (`sync_roles`) into `campaign_subscriptions`.
 
 ```bash
 php vendor/bin/wire campaign:sync-roles --list=aegean-voyages --dry-run --json
@@ -75,7 +75,7 @@ php vendor/bin/wire campaign:sync-roles --list=aegean-voyages --dry-run --json
 
 ### 5. `campaign:import`
 
-Imports subscribers from a UTF-8 CSV file into a target mailing list via `TransferService`.
+Imports subscribers from a UTF-8 CSV file into a target mailing list via `SubscriberTransferService`.
 
 ```bash
 php vendor/bin/wire campaign:import \
@@ -109,7 +109,7 @@ php vendor/bin/wire campaign:export \
 
 | Flag | Behavior |
 | --- | --- |
-| `--list=<id\|handle>` | Source mailing list ID or handle (required). |
+| `--list=<id\|handle>` | Source mailing list ID or handle (optional; omit to export across all lists). |
 | `--status=...` | One of `all`, `subscribed`, `pending`, `unsubscribed`, `bounced`, `complained`. |
 | `--output-file=<path>` | Destination CSV file path. |
 | `--force` | Overwrites `--output-file` if it already exists. |
@@ -157,8 +157,8 @@ php vendor/bin/wire queue:work --sleep=3 --tries=3
 
 ### Images Appear Broken in Recipient Inboxes
 
-- Set **Site Base URL** (`site_base_url`) under **Setup > Campaigns > Settings > General & Brand** to your public `https://` origin.
-- `CampaignRenderer` absolutizes root-relative `<img src="/site/assets/...">` paths using `site_base_url`; if your site runs behind a local hostname during CLI queue dispatch, `$config->httpHost` alone may resolve to `localhost`.
+- Ensure `$config->httpHosts` in `site/config.php` lists your public production hostname first (used by `CampaignUrlSupport::resolveBaseOrigin()`).
+- `CampaignRenderer` absolutizes root-relative `<img src="/site/assets/...">` paths using `CampaignUrlSupport::resolveBaseOrigin()`; if your site runs behind a local hostname during CLI queue dispatch, `$config->httpHost` alone may resolve to `localhost`.
 
 ### Inbound ESP Webhooks Return `401` or `403`
 

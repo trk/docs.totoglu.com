@@ -44,7 +44,7 @@ flowchart LR
 </CardGrid>
 
 <Aside type="note">
-  `Campaign` and `ProcessCampaign` declare `'autoload' => false` and boot lazily via pull-discovery (`reactCapabilities`, `entriesBlueprints`, `entriesTables`, `entriesUrlPrefixes`, `contactsParticipant`, `headlessProviders`, `accountHooks`, `formsHooks`). Always resolve via `Campaign::instance($this)` or `Campaign::requireInstance($this)`.
+  `Campaign` and `ProcessCampaign` declare `'autoload' => false` and boot lazily via pull-discovery (`reactCapabilities`, `entriesBlueprints`, `entriesTables`, `entriesHooks`, `entriesUrlPrefixes`, `contactsParticipant`, `headlessProviders`, `aiHooks`, `accountHooks`, `formsHooks`). Always resolve via `Campaign::instance($this)` or `Campaign::requireInstance($this)`.
 </Aside>
 
 <NextSteps

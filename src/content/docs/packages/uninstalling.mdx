@@ -37,11 +37,11 @@ Always take a database backup (`php vendor/bin/wire db:backup`) before upgrading
 </Tabs>
 ## Uninstalling Packages
 
-Uninstalling **Packages** from **Modules** (or via `php vendor/bin/wire module:uninstall Packages`) executes `___uninstall()`, which performs a complete cleanup:
+Uninstalling **Packages** from **Modules** (or via `php vendor/bin/wire module:uninstall --name=Packages`) executes `___uninstall()`, which performs a complete cleanup:
 
 - Purges all stored release ZIP archives via `archiveStorage()->purgeAll()`.
 - Drops all 4 managed SQL tables (`entries_tbl_packages_downloads`, `entries_tbl_packages_activations`, `entries_tbl_packages_rate_limits`, `entries_tbl_packages_credentials`).
-- Purges all `PackagesBlueprints` collections and settings (`packages-items`, `packages-tiers`, `packages-bundles`, `packages-releases`, `packages-licenses`).
+- Purges all 8 `PackagesBlueprints` collections and settings (`packages`, `packages-items`, `packages-tiers`, `packages-bundles`, `packages-releases`, `packages-licenses`, `packages-tokens`, `packages-transactions`).
 - Removes the companion `ProcessPackages` admin page and all 3 RBAC permissions (`packages-view`, `packages-manage`, `packages-admin`).
 
 <Aside type="caution" title="Back Up Archives and Licenses First">

@@ -127,7 +127,7 @@ Flags: `--mode`, `--only`, `--with-demo`, `--dry-run`, `--force`, `--json`.
 
 **Symptom:** Saving a booking fails with an overlap conflict or `CharterWriteLock` 5-second timeout.
 
-**Fix:** Check **Bookings & Calendar** for active `Option` or `Confirmed` bookings overlapping `[check_in, check_out)` (expired holds are ignored automatically). If an option has expired, run `php vendor/bin/wire charter:expire-holds`.
+**Fix:** Check **Bookings** for active `Option` or `Confirmed` bookings overlapping `[check_in, check_out)` (expired holds are ignored automatically). If an option has expired, run `php vendor/bin/wire charter:expire-holds`.
 
 ### Public Proposal Link Returns `404`
 

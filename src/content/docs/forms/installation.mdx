@@ -18,14 +18,14 @@ import NextSteps from '../../../components/NextSteps.astro';
   <TabItem label="Composer">
     ```bash
     composer require trk/processwire-forms
-    php vendor/bin/wire module:install Forms --json
+    php vendor/bin/wire module:install --name=Forms --json
     ```
   </TabItem>
   <TabItem label="Admin">
     <Steps>
     1. Log in as a superuser and navigate to **Modules -> New**.
     2. Use **Add Module from Directory** (enter `Forms`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
-    3. Click **Modules -> Refresh**, locate **Forms** under the **Site** tab, and click **Install**. ProcessWire installs `ProcessForms` at **Setup -> Forms** alongside `FieldtypeForms` and `InputfieldForms`.
+    3. Click **Modules -> Refresh**, locate **Forms** under the **Site** tab, and click **Install**. ProcessWire automatically installs `ProcessForms` at **Setup -> Forms**; install the companion `FieldtypeForms` (which installs `InputfieldForms`) separately if you want a page-level form picker field.
     </Steps>
   </TabItem>
   <TabItem label="Manual">

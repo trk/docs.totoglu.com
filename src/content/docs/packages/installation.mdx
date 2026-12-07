@@ -8,9 +8,9 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 ## Prerequisites
 
-- **PHP 8.4+** with `zip`, `sodium`, and `openssl` extensions.
+- **PHP 8.4+** with `zip`, `openssl`, `curl`, `json`, `mbstring`, and `pdo` extensions.
 - **ProcessWire 3.0.271+** with `Inertia`, `React`, and `Entries` installed and active.
-- **Optional sibling modules:** `Payments` (checkout & recurring billing), `Account` (customer identity & notifications), `Currency` (multi-currency formatting), and `Headless` (API access).
+- **Optional sibling modules:** `Payments` (checkout & recurring billing), `Account` (customer identity & notifications), `Currency` (multi-currency formatting), `Headless` (API access), `Ai` (read-only catalog capabilities), and `Media` (Private Vault owner policy).
 
 ## Install the Module
 
@@ -18,7 +18,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   <TabItem label="Composer">
     ```bash
     composer require trk/processwire-packages
-    php vendor/bin/wire module:install Packages --json
+    php vendor/bin/wire module:install --name=Packages --json
     ```
   </TabItem>
   <TabItem label="Admin">
@@ -59,7 +59,7 @@ php vendor/bin/wire packages:doctor --fix --json
 ```
 
 <Aside type="tip" title="Set Your Canonical Public Base URL">
-  In **Setup -> Packages -> Registry Settings**, set **Canonical Public Base URL** (for example `https://packages.aegeanvoyages.example`) so generated Composer v2 metadata and download URLs remain consistent behind reverse proxies.
+  In **Setup -> Packages -> Settings**, set **Canonical Public Base URL** (for example `https://packages.aegeanvoyages.example`) so generated Composer v2 metadata and download URLs remain consistent behind reverse proxies.
 </Aside>
 
 

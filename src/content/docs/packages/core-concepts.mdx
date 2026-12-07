@@ -38,8 +38,8 @@ Packages owns four managed SQL tables under `entries_tbl_packages_*`:
 
 1. **`entries_tbl_packages_downloads`** (`packages_downloads`): Audit log of every Composer dist and versioned ZIP download.
 2. **`entries_tbl_packages_activations`** (`packages_activations`): Active production, staging, and dev domain activations linked to licenses and packages.
-3. **`entries_tbl_packages_rate_limits`** (`packages_rate_limits`): Sliding-window rate limiting for verify, download, and Composer endpoints.
-4. **`entries_tbl_packages_credentials`** (`packages_credentials`): Hashed per-customer Composer tokens (`pkg_tok_...`) and CI publish tokens (`pkg_ci_...`).
+3. **`entries_tbl_packages_rate_limits`** (`packages_rate_limits`): Fixed-window rate limiting for verify, download, and Composer endpoints.
+4. **`entries_tbl_packages_credentials`** (`packages_credentials`): O(1) SHA-256 digest index of active customer license keys (`license`) and account Composer tokens (`token`). (The CI publish token hash lives on the `packages` settings singleton.)
 
 ## Four Commercial License Models
 
@@ -50,8 +50,8 @@ Packages owns four managed SQL tables under `entries_tbl_packages_*`:
 | `lifetime` | Perpetual access to all current and future releases with no renewal required. |
 | `trial` | Time-boxed evaluation window that converts cleanly into a paid tier via `upgradeLicense()`. |
 
-<Aside type="caution" title="Revision Masking & Key Sealing">
-  License keys and GitHub/CI secrets are sealed with `KeyCodec` at rest, and `maskEntryItemForRevisions()` ensures sensitive secrets are never exposed in `Entries` revision snapshots.
+<Aside type="caution" title="Revision Masking, Hashing & Key Sealing">
+  License keys are sealed with `KeyCodec` (AES-256-GCM), CI/Composer tokens are stored as SHA-256 hashes, and GitHub/registry secrets are protected by `Entries` `sensitive`/`writeOnly`/`maskOnEdit` fields plus `maskEntryItemForRevisions()` so credentials are never exposed in revision snapshots.
 </Aside>
 
 <NextSteps

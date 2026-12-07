@@ -80,6 +80,20 @@ $wire->addHookAfter('TableService::inserted', function (HookEvent $event): void 
 		$event->wire()->log->save('entries-tables', "Inserted hold #{$id}");
 	}
 });
+
+$wire->addHookAfter('Entries::deleted', function (HookEvent $event): void {
+	/** @var array<string, EntryItem> $deletedById */
+	$deletedById = (array) $event->arguments(0);
+	$event->wire()->log->save('entries', 'Deleted ' . count($deletedById) . ' entry record(s)');
+});
+
+$wire->addHookAfter('Entries::registerFieldTypes', function (HookEvent $event): void {
+	/** @var \Totoglu\Entries\Schema\EntryFieldTypeRegistry $registry */
+	$registry = $event->arguments(0);
+	// Register a custom 3-layer EntryFieldTypeInterface implementation lazily
+	// $registry->register(new CustomFieldType());
+	unset($registry);
+});
 ```
 
 ### Complete Hookable Methods Reference
@@ -89,7 +103,7 @@ $wire->addHookAfter('TableService::inserted', function (HookEvent $event): void 
 | `Entries::saveReady` | `(EntryItem $item, bool $isNew): void` | Before | Fires right before validation and database persistence. Ideal for normalizing fields or enforcing invariants. |
 | `Entries::saved` | `(EntryItem $item, bool $isNew): void` | After | Fires immediately after save and search index update. |
 | `Entries::save` / `saveMany` | `(EntryItem $item): bool` / `(iterable $items): int` | Before / After | Persists one or many `EntryItem` records inside a transaction. |
-| `Entries::delete` / `deleteMany` | `(EntryItem\|string $item): bool` / `(iterable $items): int` | Before / After | Permanently deletes one or many entry records and cleans up references. |
+| `Entries::delete` / `deleteMany` / `deleted` | `(EntryItem\|string $item): bool` / `(iterable $items): int` / `(array $deletedById): void` | Before / After | Permanently deletes one or many entry records, cleans up references, and fires `Entries::deleted` after committed deletion batches. |
 | `Entries::trash` / `restore` / `emptyTrash` | `(EntryItem\|string $item): bool` / `(?string $type = null, ?int $olderThanDays = null): int` | Before / After | Moves records to trash, restores them, or purges aged trash entries. |
 | `Entries::cloneItem` / `updateMany` / `processScheduledPublications` | `(EntryItem\|string $item, array $overrides = [], bool $save = true): EntryItem` / `(string $selector, array $values): int` / `(?string $type = null): array` | Before / After | Clones records, runs bulk field updates, or publishes scheduled records whose publish window has arrived. |
 | `Entries::collection` / `single` / `default` / `setDefault` | `(string $classOrType): EntryCollection\|EntryItem\|?EntryItem` | After | Resolves collection builders, single-entry records, or scoped default records. |
@@ -101,11 +115,13 @@ $wire->addHookAfter('TableService::inserted', function (HookEvent $event): void 
 | `Entries::createPreviewToken` / `resolvePreviewToken` | `(EntryItem\|string $item, ?string $draft = null, int $ttlSeconds = 3600): string` / `(string $token, bool $allowLiveFallback = false): ?EntryItem` | After | Issues and verifies signed time-limited preview tokens for live or draft records. |
 | `Entries::canMutateItem` / `canReadSourceMedia` | `(EntryItem $item, string $action = 'edit', ?string $fieldName = null, ?User $user = null): bool` / `(?EntryItem $sourceItem, Blueprint $sourceBlueprint, string $fieldName, User $user): ?bool` | After | Extends RBAC checks for record mutations and isolated media access. |
 | `Entries::resolveReferenceEditUrl` / `collectEditorExtensions` / `resolvePivotFields` | `(EntryItem $refEntry, Blueprint $refBp): string` / `(DualSourceEditorSpec $spec, array $context = []): array` / `(...): array` | After | Customizes `Referenced By` edit links, injects React editor extensions (`beforeForm`, `afterForm`, `sidebar`), or reshapes pivot fields per target. |
+| `Entries::externalMediaBridge` / `registerFieldTypes` | `(): ?ExternalMediaBridgeInterface` / `(EntryFieldTypeRegistry $registry): void` | After | Resolves the active external media bridge (pulling `entriesHooks` providers lazily) and lets modules lazily register custom 3-layer `EntryFieldTypeInterface` field types. |
 | `Entries::reindex` / `clearCache` / `getActivityLog` / `seed` | `(?string $type = null, ...)` | Before / After | Rebuilds search indexes, flushes caches, queries activity logs, or seeds blueprint demo data. |
 | `Entries::export` / `exportJson` / `exportJsonToFile` / `exportCsv` / `exportCsvToFile` / `exportIcs` / `exportArchive` | `(array $options = [])` / `(string $type, array $options = [])` | Before / After | Exports records to structured arrays, JSON strings/files, CSV strings/files, iCalendar `.ics`, or portable ZIP archives. |
 | `Entries::import` / `previewCsv` / `importCsv` / `importArchive` | `(array\|string $payload, array $options = []): array` | Before / After | Previews and imports JSON, CSV, or portable ZIP archive bundles. |
 | `TableService::inserted` / `updated` / `deleted` / `restored` | `(string $handle, int\|string\|null $id, ...): void` | After | Fires after Managed SQL Table row mutations (with `sensitive` columns redacted). |
 | `FieldtypeEntries::getFieldSetups` | `(): array` | After | Customizes preset field setups shown when creating a new `FieldtypeEntries` field. |
+| `FieldtypeEntries::exportValue` / `FieldtypeEntries::importValue` | `(Page $page, Field $field, mixed $value, array $options = []): array` / `mixed` | Before / After | Exports and hydrates portable `FieldtypeEntries` data for ProcessWire `PagesExportImport`. |
 | `InputfieldEntries::getSelectableItems` / `InputfieldEntries::renderItemLabel` / `InputfieldEntries::translations` | `(?Page $page = null, string $filterSelector = ''): EntryArray` / `(EntryItem $item): string` / `(): array` | After | Filters selectable reference items, formats picker labels, or overrides Inputfield UI strings. |
 | `InputfieldEntriesBlocks::translations` / `MarkupReactCalendar::translations` / `MarkupReactKanban::translations` / `ProcessEntries::translations` | `(): array` | After | Returns localized UI string catalogs for the Blocks editor, Calendar view, Kanban board, and **Setup -> Entries** workspace. |
 | `EntryFilesManager::path` / `EntryFilesManager::url` / `VirtualFileHost::editUrl` | `(): string` / `(array\|bool\|string $options = []): string` | After | Resolves isolated media storage paths, public URLs, and virtual host edit URLs. |

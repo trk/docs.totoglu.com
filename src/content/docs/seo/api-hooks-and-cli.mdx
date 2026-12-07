@@ -118,7 +118,7 @@ php vendor/bin/wire seo:redirect --import=site/modules/Seo/examples/real-world/r
 ### Pages Emit `noindex, nofollow` in Production
 
 - Run `php vendor/bin/wire seo:audit` and inspect `Environment Mode`.
-- If `environment` is set to `staging`, `local`, or `auto` while `$config->debug = true`, switch **Environment Mode** to `live` under **Setup -> SEO -> Settings -> General & Titles** (or set `$config->debug = false` in `site/config.php`).
+- If `environment` is set to `staging`, `local`, or `auto` while `$config->debug = true`, switch **Environment** to `live` under **Setup -> SEO -> Settings -> General** (or set `$config->debug = false` in `site/config.php`).
 
 ### Duplicate Analytics Scripts in `<head>`
 

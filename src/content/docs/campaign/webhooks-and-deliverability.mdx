@@ -11,11 +11,11 @@ Deliverability requires both clean outbound authentication (SPF, DKIM, DMARC, RF
 
 ## Public HTTP Endpoints
 
-All public routes share the `public_route_prefix` setting (default `/_campaign`) and are registered lazily through ProcessWire URL hooks by `PublicHttpService`:
+All public routes share the `route_prefix` setting (default `/_campaign`) and are registered lazily through ProcessWire URL hooks by `PublicEndpointHandler`:
 
 | Method & Route | Purpose | Security & Privacy Controls |
 | --- | --- | --- |
-| `GET /_campaign/o/{token}.gif` | Open tracking pixel (`1x1` transparent GIF) | HMAC-signed recipient token; respects `track_opens` and `anonymize_ip`. |
+| `GET /_campaign/o/{token}.gif` | Open tracking pixel (`1x1` transparent GIF) | HMAC-signed recipient token; respects `enable_open_tracking` and `anonymous_tracking`. |
 | `GET /_campaign/c/{token}` | Click tracking redirect | Validates signed token and target URL against `campaign_links` before issuing `302` redirect. |
 | `GET /_campaign/view/{token}` | Web archive ("View in Browser") | Sends `X-Robots-Tag: noindex, nofollow` and `Content-Security-Policy: sandbox` headers to isolate rendered email HTML. |
 | `GET\|POST /_campaign/confirm/{token}` | Double Opt-In confirmation | Validates signed token, activates subscription, fires `Campaign::afterSubscribe`. |
@@ -41,7 +41,7 @@ Configure your provider's webhook destination to `https://your-domain.example/_c
 
 ### Inbound Event Normalization & Deduplication
 
-`WebhookService` normalizes provider-specific payloads into canonical event types (`delivered`, `opened`, `clicked`, `soft_bounce`, `hard_bounce`, `complaint`, `unsubscribed`, `deferred`). Before inserting into `campaign_events`, it computes a deterministic `dedupe_hash` inside a database transaction so retried webhook deliveries from your ESP never double-count opens, clicks, or soft bounces.
+`WebhookIntakeService` normalizes provider-specific payloads into canonical `EventType` cases (`delivered`, `open`, `click`, `bounce_soft`, `bounce_hard`, `complaint`, `unsubscribe`). Before inserting into `campaign_events`, it computes a deterministic `dedupe_hash` inside a database transaction so retried webhook deliveries from your ESP never double-count opens, clicks, or soft bounces.
 
 After processing, `Campaign::forwardWebhook` fires so custom modules can mirror verified events to external analytics or CRM systems.
 
@@ -56,11 +56,12 @@ Open **Setup > Campaigns > Suppressions** to review blocked addresses, inspect s
   caption="The Global Suppression List blocks hard bounces, spam complaints, and manual blocks across every mailing list and sendout."
 />
 
-`SuppressionService` enforces four suppression reasons (`Totoglu\Campaign\Domain\SuppressionReason`):
+`SuppressionService` enforces five suppression reasons (`Totoglu\Campaign\Domain\SuppressionReason`):
 
 - **`hard_bounce`**: Permanent delivery failure (invalid mailbox, non-existent domain). Suppresses the address immediately on the first occurrence.
-- **`soft_bounce`**: Temporary failure (mailbox full, server unavailable). Increments `soft_bounce_count`; once the counter reaches `soft_bounce_threshold` (default `3`), the address is promoted to global suppression.
+- **`soft_bounce_limit`**: Temporary failures that reached `soft_bounce_threshold` (default `3`) and were automatically promoted to global suppression.
 - **`complaint`**: Recipient marked a message as spam via an ESP feedback loop. Suppresses immediately and marks all list subscriptions `complained`.
+- **`global_unsubscribe`**: Recipient opted out of all mailing lists globally via unsubscribe or preference center.
 - **`manual`**: Added explicitly by an administrator in the workspace or via `$campaign->suppressions()->suppress(...)`.
 
 <Aside type="caution" title="Never Remove Spam Complaints Lightly">
@@ -71,8 +72,8 @@ Open **Setup > Campaigns > Suppressions** to review blocked addresses, inspect s
 
 `Campaign` is built to operate under strict privacy regulations:
 
-- **IP Anonymization**: Enabling `anonymize_ip` masks the last octet of IPv4 addresses and the host suffix of IPv6 addresses before storing tracking events.
-- **Consent Proof**: Every Double Opt-In confirmation records `confirmed_at`, confirmation source, and masked IP in `campaign_subscriptions`.
+- **Anonymous Tracking & Blind IP Hashing**: Client IP addresses are blind-hashed via HMAC rather than stored in plaintext; enabling `anonymous_tracking` omits `contact_id`, `recipient_id`, `ip_hash`, and `user_agent` from tracking events entirely.
+- **Consent Proof**: Every Double Opt-In confirmation records `subscribed_at`, `confirmed_at`, `source`, and `source_ref` in `campaign_subscriptions` (while blind-hashed IP and User-Agent telemetry are stored on `campaign_events`).
 - **Automated Retention Pruning**: `PruneCampaignDataTask` removes tracking rows older than `event_retention_days`.
 - **On-Demand Anonymization**: Run `php vendor/bin/wire campaign:anonymize --contact=<uuid> --force --json` (or trigger anonymization through the `Contacts` module) to scrub PII from `campaign_subscriptions`, `campaign_sendout_recipients`, `campaign_events`, and `campaign_suppressions` while preserving aggregate campaign metrics.
 

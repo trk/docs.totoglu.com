@@ -1,6 +1,6 @@
 ---
 title: The Admin Workspace
-description: Tour Setup -> Charter (ProcessCharter), including Overview, Fleet catalogs (Destinations, Extras), CSV/JSON/ICS exports, and Charter Settings.
+description: Tour Setup -> Charter (ProcessCharter), including Overview, Fleet catalogs (Destinations, Extras), CSV/JSON/ICS exports, and Settings.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -32,13 +32,13 @@ import NextSteps from '../../../components/NextSteps.astro';
   caption="Extras & Mandatory Fees separate invoice items (With Booking) from base check-in charges (At Base / Check-In) across all 5 calculation modes."
 />
 
-## Charter Settings (`./settings/`, `charter-admin` Only)
+## Settings (`./settings/`, `charter-admin` Only)
 
 <Screenshot
   lightSrc="/images/charter/charter-settings-light.png"
   darkSrc="/images/charter/charter-settings-dark.png"
   alt="Setup Charter Settings editor displaying General and Pricing tab with Default Currency EUR, Default VAT 20%, Default APA 30%, Weekly Rate Daily Divisor 7 nights vs 6 days, Default First Deposit 50%, and Global Max Discount Cap 20%"
-  caption="Charter Settings (`charter-settings` singleton) controls global pricing defaults, hold windows, frontend routing pages, Fleet Source Bridge, and notification/proposal branding."
+  caption="Settings (`charter-settings` singleton) controls global pricing defaults, hold windows, frontend routing pages, Fleet Source, and notification/proposal branding."
 />
 
 Every collection viewport in **Setup -> Charter** supports CSV, JSON, and ICS (`./export/?format=csv|json|ics`) exports via `CharterWorkspaceManager::exportCollection()` with CSV formula-injection escaping (`escapeCsvCell()`).

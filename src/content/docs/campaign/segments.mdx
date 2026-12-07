@@ -1,13 +1,13 @@
 ---
 title: Dynamic Segments
-description: Build rule-based audience segments across contact attributes, list subscriptions, and campaign engagement with 16 operators and AND/OR matching.
+description: Build rule-based audience segments across contact attributes, list subscriptions, and campaign engagement with 17 operators and AND/OR matching.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-**Segments** (`campaign-segment`) are dynamic, rule-driven queries evaluated at dispatch time by `SegmentEvaluator`. Instead of manually maintaining static sub-lists, define reusable audience criteria once and attach the segment to any sendout.
+**Segments** (`campaign-segments`) are dynamic, rule-driven queries evaluated at dispatch time by `SegmentEvaluator`. Instead of manually maintaining static sub-lists, define reusable audience criteria once and attach the segment to any sendout.
 
 <Screenshot
   lightSrc="/images/campaign/campaign-segments-light.png"
@@ -18,12 +18,12 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 ## Segment Structure
 
-Each `campaign-segment` entry defines:
+Each `campaign-segments` entry defines:
 
-- **`title` & `handle`**: Human name and machine handle (for example, `aegean-vip`).
+- **`title` & `segment_handle`**: Human name and machine handle (for example, `aegean-vip`).
 - **`match_mode`**: `all` (Match ALL rules / logical `AND`) or `any` (Match ANY rule / logical `OR`).
-- **`list_id`** *(optional)*: Scopes evaluation to active subscribers of a specific mailing list before applying rules.
-- **`rules`**: Repeatable rule rows, each containing `rule_source`, `rule_field`, `rule_operator`, and `rule_value`.
+- **`list_ref`** *(optional)*: Scopes evaluation to active subscribers of a specific mailing list before applying rules.
+- **`rules`**: Repeatable `campaign-segment-rule` rows, each containing `rule_source`, `field_key`, `rule_operator`, and `rule_value`.
 
 ## Rule Sources & Fields
 
@@ -61,7 +61,7 @@ Evaluates delivery and tracking history in `campaign_events` and `campaign_sendo
 
 ## Supported Operators (`rule_operator`)
 
-`SegmentEvaluator` implements 16 type-aware operators:
+`SegmentEvaluator` implements 17 type-aware operators:
 
 | Category | Operators | Notes |
 | --- | --- | --- |
@@ -82,23 +82,24 @@ declare(strict_types=1);
 
 namespace ProcessWire;
 
-$campaign = \Totoglu\Campaign\Campaign::requireInstance($wire);
+$campaign = \ProcessWire\Campaign::requireInstance($wire);
 $segments = $campaign->segments();
 
-$segment = $wire->entries->findOne('type=campaign-segment, handle=aegean-vip');
+$segment = $wire->entries->findOne('type=campaign-segments, segment_handle=aegean-vip');
 if ($segment !== null) {
-	$total = $segments->count($segment);
-	$matches = $segments->evaluate($segment, limit: 50, offset: 0);
+	$preview = $segments->preview($segment, 50);
+	$total = $preview['count'];
+	$matches = $segments->evaluate($segment, 50);
 
 	foreach ($matches as $contact) {
-		$email = (string) $contact->get('primary_email');
+		$email = (string) $contact->primaryEmail();
 		// Inspect or preview matched contact
 	}
 }
 ```
 
 <Aside type="tip" title="Suppression Safety Is Automatic">
-  When `CampaignDispatcher` materializes recipients for a sendout using a segment, globally suppressed addresses (`campaign_suppressions`) and non-subscribed contacts are always excluded automatically, even if a segment rule does not explicitly filter by `subscription_status`.
+  When `SendoutDispatcher` materializes recipients for a sendout using a segment, globally suppressed addresses (`campaign_suppressions`) and non-subscribed contacts are always excluded automatically, even if a segment rule does not explicitly filter by `subscription_status`.
 </Aside>
 
 <NextSteps

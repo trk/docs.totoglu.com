@@ -1,6 +1,6 @@
 ---
 title: "PHP API, Hooks & CLI"
-description: Complete reference for Payments PHP methods, all 20 ProcessWire hooks, all 5 Wire CLI commands, scheduled reconciliation tasks, and troubleshooting.
+description: Complete reference for Payments PHP methods, all 21 ProcessWire hooks, all 5 Wire CLI commands, scheduled reconciliation tasks, and troubleshooting.
 ---
 
 import NextSteps from '../../../components/NextSteps.astro';
@@ -17,18 +17,18 @@ $payments->authorize($intent);
 $payments->purchase($intent);
 $payments->capture($transactionId, $optionalAmount);
 $payments->refund($transactionId, $optionalAmount, $reason);
-$payments->void($transactionId, $reason);
-$payments->isPaid($payableType, $payableId);
-$payments->summaryForPayable($payableType, $payableId);
+$payments->void($transactionId, $idempotencyKey);
+$payments->isPaid($payableModule, $payableType, $payableId);
+$payments->summaryForPayable($payableModule, $payableType, $payableId);
 $payments->getTransaction($transactionId);
-$payments->getTransactionsFor($payableType, $payableId);
+$payments->getTransactionsFor($payableModule, $payableType, $payableId);
 $payments->setHttpTransport($customTransport);
 
 // Payment links & saved sources
 $payments->createPaymentLink($options);
 $payments->listSavedSources($userId);
-$payments->sources()->saveSource($options);
-$payments->revokeSavedSource($sourceId, $userId);
+$payments->sources()->saveSource($gatewayHandle, $sourcePayload, $userId, $contactId);
+$payments->revokeSavedSource($sourceId);
 
 // Subscriptions, usage, portal & invoices
 $payments->subscribe($options);
@@ -38,7 +38,7 @@ $payments->pauseSubscription($subscriptionId);
 $payments->resumeSubscription($subscriptionId);
 $payments->cancelSubscription($subscriptionId, $immediately);
 $payments->hasActiveSubscription($userId, $planHandle);
-$payments->recordUsage($subscriptionId, $quantity, $metadata);
+$payments->recordUsage($subscriptionId, $meterKey, $quantity, $metadata);
 $payments->getUsageSummary($subscriptionId);
 $payments->customerPortalUrl($subscriptionId, $returnUrl);
 $payments->customerPortalUrlForUser($userId, $returnUrl);
@@ -47,7 +47,7 @@ $payments->resolveInvoicePdfUrl($invoiceId, $userId);
 
 // Marketplace
 $payments->createSubMerchantAccount($gatewayHandle, $payload);
-$payments->createMarketplaceTransfer($gatewayHandle, $payload);
+$payments->createMarketplaceTransfer($gatewayHandle, $destinationAccountId, $amount, $options);
 ```
 
 ## Hookable Methods (21)
@@ -114,7 +114,7 @@ $wire->addHookAfter('Payments::afterStatusChange', function (HookEvent $event): 
 $wire->addHookAfter('Payments::onWebhookEvent', function (HookEvent $event): void {
 	/** @var WebhookEvent $webhook */
 	$webhook = $event->arguments(0);
-	$event->wire()->log->save('payments-webhooks', "Verified {$webhook->gatewayHandle}:{$webhook->type}");
+	$event->wire()->log->save('payments-webhooks', "Verified {$webhook->gatewayHandle}:{$webhook->eventType}");
 });
 ```
 
@@ -131,7 +131,7 @@ $wire->addHookAfter('Payments::onWebhookEvent', function (HookEvent $event): voi
 Run the background queue worker and system cron so queued webhook retries and reconciliation tasks run automatically:
 
 ```bash
-php vendor/bin/wire queue:work --tries=3 --sleep=3
+php vendor/bin/wire queue:work --queue=payments-webhooks --tries=3 --sleep=3
 # Crontab entry (runs ReconcileTransactionsTask & ReconcileSubscriptionsTask)
 * * * * * cd /var/www/aegeanvoyages.example && /usr/bin/php vendor/bin/wire schedule:run >> /var/log/pw-schedule.log 2>&1
 ```

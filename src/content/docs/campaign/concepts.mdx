@@ -29,7 +29,7 @@ Registered lazily under `owner => 'Campaign'`, `exportPolicy => 'schema_only'` (
 | `campaign_subscriptions` | `entries_tbl_campaign_subscriptions` | Per-contact, per-list subscription status (`subscribed`, `pending`, `unsubscribed`, `bounced`, `complained`), opt-in metadata, and timestamps. |
 | `campaign_sendout_recipients` | `entries_tbl_campaign_sendout_recipients` | Per-sendout recipient delivery queue, retry counters, provider message IDs, and dispatch outcomes. |
 | `campaign_links` | `entries_tbl_campaign_links` | Tracked destination URLs rewritten into `/_campaign/c/{token}` redirect links. |
-| `campaign_events` (`appendOnly: true`) | `entries_tbl_campaign_events` | Immutable engagement and webhook ledger (`sent`, `delivered`, `open`, `click`, `bounce`, `complaint`, `unsubscribe`) with transactional `dedupe_hash` deduplication. |
+| `campaign_events` (`appendOnly: true`) | `entries_tbl_campaign_events` | Immutable engagement and webhook ledger (`delivered`, `open`, `click`, `bounce_soft`, `bounce_hard`, `complaint`, `unsubscribe`) with transactional `dedupe_hash` deduplication. |
 | `campaign_suppressions` | `entries_tbl_campaign_suppressions` | Global suppression list blocking hard bounces, escalated soft bounces, spam complaints, global unsubscribes, and manual blocks across all sendouts. |
 
 ## Sendout Lifecycle State Machine
@@ -42,11 +42,11 @@ stateDiagram-v2
     draft --> active: Activate Automated / Recurring
     scheduled --> queued: Due time reached
     queued --> sending: Batch worker picks up
-    sending --> sent: All batches completed
+    sending --> completed: All batches completed
     sending --> failed: Unrecoverable error
     active --> paused: Pause automation
     paused --> active: Resume automation
-    scheduled --> cancelled: Cancel sendout
+    scheduled --> canceled: Cancel sendout
 ```
 
 ## Configuration Inheritance Precedence

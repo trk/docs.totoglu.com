@@ -15,9 +15,9 @@ Packages ships both a turnkey **Customer Portal** (`/portal/*`) and a **Storefro
 | --- | --- |
 | `/portal/dashboard` | Lists all active licenses, downloadable packages, latest versions, and update expiry dates. |
 | `/portal/package/{slug}` | Displays release history, changelogs, versioned ZIP + `.sha256` downloads, Composer install instructions, and active domain activations. |
-| `/portal/billing` | Shows billing ledger entries, renewal actions, and `Payments` invoices/portal links when integrated. |
+| `/portal/billing` | Shows billing ledger entries, active subscriptions, and live signed `Payments` invoice PDFs and customer portal links when integrated. |
 | `/portal/tokens` | Lets customers create, copy once, and revoke `pkg_tok_...` Composer v2 credentials. |
-| `POST /portal/action/*` | CSRF-protected self-service actions (create/revoke Composer token, deactivate a domain slot, trigger renewal checkout). |
+| `POST /portal/action/*` | CSRF-protected self-service actions (`assign_license`, `unassign_license`, `roll_license_key`, `deactivate_domain`, `mint_install_url`, `create_account_token`, `revoke_account_token`). |
 | `POST /portal/logout` | Signs out cleanly and clears browser history state via `Inertia::clearHistory(true)`. |
 
 ### Portal History & Cache Hardening
@@ -64,6 +64,6 @@ $docBundles = $packages->bundlesForDocsPage($page);
 <NextSteps
   items={[
     { title: 'Payments & Integrations', href: '/packages/payments-and-integrations/', description: 'Wire one-time checkout links, recurring subscriptions, Account, Currency, and Headless.' },
-    { title: 'PHP API, Hooks & CLI', href: '/packages/api-hooks-and-cli/', description: 'Inspect all 11 hooks and 5 CLI commands.' },
+    { title: 'PHP API, Hooks & CLI', href: '/packages/api-hooks-and-cli/', description: 'Inspect all 16 hooks and 5 CLI commands.' },
   ]}
 />

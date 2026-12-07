@@ -7,7 +7,7 @@ import { Aside } from '@astrojs/starlight/components';
 import Screenshot from '../../../components/Screenshot.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-A **Sendout** (`campaign-sendout`) binds a **Campaign** to a target audience (one or more Mailing Lists, a Dynamic Segment, or an explicit recipient) and governs how and when messages are dispatched. Separating campaigns from sendouts lets you reuse the same campaign template across multiple dispatches, recurring digests, or automated welcome sequences while keeping per-sendout analytics isolated.
+A **Sendout** (`campaign-sendouts`) binds a **Campaign** to a target audience (one or more Mailing Lists, a Dynamic Segment, or an explicit recipient) and governs how and when messages are dispatched. Separating campaigns from sendouts lets you reuse the same campaign template across multiple dispatches, recurring digests, or automated welcome sequences while keeping per-sendout analytics isolated.
 
 <Screenshot
   lightSrc="/images/campaign/campaign-sendouts-light.png"
@@ -40,10 +40,10 @@ flowchart LR
 
 When a sendout starts:
 
-1. **Audience materialization**: `CampaignDispatcher` resolves active subscribers from the selected Mailing Lists and/or `SegmentEvaluator`, deduplicates by normalized email, and excludes any address present in `campaign_suppressions`.
-2. **Recipient rows**: Each eligible recipient is written to `campaign_sendout_recipients` in `pending` state with a unique recipient token.
-3. **Batch execution**: `ProcessSendoutBatchQueue` claims batches sized by `batch_size` (default `50`), respects `throttle_per_minute`, renders personalized HTML/plaintext via `CampaignRenderer`, and sends via `WireMail`.
-4. **Retry & dead-letter handling**: Transient transport failures are retried up to `max_send_retries` with exponential backoff before marking the recipient row `failed` and recording the diagnostic error.
+1. **Audience materialization**: `SendoutDispatcher` resolves active subscribers from the selected Mailing Lists and/or `SegmentEvaluator`, deduplicates by normalized email, and excludes any address present in `campaign_suppressions`.
+2. **Recipient rows**: Each eligible recipient is written to `campaign_sendout_recipients` in `queued` state.
+3. **Batch execution**: `ProcessSendoutBatchQueue` claims batches sized by `batch_size` (default `50`), respects `batch_delay_seconds`, renders personalized HTML/plaintext via `CampaignRenderer`, and sends via `WireMail`.
+4. **Retry & dead-letter handling**: Transient transport failures are retried up to `max_retries` with exponential backoff before marking the recipient row `failed` and recording the diagnostic error.
 
 <Aside type="note" title="Synchronous vs. Queued Dispatch">
   In production, run the `processwire-console` queue worker (`wire queue:work`) so large broadcasts process asynchronously without hitting PHP web timeouts. For small lists or debugging, pass `--sync` to `php vendor/bin/wire campaign:send --sendout=<uuid> --sync`.
@@ -87,15 +87,15 @@ declare(strict_types=1);
 
 namespace ProcessWire;
 
-$campaign = \Totoglu\Campaign\Campaign::requireInstance($wire);
-$sendout = $wire->entries->findOne('type=campaign-sendout, name=summer-2026-launch');
+$campaign = \ProcessWire\Campaign::requireInstance($wire);
+$sendout = $wire->entries->findOne('type=campaign-sendouts, name=summer-2026-launch');
 
 if ($sendout !== null) {
 	// Dispatch immediately (queues ProcessSendoutBatchQueue batches)
 	$campaign->sendNow($sendout);
 
-	// Or schedule for a future UTC timestamp
-	$campaign->scheduleSendout($sendout, '2026-06-15 08:00:00');
+	// Or schedule for a future UTC Unix timestamp
+	$campaign->scheduleSendout($sendout, strtotime('2026-06-15 08:00:00 UTC') ?: (time() + 3600));
 }
 ```
 

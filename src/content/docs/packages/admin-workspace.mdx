@@ -1,12 +1,12 @@
 ---
 title: The Admin Workspace
-description: Tour every view inside Setup -> Packages across Distribution, Licensing & Ledger, and Configuration.
+description: Tour every view inside Setup -> Packages across Distribution, Operations, and Configuration.
 ---
 
 import Screenshot from '../../../components/Screenshot.astro';
 import NextSteps from '../../../components/NextSteps.astro';
 
-`ProcessPackages` provides a dedicated React + Inertia workspace at **Setup -> Packages** organized into three sidebar groups: **Distribution** (`Overview`, `Packages`, `Releases`, `License Tiers`, `Bundles & Passes`), **Licensing & Ledger** (`Licenses`, `Composer Tokens`, `Domain Activations`, `Billing Ledger`, `Download Log`), and **Configuration** (`Registry Settings`).
+`ProcessPackages` provides a dedicated React + Inertia workspace at **Setup -> Packages** organized into three sidebar groups: **Distribution** (`Overview`, `Packages`, `Releases`, `License Tiers`, `Bundles & Passes`), **Operations** (`Licenses`, `Composer Tokens`, `Domain Activations`, `Billing Ledger`, `Download Log`), and **Configuration** (`Settings`).
 
 ## Overview & Endpoints
 
@@ -55,7 +55,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   caption="Inspect versioned archives, toggle prerelease or yanked flags, and monitor release download counts."
 />
 
-## Licenses, Domain Activations & Registry Settings
+## Licenses, Domain Activations & Settings
 
 **Licenses** shows issued customer keys by masked hint (`PKG-...-XXXX`), model, status, and `updates_until` date.
 
@@ -75,13 +75,13 @@ import NextSteps from '../../../components/NextSteps.astro';
   caption="Track production and staging activations with module version telemetry and last-seen timestamps."
 />
 
-**Registry Settings** configures route prefixes (`/portal`, `/composer`, `/packages/download`, `/packages/api`, `/packages/webhooks`), default vendor namespace, portal rendering mode, default currency, and product/docs page template filters.
+**Settings** configures route prefixes (`/portal`, `/composer`, `/packages/download`, `/packages/api`, `/packages/webhooks`), default vendor namespace, portal rendering mode, default currency, and product/docs page template filters.
 
 <Screenshot
   lightSrc="/images/packages/packages-settings-light.png"
   darkSrc="/images/packages/packages-settings-dark.png"
-  alt="Packages Registry Settings showing brand title, vendor namespace, route prefixes, portal rendering mode, and template filters"
-  caption="Customize every registry prefix, portal mode, and ProcessWire template binding from Registry Settings."
+  alt="Packages Settings showing brand title, vendor namespace, route prefixes, portal rendering mode, and template filters"
+  caption="Customize every registry prefix, portal mode, and ProcessWire template binding from Settings."
 />
 
 <NextSteps

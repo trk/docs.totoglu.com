@@ -66,7 +66,7 @@ php vendor/bin/wire packages:sync --all --json
 />
 
 <Aside type="note" title="Verify Endpoint">
-  Installed modules verify license entitlement and register active hosts against `POST /packages/api/verify`, which enforces sliding-window rate limits in `entries_tbl_packages_rate_limits`.
+  Installed modules verify license entitlement and register active hosts against `POST /packages/api/verify`, which enforces fixed-window rate limits in `entries_tbl_packages_rate_limits`.
 </Aside>
 
 <NextSteps

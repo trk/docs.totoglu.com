@@ -23,14 +23,14 @@ The workspace sidebar organizes every operational view into three groups:
 | Group | View | Backing Store | Required Permission |
 | --- | --- | --- | --- |
 | **Messaging** | **Overview** | Aggregated KPIs + recent entries | `campaign-view` |
-| **Messaging** | **Campaigns** | `campaign` Entries collection | `campaign-view` (`campaign-manage` to edit) |
-| **Messaging** | **Sendouts** | `campaign-sendout` Entries collection | `campaign-view` (`campaign-manage` to dispatch) |
-| **Audience & Delivery** | **Mailing Lists** | `campaign-mailing-list` Entries collection | `campaign-view` (`campaign-manage` to edit) |
+| **Messaging** | **Campaigns** | `campaign-campaigns` Entries collection | `campaign-view` (`campaign-manage` to edit) |
+| **Messaging** | **Sendouts** | `campaign-sendouts` Entries collection | `campaign-view` (`campaign-manage` to dispatch) |
+| **Audience & Delivery** | **Mailing Lists** | `campaign-lists` Entries collection | `campaign-view` (`campaign-manage` to edit) |
 | **Audience & Delivery** | **Subscribers** | `campaign:subscriptions` SQL data provider | `campaign-view` (`campaign-manage` to subscribe/import) |
-| **Audience & Delivery** | **Segments** | `campaign-segment` Entries collection | `campaign-view` (`campaign-manage` to edit) |
+| **Audience & Delivery** | **Segments** | `campaign-segments` Entries collection | `campaign-view` (`campaign-manage` to edit) |
 | **Audience & Delivery** | **Suppressions** | `campaign:suppressions` SQL data provider | `campaign-view` (`campaign-manage` to add/remove) |
 | **Audience & Delivery** | **Event Log** | `campaign:events` SQL data provider | `campaign-view` |
-| **Configuration** | **Campaign Types** | `campaign-type` Entries collection | `campaign-view` (`campaign-admin` to edit) |
+| **Configuration** | **Types** | `campaign-types` Entries collection | `campaign-admin` |
 | **Configuration** | **Settings** | `campaign-settings` Entries singleton | `campaign-admin` |
 
 ## Role-Based Access Control (RBAC)
@@ -41,7 +41,7 @@ The workspace sidebar organizes every operational view into three groups:
 | --- | --- |
 | `campaign-view` | Read-only access to the Overview dashboard, Campaigns, Sendouts, Mailing Lists, Subscribers, Segments, Suppressions, Event Log, and delivery reports. |
 | `campaign-manage` | Full operational access to create, edit, duplicate, preview, test-send, schedule, and dispatch campaigns and sendouts, manage lists and segments, import/export CSV subscribers, and sync ProcessWire user roles. |
-| `campaign-admin` | Full administrative access including **Campaign Types** schema configuration, **Settings** (`campaign-settings`), ESP webhook secrets, and delivery throttling controls. |
+| `campaign-admin` | Full administrative access including **Types** schema configuration, **Settings** (`campaign-settings`), ESP webhook secrets, and delivery throttling controls. |
 
 <Aside type="note" title="ProcessWire Admin Navigation & Quick Jump">
   `ProcessCampaign::executeNavJSON()` populates the ProcessWire admin dropdown submenu dynamically based on the active user's permissions, and the workspace Quick Jump bar (`Cmd/Ctrl+K`) lets operators switch between views and records without leaving the shell.
@@ -62,10 +62,10 @@ Because subscriber rows, recipient logs, tracking events, and suppression entrie
 Operational buttons in the workspace invoke CSRF-protected `ProcessCampaign` endpoints:
 
 - **Preview (`executePreview`)**: Renders a campaign in desktop or mobile viewport with a real or sample contact merged into placeholders.
-- **Send Test (`executeSendTest`)**: Dispatches a single test message to one or more email addresses with `[TEST]` subject tagging.
+- **Send Test (`executeSendTest`)**: Dispatches a single test message to an email address with `[TEST]` subject tagging.
 - **Dispatch / Cancel Sendout**: Triggers `Campaign::sendNow()` or cancels an active/scheduled sendout.
-- **Sync User Roles**: Runs `SyncUserRolesQueue` (or synchronous sync) to mirror ProcessWire roles configured on mailing lists.
-- **Import / Export Subscribers**: Streams UTF-8 CSV imports with optional immediate confirmation and exports filtered subscriber lists via `TransferService`.
+- **Sync User Roles**: Synchronously mirrors ProcessWire roles configured on mailing lists and returns immediate counts (background sync on `Account` events runs via `SyncUserRolesQueue`).
+- **Import / Export Subscribers**: Streams UTF-8 CSV imports with optional immediate confirmation and exports filtered subscriber lists via `SubscriberTransferService`.
 
 <NextSteps
   items={[

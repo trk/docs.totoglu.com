@@ -65,15 +65,15 @@ Because `ProcessCampaign` depends on `Campaign`, uninstall `ProcessCampaign` fir
 Or via the ProcessWire Console CLI:
 
 ```bash
-php vendor/bin/wire module:uninstall ProcessCampaign --json
-php vendor/bin/wire module:uninstall Campaign --json
+php vendor/bin/wire module:uninstall --name=ProcessCampaign --json
+php vendor/bin/wire module:uninstall --name=Campaign --json
 ```
 
 ## What `___uninstall()` Removes vs. Preserves
 
 | Artifact | Behavior on Uninstall | Notes |
 | --- | --- | --- |
-| **Managed SQL Tables** (`campaign_subscriptions`, `campaign_sendout_recipients`, `campaign_events`, `campaign_suppressions`, `campaign_links`) | **Dropped** | Removed cleanly by `Campaign::___uninstall()` via `CampaignTables::dropTables()`. |
+| **Managed SQL Tables** (`campaign_subscriptions`, `campaign_sendout_recipients`, `campaign_events`, `campaign_suppressions`, `campaign_links`) | **Dropped** | Removed cleanly by `Campaign::___uninstall()` via `CampaignTableManager::dropTables()`. |
 | **RBAC Permissions** (`campaign-admin`, `campaign-manage`, `campaign-view`) | **Removed** | Deleted from ProcessWire permissions when `Campaign` uninstalls. |
 | **Admin Page** (`Setup > Campaigns`) | **Removed** | Deleted when `ProcessCampaign` uninstalls. |
 | **Module Cache & Metadata** | **Cleared** | Any `WireCache` entries scoped to `Campaign` are purged. |
@@ -86,7 +86,7 @@ php vendor/bin/wire module:uninstall Campaign --json
 
 ## Post-Uninstall Cleanup
 
-If you also want to remove the `Entries` blueprints or seeded entries created during testing, run the repository cleanup or delete the `campaign-*` entries from **Setup > Entries** while `Entries` remains installed.
+`Campaign::___uninstall()` automatically purges all `campaign-*` `Entries` types and entries. If you exported subscribers or backed up custom templates before uninstalling, archive those files safely outside the webroot.
 
 <NextSteps
   items={[

@@ -1,6 +1,6 @@
 ---
 title: Global Settings & Identity
-description: Reference all 5 tabs of Global SEO Settings (seo-settings) and all 4 tabs of Site Identity & Schema.org (seo-identity) with Aegean Voyages examples.
+description: Reference all 5 tabs of Settings (seo-settings) and all 4 tabs of Site Identity & Schema.org (seo-identity) with Aegean Voyages examples.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -9,16 +9,16 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 Global defaults and brand identity live in two revisioned `Entries` singletons (`revisions: 10`) under **Setup -> SEO -> Settings** and **Setup -> SEO -> Identity**. Both require the `seo-admin` permission.
 
-## Global SEO Settings (`seo-settings`)
+## Settings (`seo-settings`)
 
 <Screenshot
   lightSrc="/images/seo/seo-settings-light.png"
   darkSrc="/images/seo/seo-settings-dark.png"
   alt="Setup SEO Settings displaying General and Titles tab configured for Aegean Voyages with Site Name, Title Separator, Robots Directive, Environment Mode, Title Templates, Meta Description, Canonical Base URL, and Trailing Slash Policy"
-  caption="Global SEO Settings organizes site-wide metadata defaults, social fallbacks, scripts, sitemaps, and crawler files into five tabs."
+  caption="Settings organizes site-wide metadata defaults, social fallbacks, scripts, sitemaps, and crawler files into five tabs."
 />
 
-### Tab 1: General & Titles (`tab_general`)
+### Tab 1: General (`tab_general`)
 
 - **`site_name`** *(multi-language)*: Brand name exposed as `{site_name}` and `og:site_name` (for example, `Aegean Voyages`).
 - **`title_separator`**: Separator character for `{sep}` (`|`, `-`, `·`, `•`, `:`).
@@ -30,8 +30,10 @@ Global defaults and brand identity live in two revisioned `Entries` singletons (
 - **`canonical_base_url`**: Optional canonical origin (`https://aegeanvoyages.example`); defaults to the active ProcessWire HTTP host.
 - **`trailing_slash_policy`**: `preserve` (ProcessWire default), `enforce` (always end with `/`), or `strip` (remove trailing `/` except root).
 - **`site_icon`**: Square favicon/site icon (at least 48x48, recommended 512x512 PNG or SVG) emitted as `<link rel="icon">` tags. Supports the `Media` library when installed.
+- **`preview_in_page_edit`** *(default `false`)*: Opt-in toggle to show the Live Search & Social Preview panel below embedded SEO fields in ProcessWire Page Edit (`Setup -> SEO -> Content SEO` always shows the preview regardless of this toggle).
+- **`preview_in_entries`** *(default `false`)*: Opt-in toggle to show the Live Search & Social Preview panel inside `Entries` collection editors that include SEO fields (singleton settings blueprints are always excluded).
 
-### Tab 2: Social & Open Graph (`tab_social`)
+### Tab 2: Social (`tab_social`)
 
 - **`default_og_type`**: Fallback `og:type` (`website`, `article`, `product`).
 - **`default_twitter_card`**: Fallback X card layout (`summary_large_image`, `summary`).
@@ -70,9 +72,9 @@ Global defaults and brand identity live in two revisioned `Entries` singletons (
   caption="Site Identity populates the root #identity, #website, and #creator nodes across every page's JSON-LD @graph."
 />
 
-1. **Entity & Contact (`tab_entity`)**: `entity_type` (`Organization`, `Corporation`, `LocalBusiness`, `Hotel`, `TravelAgency`, `Person`), `entity_name`, `alternate_name`, `entity_description`, `entity_url`, `entity_logo`, `contact_email`, `contact_phone`, and `contact_type`.
-2. **Location & LocalBusiness (`tab_location`)**: `address_street`, `address_locality`, `address_region`, `address_postal_code`, `address_country` (ISO alpha-2), `geo_latitude`, `geo_longitude`, plus `price_range` and `opening_hours` (shown for `LocalBusiness`, `Hotel`, and `TravelAgency`).
-3. **Socials & `@graph` (`tab_socials`)**: `social_profiles` (`sameAs` key/value URLs), `enable_breadcrumbs_schema` (default `true`), and optional `enable_website_search_action` + `website_search_url_template` (`/search/?q={search_term_string}`).
+1. **Profile & Contact (`tab_entity`)**: `entity_type` (`Organization`, `Corporation`, `LocalBusiness`, `Hotel`, `TravelAgency`, `Person`), `entity_name`, `alternate_name`, `entity_description`, `entity_url`, `entity_logo`, `contact_email`, `contact_phone`, and `contact_type`.
+2. **Location (`tab_location`)**: `address_street`, `address_locality`, `address_region`, `address_postal_code`, `address_country` (ISO alpha-2), `geo_latitude`, `geo_longitude`, plus `price_range` and `opening_hours` (shown for `LocalBusiness`, `Hotel`, and `TravelAgency`).
+3. **Social & Schema (`tab_socials`)**: `social_profiles` (`sameAs` key/value URLs), `enable_breadcrumbs_schema` (default `true`), and optional `enable_website_search_action` + `website_search_url_template` (`/search/?q={search_term_string}`).
 4. **Creator (`tab_creator`)**: `creator_type` (`Organization` or `Person`), `creator_name`, `creator_url`, and `creator_email` emitted as `#creator` in JSON-LD and used to auto-generate `/humans.txt`.
 
 <Aside type="note" title="Semantic SearchAction Only">

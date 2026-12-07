@@ -23,11 +23,11 @@ This walkthrough sets up search metadata, Schema.org structured data, and live p
      - Set **Site Name** to `Aegean Voyages` and **Title Separator** to `|`.
      - Set **Default Title Template** to `{title} {sep} {site_name}`.
      - Set **Canonical Base URL** to `https://aegeanvoyages.example`.
-     - Confirm **Enable Dynamic XML Sitemaps** and **Auto-Create 301 on Slug / URL Change** are enabled, then click **Save**.
+     - Confirm **XML Sitemaps** and **Auto-Redirect on URL Change** are enabled, then click **Save**.
 
      Next, open **Setup -> SEO -> Identity** (`seo-identity`):
-     - Choose **Primary Schema.org Entity Type** `TravelAgency`.
-     - Fill in **Organization / Person Name** (`Aegean Voyages Charter & Travel`), **Official Website URL**, contact details, and Marina location, then click **Save**.
+     - Choose **Type** `TravelAgency`.
+     - Fill in **Name** (`Aegean Voyages Charter & Travel`), **Website URL**, contact details, and Marina location, then click **Save**.
 
   3. **Render `$seo->render($page)` in your frontend layout**
 

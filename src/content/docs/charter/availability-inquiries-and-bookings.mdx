@@ -1,6 +1,6 @@
 ---
 title: Availability, Inquiries & Bookings
-description: Manage Kanban Inquiries & Quotes, Bookings & Calendar, half-open AvailabilityEngine checks, BookingWorkflowService conversions, payment milestones, option hold expiration, and CharterNotifier emails.
+description: Manage Kanban Inquiries & Quotes, Bookings, half-open AvailabilityEngine checks, BookingWorkflowService conversions, payment milestones, option hold expiration, and CharterNotifier emails.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -20,13 +20,13 @@ import NextSteps from '../../../components/NextSteps.astro';
 
 Track inbound leads across `InquiryStage` (`New`, `Qualified`, `Quoted`, `Negotiation`, `OptionPlaced`, `Won`, `Lost`), attach multiple yacht comparison options (`quote_options`), and convert an inquiry (or a chosen `quote_option_id`) into a locked `Option` booking in one click (`./convert-inquiry/` or `BookingWorkflowService::convertInquiryToBooking()`).
 
-## 2. Bookings & Calendar (`./bookings/`)
+## 2. Bookings (`./bookings/`)
 
 <Screenshot
   lightSrc="/images/charter/charter-bookings-light.png"
   darkSrc="/images/charter/charter-bookings-dark.png"
   alt="Setup Charter Bookings and Calendar Month view showing December 2026 option holds and confirmed charters with Month, Week, Agenda, Timeline, Kanban, and Table switchers"
-  caption="Bookings & Calendar visualizes charters, maintenance dry-docks, and owner-use blocks across Month, Week, Agenda, Timeline, Kanban, and Table views."
+  caption="Bookings visualizes charters, maintenance dry-docks, and owner-use blocks across Month, Week, Agenda, Timeline, Kanban, and Table views."
 />
 
 - **Half-Open Availability (`AvailabilityEngine`):** Evaluates `[check_in, check_out)` intervals (`isAvailable()`, `findConflicts()`, `findUnavailableYachtRefs()`) across blocking `BookingStatus` cases (`Option`, `Confirmed`, `DepositPaid`, `BalancePaid`, `Completed`) and all `BookingType`s (`Charter`, `Maintenance`, `OwnerUse`). Same-day `09:00` checkout and `17:00` checkin never conflict.

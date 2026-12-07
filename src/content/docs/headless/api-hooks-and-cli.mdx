@@ -1,6 +1,6 @@
 ---
 title: PHP API, Hooks & CLI
-description: Complete reference for ProcessWire\Headless methods, Headless::registerProviders and Headless::clearCache hooks, all 4 headless:* CLI commands and flags, DeliverHeadlessWebhookQueue, and troubleshooting.
+description: Complete reference for ProcessWire\Headless methods, Headless::registerProviders, Headless::resolveUserScopes, and Headless::clearCache hooks, all 4 headless:* CLI commands and flags, DeliverHeadlessWebhookQueue, and troubleshooting.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -23,6 +23,7 @@ Resolve `Headless` via `ProcessWire\Headless::requireInstance($wire)` (or `$this
 | Hook | Arguments & Return | Timing | What It Does |
 | --- | --- | --- | --- |
 | `Headless::registerProviders` | `(): void` | After | Invoked during `ready()` and `resetState()` so site code or modules register `ResourceBlueprint`s, `HeadlessAction`s, `HeadlessProviderInterface`s, `FieldTransformerInterface`s, scopes, and webhook events. |
+| `Headless::resolveUserScopes` | `(User $user, array $scopes): array` | After | Hookable seam allowing installed modules or site code to augment default scopes granted to non-superuser users during JWT token issuance/refresh and browser session authentication. |
 | `Headless::clearCache` | `(): void` | After | Fires when Headless API and provider caches are flushed via the Overview UI or `$headless->clearCache()`. |
 | `ProcessHeadless::translations` | `(): array` | After | Returns the localized UI string map for the **Setup -> Headless** React workspace. |
 
@@ -49,6 +50,16 @@ $wire->addHookAfter('Headless::registerProviders', function (HookEvent $event): 
 
 $wire->addHookAfter('Headless::clearCache', function (HookEvent $event): void {
 	$event->wire()->log->save('headless', 'Headless API schema and route caches were flushed.');
+});
+
+$wire->addHookAfter('Headless::resolveUserScopes', function (HookEvent $event): void {
+	/** @var User $user */
+	$user = $event->arguments(0);
+	$scopes = (array) $event->return;
+	if ($user->hasRole('fleet-editor') && !in_array('entries:write', $scopes, true)) {
+		$scopes[] = 'entries:write';
+		$event->return = $scopes;
+	}
 });
 ```
 

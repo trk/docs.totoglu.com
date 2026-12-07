@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-05T21:50:06.954Z",
+  "generatedAt": "2026-12-07T12:59:48.963Z",
   "totalModules": 28,
   "documentedCount": 26,
   "gettingStartedIconSvg": "<svg aria-hidden=\"true\"\n  xmlns=\"http://www.w3.org/2000/svg\"\n  width=\"18\"\n  height=\"18\"\n  viewBox=\"0 0 24 24\"\n  fill=\"none\"\n  stroke=\"currentColor\"\n  stroke-width=\"2\"\n  stroke-linecap=\"round\"\n  stroke-linejoin=\"round\"\n \n>\n  <path stroke=\"none\" d=\"M0 0h24v24H0z\" fill=\"none\" />\n  <path d=\"M19 4v16h-12a2 2 0 0 1 -2 -2v-12a2 2 0 0 1 2 -2h12\" />\n  <path d=\"M19 16h-12a2 2 0 0 0 -2 2\" />\n  <path d=\"M9 8h6\" />\n</svg>",
@@ -93,7 +93,7 @@
       "documented": true,
       "pageCount": 13,
       "assetCount": 0,
-      "version": "0.1.7",
+      "version": "0.1.8",
       "link": "/inertia/"
     },
     {
@@ -220,7 +220,7 @@
       "documented": true,
       "pageCount": 21,
       "assetCount": 20,
-      "version": "0.2.1",
+      "version": "0.2.2",
       "link": "/entries/"
     },
     {
@@ -260,7 +260,7 @@
       "documented": true,
       "pageCount": 15,
       "assetCount": 18,
-      "version": "0.1.4",
+      "version": "0.1.5",
       "link": "/contacts/"
     },
     {
@@ -282,7 +282,7 @@
       "documented": true,
       "pageCount": 13,
       "assetCount": 14,
-      "version": "0.1.7",
+      "version": "0.1.8",
       "link": "/account/"
     },
     {
@@ -304,7 +304,7 @@
       "documented": true,
       "pageCount": 16,
       "assetCount": 20,
-      "version": "0.2.7",
+      "version": "0.2.8",
       "link": "/blocks/"
     },
     {
@@ -326,7 +326,7 @@
       "documented": true,
       "pageCount": 17,
       "assetCount": 18,
-      "version": "1.0.0",
+      "version": "1.0.1",
       "link": "/media/"
     },
     {
@@ -348,7 +348,7 @@
       "documented": true,
       "pageCount": 13,
       "assetCount": 12,
-      "version": "0.1.9",
+      "version": "0.2.0",
       "link": "/navigation/"
     },
     {
@@ -370,7 +370,7 @@
       "documented": true,
       "pageCount": 16,
       "assetCount": 16,
-      "version": "0.2.5",
+      "version": "0.2.6",
       "link": "/seo/"
     },
     {
@@ -392,7 +392,7 @@
       "documented": true,
       "pageCount": 14,
       "assetCount": 16,
-      "version": "0.3.5",
+      "version": "0.3.6",
       "link": "/forms/"
     },
     {
@@ -415,7 +415,7 @@
       "documented": true,
       "pageCount": 15,
       "assetCount": 20,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/campaign/"
     },
     {
@@ -437,7 +437,7 @@
       "documented": true,
       "pageCount": 12,
       "assetCount": 10,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/currency/"
     },
     {
@@ -461,7 +461,7 @@
       "documented": true,
       "pageCount": 17,
       "assetCount": 16,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/payments/"
     },
     {
@@ -511,7 +511,7 @@
       "documented": true,
       "pageCount": 14,
       "assetCount": 16,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/charter/"
     },
     {
@@ -557,7 +557,7 @@
       "documented": true,
       "pageCount": 13,
       "assetCount": 16,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/packages/"
     },
     {
@@ -579,7 +579,7 @@
       "documented": true,
       "pageCount": 14,
       "assetCount": 18,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/ai/"
     },
     {
@@ -601,7 +601,7 @@
       "documented": true,
       "pageCount": 13,
       "assetCount": 12,
-      "version": "0.1.0",
+      "version": "0.1.1",
       "link": "/headless/"
     }
   ],

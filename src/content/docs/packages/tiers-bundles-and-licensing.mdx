@@ -14,7 +14,7 @@ Packages separates reusable **License Tiers** (`packages-tiers`) from per-packag
 Define standard commercial structures once in `packages-tiers` (for example `single`, `pro`, `agency`):
 
 - **License Model:** `one_time_updates`, `subscription`, `lifetime`, or `trial`.
-- **Quotas:** Maximum production sites (`max_sites`), team seats (`max_seats`), and `update_days` (for example `365`).
+- **Quotas:** Maximum production sites (`max_domains`), team seats (`max_seats`), and `updates_days` (for example `365`).
 - **Renewal Discount:** Percentage discount applied when renewing a `one_time_updates` license before expiry.
 
 On each `packages-items` entry, map tier keys to concrete prices in `tier_prices` so different modules can share the same tier definitions at different price points.
@@ -45,11 +45,12 @@ $granted = $packages->grantLicense([
 $license = $granted['licenses'][0]['license'];
 
 // Renew update access, upgrade tier, or record a billing ledger entry
-$packages->renewLicense($license->id, days: 365);
+$packages->renewLicense($license->id, null, null, 365);
 $packages->upgradeLicense($license->id, 'agency');
 $packages->recordBillingRecord([
     'license_id' => $license->id,
-    'amount_minor' => 19900,
+    'owner_email' => 'claire@riviera-brokerage.example',
+    'amount_cents' => 19900,
     'currency' => 'EUR',
     'external_ref' => 'ord_aegean_2026_104',
 ]);
@@ -59,7 +60,7 @@ $packages->recordBillingRecord([
 
 When a site verifies a license via `POST /packages/api/verify`, Packages normalizes the host and classifies it:
 
-- **Production Domains:** Count against the license's `max_sites` quota (for example `aegeanvoyages.example`).
+- **Production Domains:** Count against the license's `max_domains` quota (for example `aegeanvoyages.example`).
 - **Exempt Dev/Staging Domains:** Hosts matching `localhost`, `127.0.0.1`, `::1`, `*.local`, `*.test`, `*.ddev.site`, `dev.*`, or `staging.*` are logged in `entries_tbl_packages_activations` for visibility without consuming production site slots.
 - **Strict Enforcement (`strict`):** When strict domain enforcement is enabled, verification requests that omit a domain are rejected with `domain_required`.
 

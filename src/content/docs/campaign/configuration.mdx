@@ -23,16 +23,16 @@ Global settings live in the `campaign-settings` singleton under **Setup > Campai
 | `default_from_name` | `string` | `Campaign` | Default sender display name when not overridden on a Campaign Type or Campaign. |
 | `default_from_email` | `email` | `noreply@<host>` | Validated sender email address. |
 | `default_reply_to` | `email` | `""` | Optional default Reply-To email address. |
-| `brand_name` | `string` | `Campaign` | Brand name injected into `{{brand.name}}` and default email layout headers. |
+| `brand_name` | `string` | `Campaign` | Brand name injected into `{{site.name}}` and default email layout headers. |
 | `brand_color` | `hex` | `#2563eb` | Six-digit hex accent color (`^#[0-9a-fA-F]{6}$`) used for buttons and links in Rich Text brand layouts. |
-| `brand_logo` | `image` | `""` | Optional brand logo resolved to an absolute HTTP(S) URL (`brandLogoUrl`). |
+| `brand_logo` | `image` | `""` | Optional brand logo resolved to an absolute HTTP(S) URL (`brandLogoUrl`) and rendered in both brand email layouts and public pages. |
 | `email_footer_html` | `html` | `""` | Default footer markup appended to Rich Text brand layouts (physical address, legal notice, `[unsubscribe]`). |
-| `route_prefix` | `string` | `/_campaign` | Public URL prefix for tracking, confirmation, unsubscribe, preferences, signup, and webhook routes (normalized via `CampaignSettings::normalizeRoutePrefix()` and indexed via `resolveConfiguredUrlPrefixes()`). |
 
 ## Tab 2: Delivery & Throttling (`tab_delivery`)
 
 | Setting Key | Type | Default | Description |
 |---|---|---|---|
+| `route_prefix` | `string` | `/_campaign` | Public URL prefix for tracking, confirmation, unsubscribe, preferences, signup, and webhook routes (normalized via `CampaignSettings::normalizeRoutePrefix()` and indexed via `resolveConfiguredUrlPrefixes()`). |
 | `batch_size` | `int` | `50` | Recipients processed per background queue batch (`1` to `1000`). |
 | `batch_delay_seconds` | `int` | `10` | Delay in seconds between consecutive batches (`0` to `3600`). |
 | `max_retries` | `int` | `3` | Maximum automatic retry attempts for transient mailer errors (`0` to `10`). |

@@ -47,7 +47,7 @@ $facets = $charter->fleet()->facets();
 
 ## 3. Frontend Routing & Entity Classes (`CharterRouter`)
 
-Configure `fleet_parent_page`, `destinations_parent_page`, or `fleet_templates` in **Charter Settings -> Routing & Yacht Refs**. `CharterRouter::resolve($page, $input)` evaluates 0/1/2 URL segments (throwing `Wire404Exception` on unknown or 3+ segment paths) and returns a `CharterRouteMatch` (`kind`, `isCanonical`, `canonicalUrl`, `yachtId`, `categoryId`, `destinationId`).
+Configure `fleet_parent_page`, `destinations_parent_page`, or `fleet_templates` in **Settings -> Routing**. `CharterRouter::resolve($page, $input)` evaluates 0/1/2 URL segments (throwing `Wire404Exception` on unknown or 3+ segment paths) and returns a `CharterRouteMatch` (`kind`, `isCanonical`, `canonicalUrl`, `yachtId`, `categoryId`, `destinationId`).
 
 Three typed entity classes expose localized URL helpers (`url()`, `httpUrl()`, `localUrl()`, `localHttpUrl()`, `localizedSlug()`):
 
