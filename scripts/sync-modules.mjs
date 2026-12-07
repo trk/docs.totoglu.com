@@ -294,6 +294,7 @@ async function syncFromGitHub() {
           assetCount: 0,
           version: null,
           repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
           link: `/${mod.slug}/`,
         });
         continue;
@@ -339,6 +340,7 @@ async function syncFromGitHub() {
         assetCount,
         version,
         repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
         link: topicLink,
       });
 
@@ -363,6 +365,7 @@ async function syncFromGitHub() {
         assetCount: 0,
         version: null,
         repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
         link: `/${mod.slug}/`,
       });
       continue;
@@ -400,6 +403,7 @@ async function syncFromGitHub() {
         assetCount: 0,
         version: null,
         repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
         link: `/${mod.slug}/`,
       });
       continue;
@@ -467,6 +471,7 @@ async function syncFromGitHub() {
       assetCount,
       version,
       repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
       link: topicLink,
     });
 
@@ -506,6 +511,7 @@ function syncFromLocal() {
         assetCount: 0,
         version: null,
         repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
         link: `/${mod.slug}/`,
       });
       continue;
@@ -541,6 +547,7 @@ function syncFromLocal() {
       assetCount,
       version,
       repoUrl: mod.repoUrl || null,
+      visibility: mod.visibility || 'public',
       link: topicLink,
     });
 

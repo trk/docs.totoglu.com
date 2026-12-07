@@ -20,6 +20,7 @@ interface ModuleEntry {
   assetCount: number;
   version: string | null;
   repoUrl?: string | null;
+  visibility?: 'public' | 'private';
   link: string;
 }
 
@@ -148,7 +149,7 @@ const grouped = MODULE_CATEGORIES.map((category) => {
                     <span class="pw-module-requires">
                       {mod.version ? `v${mod.version}` : (mod.requires.length > 0 ? `Requires: ${mod.requires.join(', ')}` : 'Standalone')}
                     </span>
-                    {mod.repoUrl && (
+                    {mod.repoUrl && mod.visibility !== 'private' && (
                       <a
                         href={mod.repoUrl}
                         class="pw-module-repo-link"

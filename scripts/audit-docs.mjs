@@ -638,6 +638,10 @@ function main() {
         allIssues.push(`${mod.moduleDir} is missing a valid repoUrl in docs-site/config/modules-catalog.mjs`);
       }
 
+      if (mod.visibility !== 'public' && mod.visibility !== 'private') {
+        allIssues.push(`${mod.moduleDir} is missing a valid visibility ('public' | 'private') in docs-site/config/modules-catalog.mjs`);
+      }
+
       if (/https:\/\/github\.com\/trk\/[^)\s"']+\/(?:blob|tree)\//i.test(combinedDocsText)) {
         allIssues.push(`${mod.moduleDir} docs/guide links to private GitHub blob/tree URL instead of local API.md / CLI docs`);
       }

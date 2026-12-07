@@ -17,6 +17,7 @@ export const MODULES_CATALOG = [
     title: 'Vite',
     packageName: 'trk/processwire-vite',
     repoUrl: 'https://github.com/trk/Vite',
+    visibility: 'public',
     category: 'Core & Frontend',
     tagline:
       'Asset bundling and hot module replacement adapter connecting Vite builds directly to ProcessWire templates.',
@@ -30,6 +31,7 @@ export const MODULES_CATALOG = [
     title: 'Htmx',
     packageName: 'trk/processwire-htmx',
     repoUrl: 'https://github.com/trk/Htmx',
+    visibility: 'public',
     category: 'Core & Frontend',
     tagline:
       'State-aware HTMX v4 request and response API with server-driven UI components and partial swaps for ProcessWire.',
@@ -43,6 +45,7 @@ export const MODULES_CATALOG = [
     title: 'InterventionImage',
     packageName: 'trk/intervention-image',
     repoUrl: 'https://github.com/trk/InterventionImage',
+    visibility: 'public',
     category: 'Core & Frontend',
     tagline:
       'Image processing engine with GD, Imagick, and libvips drivers, WebP and AVIF output, focal-point cropping, and LQIP.',
@@ -56,6 +59,7 @@ export const MODULES_CATALOG = [
     title: 'WireMailPHPMailer',
     packageName: 'trk/processwire-php-mailer',
     repoUrl: 'https://github.com/trk/WireMailPHPMailer',
+    visibility: 'public',
     category: 'Core & Frontend',
     tagline:
       'SMTP and transactional mail transport extending ProcessWire WireMail with PHPMailer.',
@@ -69,6 +73,7 @@ export const MODULES_CATALOG = [
     title: 'Inertia',
     packageName: 'trk/processwire-inertia',
     repoUrl: 'https://github.com/trk/Inertia',
+    visibility: 'public',
     category: 'Core & Frontend',
     tagline:
       'Server-driven Inertia.js v3 protocol adapter with deferred, merge, and scroll props, Vite versioning, and fault-tolerant SSR.',
@@ -82,6 +87,7 @@ export const MODULES_CATALOG = [
     title: 'React',
     packageName: 'trk/processwire-react',
     repoUrl: 'https://github.com/trk/React',
+    visibility: 'public',
     category: 'UI Runtime & Console',
     tagline:
       'Shared React 19, Inertia v3, and Tailwind CSS v4 admin runtime, form controls, rich text editor, media studio, and data viewports.',
@@ -95,6 +101,7 @@ export const MODULES_CATALOG = [
     title: 'ProcessReactExportProfile',
     packageName: 'trk/processwire-react-export-profile',
     repoUrl: 'https://github.com/trk/ProcessReactExportProfile',
+    visibility: 'public',
     category: 'UI Runtime & Console',
     tagline:
       'Site profile exporter with React admin UI, secret scrubbing, reusable presets, verification diagnostics, and CLI automation.',
@@ -108,6 +115,7 @@ export const MODULES_CATALOG = [
     title: 'WireConsole',
     packageName: 'trk/processwire-wireconsole',
     repoUrl: 'https://github.com/trk/WireConsole',
+    visibility: 'public',
     category: 'UI Runtime & Console',
     tagline:
       'Admin workspace under Setup -> Console for managing queues, scheduled tasks, migrations, seeders, and environment diagnostics.',
@@ -124,6 +132,7 @@ export const MODULES_CATALOG = [
     title: 'ProcessWire Console',
     packageName: 'trk/processwire-console',
     repoUrl: 'https://github.com/trk/processwire-console',
+    visibility: 'public',
     category: 'CLI & AI Packages',
     tagline:
       'Optional Composer CLI toolkit (vendor/bin/wire) with 75 commands for migrations, queues, cron schedules, seeders, testing, backups, and CMS ops.',
@@ -140,6 +149,7 @@ export const MODULES_CATALOG = [
     title: 'ProcessWire Boost',
     packageName: 'trk/processwire-boost',
     repoUrl: 'https://github.com/trk/processwire-boost',
+    visibility: 'public',
     category: 'CLI & AI Packages',
     tagline:
       'Optional AI context bridge and 28-tool JSON-RPC MCP server syncing ProcessWire schemas, guidelines, and pw-* skills across 15 coding agents.',
@@ -153,6 +163,7 @@ export const MODULES_CATALOG = [
     title: 'Entries',
     packageName: 'trk/processwire-entries',
     repoUrl: 'https://github.com/trk/Entries',
+    visibility: 'private',
     category: 'Content Engine',
     tagline:
       'Declarative YAML and PHP blueprint content modeling for Singles, Collections, repeatable Blocks, Fieldsets, and Managed Tables.',
@@ -166,6 +177,7 @@ export const MODULES_CATALOG = [
     title: 'Mystique',
     packageName: 'trk/mystique',
     repoUrl: 'https://github.com/trk/Mystique',
+    visibility: 'public',
     category: 'Content Engine',
     tagline:
       'Config-driven dynamic field builder and queryable JSON storage module with reusable @fieldset partials, native Page/Image/File subfields, and multi-language selectors.',
@@ -179,6 +191,7 @@ export const MODULES_CATALOG = [
     title: 'Contacts',
     packageName: 'trk/processwire-contacts',
     repoUrl: 'https://github.com/trk/Contacts',
+    visibility: 'private',
     category: 'Identity & Contacts',
     tagline:
       'Shared people, organizations, memberships, communication channels, timeline notes, deduplication, and GDPR privacy tools.',
@@ -192,6 +205,7 @@ export const MODULES_CATALOG = [
     title: 'Account',
     packageName: 'trk/processwire-account',
     repoUrl: 'https://github.com/trk/Account',
+    visibility: 'private',
     category: 'Identity & Contacts',
     tagline:
       'Customer authentication, registration, magic links, 6-digit OTP, passkeys, TOTP MFA, OAuth/OIDC, and active session governance.',
@@ -205,6 +219,7 @@ export const MODULES_CATALOG = [
     title: 'Blocks',
     packageName: 'trk/processwire-blocks',
     repoUrl: 'https://github.com/trk/Blocks',
+    visibility: 'private',
     category: 'Content & Marketing',
     tagline:
       'Modular page and layout block engine with global layouts, reusable blocks, presets, dynamic content, and context-aware caching.',
@@ -218,6 +233,7 @@ export const MODULES_CATALOG = [
     title: 'Media',
     packageName: 'trk/processwire-media',
     repoUrl: 'https://github.com/trk/Media',
+    visibility: 'private',
     category: 'Content & Marketing',
     tagline:
       'Centralized digital asset management with pluggable S3/FTP/local storage, private vaults, crop presets, usage tracking, and galleries.',
@@ -231,6 +247,7 @@ export const MODULES_CATALOG = [
     title: 'Navigation',
     packageName: 'trk/processwire-navigation',
     repoUrl: 'https://github.com/trk/Navigation',
+    visibility: 'public',
     category: 'Content & Marketing',
     tagline:
       'Admin-managed navigation trees, dynamic target resolvers, semantic menu markup, and Schema.org breadcrumbs.',
@@ -244,6 +261,7 @@ export const MODULES_CATALOG = [
     title: 'Seo',
     packageName: 'trk/processwire-seo',
     repoUrl: 'https://github.com/trk/Seo',
+    visibility: 'private',
     category: 'Content & Marketing',
     tagline:
       'Layered search metadata, Schema.org JSON-LD, XML sitemaps, URL redirects, and 404 monitoring for ProcessWire.',
@@ -257,6 +275,7 @@ export const MODULES_CATALOG = [
     title: 'Forms',
     packageName: 'trk/processwire-forms',
     repoUrl: 'https://github.com/trk/Forms',
+    visibility: 'private',
     category: 'Content & Marketing',
     tagline:
       'Visual multi-step form builder with conditional logic, spam protection, email notifications, webhooks, and submission workflows.',
@@ -270,6 +289,7 @@ export const MODULES_CATALOG = [
     title: 'Campaign',
     packageName: 'trk/processwire-campaign',
     repoUrl: 'https://github.com/trk/Campaign',
+    visibility: 'private',
     category: 'Content & Marketing',
     tagline:
       'Email marketing campaigns, mailing lists, dynamic segmentation, scheduled and automated sendouts, double opt-in, and webhooks.',
@@ -283,6 +303,7 @@ export const MODULES_CATALOG = [
     title: 'Currency',
     packageName: 'trk/processwire-currency',
     repoUrl: 'https://github.com/trk/Currency',
+    visibility: 'public',
     category: 'Commerce & Payments',
     tagline:
       'Exact integer minor-unit money arithmetic, ECB and TCMB exchange rate sync, historical FX lookup, and locale formatting.',
@@ -296,6 +317,7 @@ export const MODULES_CATALOG = [
     title: 'Payments',
     packageName: 'trk/processwire-payments',
     repoUrl: 'https://github.com/trk/Payments',
+    visibility: 'private',
     category: 'Commerce & Payments',
     tagline:
       'Unified payment orchestration for charges, captures, refunds, recurring subscriptions, hosted payment links, webhook routing, and official Stripe, Paddle, PayPal, and iyzico drivers.',
@@ -308,6 +330,7 @@ export const MODULES_CATALOG = [
     slug: 'commerce',
     title: 'Commerce',
     packageName: 'trk/processwire-commerce',
+    visibility: 'private',
     category: 'Commerce & Payments',
     tagline:
       'Multi-store e-commerce engine with product variants, atomic 4-bucket inventory, pricing rules, checkout, orders, and returns.',
@@ -321,6 +344,7 @@ export const MODULES_CATALOG = [
     title: 'Charter',
     packageName: 'trk/processwire-charter',
     repoUrl: 'https://github.com/trk/Charter',
+    visibility: 'private',
     category: 'Booking & Distribution',
     tagline:
       'Yacht charter operations with fleet search, seasonal pro-rata pricing, rate matrices, availability locking, and shareable proposals.',
@@ -333,6 +357,7 @@ export const MODULES_CATALOG = [
     slug: 'tour',
     title: 'Tour',
     packageName: 'trk/processwire-tour',
+    visibility: 'private',
     category: 'Booking & Distribution',
     tagline:
       'Tour catalog, multi-duration options, departure schedules, capacity management, pickup zones, bookings, and live manifests.',
@@ -346,6 +371,7 @@ export const MODULES_CATALOG = [
     title: 'Packages',
     packageName: 'trk/processwire-packages',
     repoUrl: 'https://github.com/trk/Packages',
+    visibility: 'private',
     category: 'Booking & Distribution',
     tagline:
       'Private Composer v2 package registry, versioned ZIP archives, repository mirroring, commercial licenses, and customer portal.',
@@ -359,6 +385,7 @@ export const MODULES_CATALOG = [
     title: 'Ai',
     packageName: 'trk/processwire-ai',
     repoUrl: 'https://github.com/trk/Ai',
+    visibility: 'private',
     category: 'AI & Headless APIs',
     tagline:
       'Multi-provider AI engine with failover key pools, structured content generation, contextual translation, media analysis, and vectors.',
@@ -372,6 +399,7 @@ export const MODULES_CATALOG = [
     title: 'Headless',
     packageName: 'trk/processwire-headless',
     repoUrl: 'https://github.com/trk/Headless',
+    visibility: 'private',
     category: 'AI & Headless APIs',
     tagline:
       'Full and hybrid REST API gateway with OpenAPI 3.1 schemas, declarative resource blueprints, multi-guard auth, and webhooks.',

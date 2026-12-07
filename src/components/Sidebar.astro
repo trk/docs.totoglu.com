@@ -21,12 +21,12 @@ const activeModule = manifest.modules.find((m) => m.documented && m.slug === act
     )}
   </div>
   <ModuleTopicsDropdown />
-  {(activeModule?.packageName || activeModule?.repoUrl) && (
+  {(activeModule?.packageName || (activeModule?.repoUrl && activeModule?.visibility !== 'private')) && (
     <div class="pw-sidebar-meta">
       {activeModule?.packageName && (
         <span class="pw-sidebar-package" title={activeModule.packageName}>{activeModule.packageName}</span>
       )}
-      {activeModule?.repoUrl && (
+      {activeModule?.repoUrl && activeModule?.visibility !== 'private' && (
         <a
           href={activeModule.repoUrl}
           class="pw-sidebar-repo-link"
