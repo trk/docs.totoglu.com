@@ -46,7 +46,7 @@ Define one default site voice (`is_default`) or specialized voices per audience 
 
 Built-in assistants (`SEO & Search Optimizer`, `Contextual Localizer`, `Editorial Copywriter`, `Structured Content & Block Composer`, `Visual Accessibility & Media Intelligence`, `Pre-Publish Editorial Auditor`, and `Knowledge & Site Search Assistant`) work immediately inside:
 
-- **Page Edit & Entry Edit (`InputfieldAiChat`):** Embeds a self-contained AI drawer (`dist/InputfieldAiChat.{js,css}`) backed by `ConversationService` so editors chat with context from the current page and review field diffs via `ProposalApplier` before saving.
+- **Page Edit & Entry Edit (`InputfieldAiChat` & `Entries` Studio Drawer):** On ProcessWire page editors, `AiStudioHookBridge` injects an inline **AI** tab (`embedMode: 'tab'`). On `Entries` (`DualSourceRecordEditor` / `ProcessEntries`) screens, `Ai` hooks `Entries::collectEditorExtensions` (`tabs` and `headerActions` slots) to mount `Ai/Studio` as a docked slide-over drawer (`embedMode: 'drawer'`). Both modes share `ConversationService`, `ProposalApplier` field diffs, and `Media & Vision` targeting (including external `Media` assets addressed by `assetId`).
 - **Editorial Sandbox:** Test prompts, rules, and field proposals safely in **Setup -> AI -> Editorial Sandbox**.
 
 ## Bulk Editorial Operations (`BulkEditorialService`)

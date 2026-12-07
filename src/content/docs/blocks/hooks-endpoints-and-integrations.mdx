@@ -105,7 +105,7 @@ All cross-module bridges live strictly under `site/modules/Blocks/src/Integratio
 | `Forms` | Populates `form.form_slug` options, attaches `FormsFrontend.{css,js}`, and disables caching (`cacheable: false`) on compositions containing rendered forms so CSRF tokens never share caches. |
 | `Seo` | Hooks `Seo::resolve` to backfill empty meta descriptions and OpenGraph images from `PlainHtmlExtractor`. |
 | `Headless` | Registers `BlocksHeadlessProvider` (`blocks:read` scope) exposing `GET /api/v1/blocks/resolve`, `/api/v1/blocks/layouts/{handle}`, `/api/v1/blocks/panels/{handle}`, and `/api/v1/blocks/smart`, plus OpenAPI 3.1 schemas and scoped TypeScript definitions. |
-| `Media` | Bridges `FieldtypeMedia`, `MediaAssetItem`, and `MediaAssetArray` via `MediaProviderBridge` for field mapping, page conditions, focal-point WebP `srcset`, and `media:<uuid>` cache tags. |
+| `Media` | Bridges `FieldtypeMedia`, `MediaAssetItem`, `MediaAssetArray`, and `Entries` external media references (`OBJ_EXTERNAL_MEDIA` via `ExternalMediaBridgeInterface`) through `MediaProviderBridge` for field mapping, page conditions, focal-point WebP `srcset`, and `media:<uuid>` cache tags/invalidation. |
 | `Vite` | Connects `BlockAssetRegistry::vite()` / `$renderer->useVite()` to `Totoglu\Vite\Vite` with HMR `@vite/client` deduplication, manifest chunk deduplication, SRI hashes, and CSP nonces. |
 | `Inertia` | Registers `BlocksFieldDataProvider` emitting `BlocksInertiaPayload`, `BlockPageComposition`, `BlockNode`, and `BlockSmartPayload` TypeScript types. |
 

@@ -59,6 +59,7 @@ Isolated under `site/modules/Media/src/Integration/<Target>/` and auto-booted la
 
 | Module(s) | Automatic Integration Behavior |
 |---|---|
+| `Entries` | Provides `EntriesMediaBridge` (`$media->entriesMediaBridge()`, implementing `ExternalMediaBridgeInterface`) for hybrid local + `OBJ_EXTERNAL_MEDIA` storage and `EntryItem::resolveMedia()`, and hooks `Entries::deleted` so `UsageTracker` removes dangling asset usage rows automatically |
 | `Ai` | Registers AI image analysis (`alt`, `caption`, `tags`, `credit`) and text-to-image generation handlers |
 | `Headless` | Exposes published public assets, transform URLs, and `responsive` payloads (`src`, `srcset`, `sources`, `sizes`, `lqip`, `dominantColor`, `focalCss`) while strictly excluding private vaults and embargoed assets |
 | `Seo` | Hooks `Seo::resolve` to enrich `SeoBag` social previews with an immediate `1200x630` JPEG focus-point `og_card` crop and localized `alt` |

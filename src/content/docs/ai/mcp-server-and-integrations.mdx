@@ -1,6 +1,6 @@
 ---
 title: MCP Server & Sibling Integrations
-description: Expose ProcessWire tools over HTTP (/_ai/mcp) and stdio (ai:mcp) JSON-RPC 2.0 MCP with hashed pwai_* Bearer keys, and explore all 6 sibling module integrations.
+description: Expose ProcessWire tools over HTTP (/_ai/mcp) and stdio (ai:mcp) JSON-RPC 2.0 MCP with hashed pwai_* Bearer keys, and explore all 7 sibling module integrations.
 ---
 
 import { Aside } from '@astrojs/starlight/components';
@@ -35,16 +35,17 @@ php vendor/bin/wire ai:mcp --user=editor --read-only --modules=pages,entries
 
 See the full flag table for `ai:mcp` (`--user`, `--scopes`, `--modules`, `--read-only`, `--write-mode`, `--allow-destructive`) in [PHP API, Hooks & CLI](/ai/api-hooks-and-cli/).
 
-## All 6 Optional Sibling Integrations (`src/Integration/*`)
+## All 7 Optional Sibling Integrations (`src/Integration/*`)
 
-Whenever a sibling `Entries`-dependent module is installed, `AI` boots its isolated adapter automatically with zero cross-module coupling when absent:
+Whenever a sibling module is installed, `AI` boots its isolated adapter automatically with zero cross-module coupling when absent:
 
 | Sibling Module | Integration Adapter Capabilities |
 | --- | --- |
 | **`Blocks`** | Resolves registered block JSON schemas (`Ai::resolveBlockSchemas`), composes valid block trees via `compose()`, and audits block content. |
 | **`Forms`** | Classifies and triages incoming form submissions via `Ai::classifySubmission` (spam detection, intent routing, priority tagging). |
 | **`Headless`** | Exposes authenticated REST endpoints at `/api/v1/ai/*` and `/api/v1/mcp` through `Headless`'s auth middleware (JWT/PAT/HMAC/Session). |
-| **`Media`** | Adds one-click AI alt text, caption, focal point analysis (`analyzeImage()`), and AI image generation (`generateImage()`) inside the Media workspace. |
+| **`Media`** | Adds one-click AI alt text, caption, focal point analysis (`analyzeImage()`), external `assetId` media targeting in `Media & Vision`, and AI image generation (`generateImage()`) inside the Media workspace. |
+| **`Mystique`** | Reads, writes, and localizes structured `FieldtypeMystique` JSON subfields cleanly inside Editorial Studio, Compose, and Localize workflows. |
 | **`Navigation`** | Localizes navigation menu items and labels across active ProcessWire languages via `Ai::localizeMenu`. |
 | **`Seo`** | Grounds SEO metadata optimization (`SEO & Search Optimizer` assistant) across `seo.*` fields while protecting `robots_noindex`, canonical URLs, and sitemap flags. |
 
@@ -54,7 +55,7 @@ Whenever a sibling `Entries`-dependent module is installed, `AI` boots its isola
 
 <NextSteps
   items={[
-    { title: 'PHP API, Hooks & CLI', href: '/ai/api-hooks-and-cli/', description: 'Reference all 21 Ai hooks, all 8 CLI commands and flags, 4 queues, and PruneAiUsageLogsTask.' },
+    { title: 'PHP API, Hooks & CLI', href: '/ai/api-hooks-and-cli/', description: 'Reference all 23 Ai hooks, all 8 CLI commands and flags, 4 queues, and PruneAiUsageLogsTask.' },
     { title: 'Permissions & Security', href: '/ai/permissions-and-security/', description: 'Review the 5 RBAC permissions and SecretBox credential handling.' },
   ]}
 />

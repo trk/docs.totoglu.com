@@ -20,7 +20,7 @@ Account adapts to any ProcessWire frontend architecture through three progressiv
 
 <Tabs>
   <TabItem label="Stage 1: Inertia (Default)">
-    With `frontendMode = 'inertia'`, Account automatically intercepts virtual routes under `/auth/*` (`login`, `register`, `magic`, `verify`, `forgot`, `reset`, `mfa`, `oauth/{slug}`, `oauth/{slug}/callback`) and `/account/*` (`overview`, `security`, `sessions`, `notifications`, `saved`, `billing`, `privacy`) and renders its built-in `Account/AuthScreen` and `Account/AccountScreen` Inertia pages. Zero ProcessWire pages or templates are required.
+    With `frontendMode = 'inertia'`, Account automatically intercepts virtual routes under `/auth/*` (`login`, `register`, `magic`, `verify`, `forgot`, `reset`, `mfa`, `oauth/{slug}`, `oauth/{slug}/callback`) and `/account/*` (`overview`, `security`, `sessions`, `notifications`, `saved`, `billing`, `privacy`, plus extensible `{accountPrefix}/{slug}` tabs registered via `portalTabs`) and renders its built-in `Account/AuthScreen` and `Account/AccountScreen` Inertia pages. Zero ProcessWire pages or templates are required.
   </TabItem>
   <TabItem label="Stage 2: Classic Server HTML">
     With `frontendMode = 'classic'`, render forms inside your existing `site/templates/*.php` layout using `$account->render()` and enqueue `getFrontendStyleAssets()` + `getFrontendScriptAssets()` (`dist/AccountFrontend.{js,css}`):
@@ -49,6 +49,13 @@ Account adapts to any ProcessWire frontend architecture through three progressiv
     ```
   </TabItem>
 </Tabs>
+
+## Extensible Portal Tabs (`portalTabs`)
+
+Sibling modules or project code can register additional self-service tabs under `{accountPrefix}/{slug}` without modifying `Account` by hooking `Account::flowProps` and appending entries to `$props['portalTabs']`:
+
+- `Account` automatically normalizes registered entries via `normalizePortalTabs()` and synchronizes document titles via `resolveScreenTitle()`.
+- Registered tabs render in both **Stage 1 Inertia (`AccountScreen`)** and **Stage 2 Classic HTML (`ClassicPhpResponder`)** with accessible tab labels and stack styles.
 
 ## Optional Sibling Module Integrations
 
