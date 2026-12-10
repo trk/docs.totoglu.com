@@ -36,8 +36,40 @@ function extractVersionFromPhp(phpSource) {
   return formatProcessWireVersion(match[1] ?? match[2]);
 }
 
+function extractVersionBySource(rawText, pattern) {
+  if (!rawText) {
+    return null;
+  }
+  if (pattern === 'console-bin') {
+    const m = rawText.match(/\$consoleVersion\s*=\s*['"]([^'"]+)['"]/);
+    return m ? formatProcessWireVersion(m[1]) : null;
+  }
+  if (pattern === 'php-const-version') {
+    const m = rawText.match(/\bconst\s+VERSION\s*=\s*['"]([^'"]+)['"]/);
+    return m ? formatProcessWireVersion(m[1]) : null;
+  }
+  if (pattern === 'json-release') {
+    try {
+      const parsed = JSON.parse(rawText);
+      return formatProcessWireVersion(parsed.release);
+    } catch {
+      return null;
+    }
+  }
+  return null;
+}
+
 function resolveLocalVersion(mod, fallbackVersion) {
   if (mod.sourceKind === 'package' && mod.packageDir) {
+    if (mod.versionSource?.file && mod.versionSource?.pattern) {
+      const sourcePath = path.join(repoRoot, mod.packageDir, mod.versionSource.file);
+      if (fs.existsSync(sourcePath)) {
+        const extracted = extractVersionBySource(fs.readFileSync(sourcePath, 'utf8'), mod.versionSource.pattern);
+        if (extracted) {
+          return extracted;
+        }
+      }
+    }
     const composerPath = path.join(repoRoot, mod.packageDir, 'composer.json');
     if (fs.existsSync(composerPath)) {
       try {
@@ -228,6 +260,13 @@ async function githubReadTextFile(owner, repo, filePath, ref, token) {
 
 async function resolveGitHubVersion(mod, owner, repo, defaultBranch, token, fallbackVersion) {
   if (mod.sourceKind === 'package') {
+    if (mod.versionSource?.file && mod.versionSource?.pattern) {
+      const sourceRaw = await githubReadTextFile(owner, repo, mod.versionSource.file, defaultBranch, token);
+      const extracted = extractVersionBySource(sourceRaw, mod.versionSource.pattern);
+      if (extracted) {
+        return extracted;
+      }
+    }
     const composerRaw = await githubReadTextFile(owner, repo, 'composer.json', defaultBranch, token);
     if (composerRaw) {
       try {

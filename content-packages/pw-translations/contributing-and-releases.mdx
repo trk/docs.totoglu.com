@@ -1,0 +1,81 @@
+---
+title: Adding Languages & Releases
+description: Scaffold a new ProcessWire core language pack, run the deterministic zero-hallucination batch translation workflow, and publish automated GitHub Releases.
+---
+
+import { Steps, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+Adding a new language or updating existing packs for a new ProcessWire core release follows a deterministic, validator-checked workflow.
+
+## 1. Scaffold a New Language Pack
+
+First add the language's locked terminology (`translations.<lang>` and `exact_matches`) to `glossary.json`, then scaffold the language directory and register it in `translations.json`:
+
+```bash
+php bin/pw-translate init it \
+  --name="Italian" \
+  --native="Italiano" \
+  --locale="it_IT.UTF-8, it_IT.utf8, it_IT, it-IT" \
+  --direction=ltr
+```
+
+## 2. Deterministic Translation Workflow
+
+<Steps>
+1. **Refresh the base `en/` catalog** whenever ProcessWire `wire/` is upgraded:
+   ```bash
+   php bin/pw-translate extract --wire=../wire
+   ```
+2. **Apply safe unanimous carryovers** (exact matches already translated identically in other files of the same language):
+   ```bash
+   php bin/pw-translate sync <lang> --carry-over
+   ```
+3. **Export the exact untranslated worklist** in focused batches (by file or `--limit`/`--offset`):
+   ```bash
+   php bin/pw-translate missing <lang> --limit=50 --offset=0 --format=json
+   ```
+   Each item includes `file`, `line`, `source`, `context`, `plural`, `comment`, and `glossary_matches`.
+4. **Apply validated translations atomically** via `apply --stdin` (or a JSON batch file):
+   ```bash
+   php bin/pw-translate apply <lang> --stdin < batch.json
+   ```
+5. **Review and prune obsolete keys** removed from newer ProcessWire core versions:
+   ```bash
+   php bin/pw-translate diff <lang>
+   php bin/pw-translate sync <lang> --prune
+   ```
+6. **Mark the language version** once `missing` reaches `0`:
+   ```bash
+   php bin/pw-translate sync <lang> --mark-version
+   ```
+7. **Validate and build all archives:**
+   ```bash
+   php bin/pw-translate validate --sync-check
+   php bin/pw-translate build
+   ```
+</Steps>
+
+## 3. Automated GitHub Releases
+
+Version tracking lives in `translations.json`:
+- **`release`:** Repository release version (for example `"3.0.278"`, or `"3.0.278-1"` for a translation-only revision).
+- **`base.processwire_version`:** ProcessWire `wire/` version extracted into `en/`.
+- **`languages.<lang>.processwire_version` & `pack_version`:** Target ProcessWire core version and pack version for each language.
+
+To publish a new release:
+1. Run `php bin/pw-translate validate --sync-check` and `php bin/pw-translate build` locally.
+2. Update `"release"` in `translations.json`.
+3. Commit and push to `main`.
+4. GitHub Actions (`.github/workflows/release.yml`) automatically validates the repository, creates tag `v<release>`, builds every `<lang>.zip` plus `checksums.sha256`, and publishes the GitHub Release with generated release notes (`php bin/pw-translate release-notes`).
+
+<Aside type="note" title="Docs Synchronization">
+  `docs.totoglu.com` automatically reads `"release"` from `translations.json` during both local and GitHub syncs, so bumping `translations.json` keeps the documentation version badge aligned automatically.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Overview', href: '/pw-translations/', description: 'View current language coverage and download links.' },
+    { title: 'Installation & Upgrades', href: '/pw-translations/installation/', description: 'Upload <lang>.zip archives in ProcessWire Admin.' },
+  ]}
+/>

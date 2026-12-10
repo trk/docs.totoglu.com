@@ -20,7 +20,7 @@
 The portal covers two first-party product tracks under the `trk/` namespace:
 
 - **ProcessWire 3 Modules (`Modules`):** Standalone frontend/core modules (`Vite`, `Htmx`, `InterventionImage`, `WireMailPHPMailer`, `Inertia`, `Mystique`), UI runtime & admin console (`React`, `WireConsole`, `ProcessReactExportProfile`), content engine (`Entries`), and domain modules (`Contacts`, `Account`, `Blocks`, `Media`, `Navigation`, `Seo`, `Forms`, `Campaign`, `Currency`, `Payments`, `Charter`, `Packages`, `Ai`, `Headless`).
-- **Optional Composer Packages (`Packages`):** CLI and AI developer tooling (`trk/processwire-console`, `trk/processwire-boost`).
+- **Optional Tooling & Localization (`Packages`):** CLI, AI developer tooling, and core admin panel language packs (`trk/processwire-console`, `trk/processwire-boost`, `trk/pw-translations`).
 
 ## Quick Commands
 

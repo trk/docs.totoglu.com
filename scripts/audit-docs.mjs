@@ -506,8 +506,11 @@ function main() {
     if (installFile) {
       const installTxt = fs.readFileSync(installFile, 'utf8');
       const relInstall = path.relative(repoRoot, installFile);
-      if (!/composer require/i.test(installTxt)) {
+      if (!mod.noComposer && !/composer require/i.test(installTxt)) {
         proseIssues.push(`${relInstall}: missing Composer installation method`);
+      }
+      if (mod.noComposer && !/Setup\s*->\s*Languages|<lang>\.zip/i.test(installTxt)) {
+        proseIssues.push(`${relInstall}: missing standalone installation instructions`);
       }
       if (!isPackage) {
         if (!/Modules\s*->\s*New/i.test(installTxt)) {

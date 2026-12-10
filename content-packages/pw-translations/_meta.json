@@ -1,0 +1,25 @@
+{
+  "slug": "pw-translations",
+  "title": "ProcessWire Translations",
+  "version": "3.0.278",
+  "qualityGate": "v2",
+  "icon": "translate",
+  "vectorIcon": "language",
+  "sidebar": [
+    {
+      "label": "Overview",
+      "items": [
+        { "label": "Introduction", "slug": "pw-translations" },
+        { "label": "Installation & Upgrades", "slug": "pw-translations/installation" }
+      ]
+    },
+    {
+      "label": "Workflow & Tooling",
+      "items": [
+        { "label": "CLI Reference", "slug": "pw-translations/cli-reference" },
+        { "label": "Glossary & Guidelines", "slug": "pw-translations/glossary-and-guidelines" },
+        { "label": "Adding Languages & Releases", "slug": "pw-translations/contributing-and-releases" }
+      ]
+    }
+  ]
+}
