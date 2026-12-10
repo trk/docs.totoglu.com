@@ -1,0 +1,61 @@
+---
+title: Installation & Upgrades
+description: Install ProcessWire core language packs (<lang>.zip) via Setup -> Languages, upgrade packs for new ProcessWire releases, or build archives locally.
+---
+
+import { Steps, Tabs, TabItem, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+`pw-translations` requires zero Composer packages or third-party modules on your production ProcessWire site. You simply upload the pre-built `<lang>.zip` archive into ProcessWire's built-in **Languages Support** (`LanguageSupport`) module.
+
+## Install a Language Pack in ProcessWire
+
+<Tabs>
+  <TabItem label="GitHub Release (Recommended)">
+    <Steps>
+    1. Download the desired `<lang>.zip` archive (for example `tr.zip`, `de.zip`, `es.zip`, `fr.zip`, or `ru.zip`) from the [GitHub Releases](https://github.com/trk/pw-translations/releases) page.
+    2. In the ProcessWire Admin, open **Modules -> Core -> Language** and ensure **Languages Support** (`LanguageSupport`) is installed.
+    3. Navigate to **Setup -> Languages** and open (or create) the target language page (for example `tr` or `de`).
+    4. Drag and drop `<lang>.zip` directly into the **Core Translation Files** (`language_files`) field. ProcessWire automatically extracts all flat `wire--*.json` textdomain files.
+    5. Click **Save** and assign the language to your admin user profile (**Profile -> Language**).
+    </Steps>
+  </TabItem>
+  <TabItem label="Build Locally from Git">
+    Requires **PHP 8.2+** with `ext-zip` and `ext-json` (zero Composer or database dependencies):
+
+    ```bash
+    git clone https://github.com/trk/pw-translations.git
+    cd pw-translations
+    php bin/pw-translate validate --sync-check
+    php bin/pw-translate build
+    ```
+
+    The CLI writes flat `<lang>.zip` archives and `checksums.sha256` into `dist/`. Upload `dist/<lang>.zip` under **Setup -> Languages -> [Language] -> Core Translation Files**.
+  </TabItem>
+</Tabs>
+
+## Upgrading a Language Pack
+
+When you upgrade ProcessWire core (`wire/`) or a revised translation pack is released:
+
+<Steps>
+1. Download the matching `<lang>.zip` release for your ProcessWire core version from [GitHub Releases](https://github.com/trk/pw-translations/releases).
+2. Open **Setup -> Languages -> [Language]** in the ProcessWire Admin.
+3. Upload the updated `<lang>.zip` into **Core Translation Files** (`language_files`) to overwrite existing `wire--*.json` files with the latest translations.
+4. Click **Save** and clear ProcessWire's language cache if needed.
+</Steps>
+
+<Aside type="tip" title="Verify Integrity with SHA-256 Checksums">
+  Every GitHub Release and local `php bin/pw-translate build` run generates a `checksums.sha256` manifest alongside the `<lang>.zip` archives so CI pipelines and site operators can verify downloads before uploading.
+</Aside>
+
+## Removing a Language Pack
+
+To remove core translations for a language, open **Setup -> Languages -> [Language]**, delete the uploaded `wire--*.json` files from **Core Translation Files** (`language_files`), and click **Save**. ProcessWire falls back immediately to default English strings.
+
+<NextSteps
+  items={[
+    { title: 'CLI Reference', href: '/pw-translations/cli-reference/', description: 'Inspect all 11 bin/pw-translate commands for extracting, diffing, validating, and building packs.' },
+    { title: 'Glossary & Guidelines', href: '/pw-translations/glossary-and-guidelines/', description: 'Review the mandatory translation rules and 55 locked ProcessWire terms.' },
+  ]}
+/>

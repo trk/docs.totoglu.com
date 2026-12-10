@@ -1,0 +1,66 @@
+---
+title: ProcessWire Core Translations
+description: Version-tracked multi-language admin panel localization packs (de, es, fr, ru, tr) for ProcessWire 3 core with a standalone PHP CLI and glossary enforcement.
+---
+
+import { Card, CardGrid, Aside } from '@astrojs/starlight/components';
+import NextSteps from '../../../components/NextSteps.astro';
+
+**ProcessWire Core Translations** (`trk/pw-translations`) is a version-tracked, multi-language localization repository and pure-PHP CLI toolchain for the **ProcessWire 3.x** core (`wire/`). Every language directory stores pure ProcessWire `LanguageTranslator` textdomain JSON files and compiles into a flat, ready-to-upload `<lang>.zip` archive on every GitHub Release.
+
+## Current Language Coverage (`3.0.278`)
+
+- **Base English Catalog (`en/`):** ProcessWire `3.0.278` (**215** textdomains, **4,765** phrases)
+- **Canonical Manifest:** `translations.json` tracks the release version, base ProcessWire version, per-language coverage, and build metadata
+
+| Code | Language | Native Name | ProcessWire Version | Pack Version | Coverage | Phrases | Release Archive |
+| --- | --- | --- | --- | --- | ---: | ---: | --- |
+| `en` | English (Base) | English | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | Source catalog |
+| `de` | German | Deutsch | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | `de.zip` |
+| `es` | Spanish | Español | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | `es.zip` |
+| `fr` | French | Français | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | `fr.zip` |
+| `ru` | Russian | Русский | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | `ru.zip` |
+| `tr` | Turkish | Türkçe | `3.0.278` | `3.0.278` | 100.00% | 4,765 / 4,765 | `tr.zip` |
+
+Download ready-to-upload `<lang>.zip` archives and `checksums.sha256` from [GitHub Releases](https://github.com/trk/pw-translations/releases).
+
+## Key Capabilities
+
+<CardGrid>
+  <Card title="100% Core Admin Coverage" icon="translate">
+    Covers all 215 `wire--*.json` textdomains and 4,765 phrases across German, Spanish, French, Russian, and Turkish with human-first admin copy.
+  </Card>
+  <Card title="Zero-Dependency PHP CLI" icon="terminal">
+    `bin/pw-translate` runs on pure PHP 8.2+ with zero Composer or database requirements for extraction, diffing, validation, and ZIP packaging.
+  </Card>
+  <Card title="Locked ProcessWire Glossary" icon="approve-check-circle">
+    `glossary.json` locks 55 core ProcessWire concepts and `do_not_translate` API identifiers so terminology never drifts across files or releases.
+  </Card>
+  <Card title="Automated Release Builds" icon="rocket">
+    Updating `release` in `translations.json` triggers GitHub Actions to validate every language, tag `v<release>`, and publish all `<lang>.zip` archives.
+  </Card>
+</CardGrid>
+
+## Repository Layout
+
+```text
+pw-translations/
+├── translations.json        # Release version, base PW version, per-language versions & stats
+├── glossary.json            # Canonical ProcessWire terminology & do_not_translate registry
+├── bin/pw-translate         # Standalone pure-PHP CLI (PHP 8.2+, zero dependencies)
+├── src/                     # WireExtractor, PackRepository, PackAnalyzer, PackValidator, PackBuilder
+├── en/                      # Base English catalog extracted from wire/ (with line numbers & context)
+├── de/, es/, fr/, ru/, tr/  # Pure ProcessWire LanguageTranslator JSON files (wire--*.json)
+└── dist/                    # Generated <lang>.zip archives and checksums.sha256
+```
+
+<Aside type="note" title="Pure ProcessWire LanguageTranslator Format">
+  Target language directories (`de/`, `es/`, `fr/`, `ru/`, `tr/`) store strictly pure ProcessWire `LanguageTranslator` JSON with zero extra metadata keys, so every `<lang>.zip` uploads directly into **Setup -> Languages -> Core Translation Files**.
+</Aside>
+
+<NextSteps
+  items={[
+    { title: 'Installation & Upgrades', href: '/pw-translations/installation/', description: 'Upload <lang>.zip in Setup -> Languages or build archives locally.' },
+    { title: 'CLI Reference', href: '/pw-translations/cli-reference/', description: 'Explore all 11 bin/pw-translate commands and flags.' },
+  ]}
+/>

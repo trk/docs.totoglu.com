@@ -38,7 +38,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   </TabItem>
   <TabItem label="Admin">
     <Steps>
-    1. Ensure `intervention/image` and `league/flysystem` packages are available via your project's Composer `vendor/autoload.php`.
+    1. Ensure `trk/processwire-media`'s PHP dependencies (`intervention/image`, `intervention/image-driver-vips`, `intervention/imagehash`, `league/flysystem`) are available either via the project root `vendor/autoload.php` or bundled inside `site/modules/Media/vendor/` (built with `composer install --no-dev --optimize-autoloader` inside `site/modules/Media/`).
     2. Log in as a superuser and navigate to **Modules -> New**.
     3. Use **Add Module from Directory** (enter `Media`), **Add Module from URL**, or **Add Module from Upload** (ZIP archive).
     4. Click **Modules -> Refresh**, locate **Media** under the **Site** tab, and click **Install**.
@@ -46,7 +46,7 @@ import NextSteps from '../../../components/NextSteps.astro';
   </TabItem>
   <TabItem label="Manual">
     <Steps>
-    1. Ensure `intervention/image` and `league/flysystem` are installed in `vendor/autoload.php`.
+    1. Ensure `trk/processwire-media`'s PHP dependencies (`intervention/image`, `intervention/image-driver-vips`, `intervention/imagehash`, `league/flysystem`) are installed in root `vendor/autoload.php` or bundled in `site/modules/Media/vendor/` (`composer install --no-dev --optimize-autoloader` inside `site/modules/Media/`).
     2. Download and extract the release archive into `site/modules/Media/`.
     3. Open **Modules -> Refresh** in the ProcessWire admin (or run `php vendor/bin/wire module:refresh`).
     4. Click **Install** next to **Media** under **Modules -> Site**.

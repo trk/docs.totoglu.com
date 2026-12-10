@@ -1,0 +1,77 @@
+---
+title: CLI Reference
+description: Complete reference for all 11 standalone PHP CLI commands in bin/pw-translate for extracting wire/ strings, diffing, validating, glossary checks, and building ZIP packs.
+---
+
+import NextSteps from '../../../components/NextSteps.astro';
+
+`bin/pw-translate` is a standalone pure-PHP 8.2+ command-line tool backed by five focused classes under `src/` (`WireExtractor`, `PackRepository`, `PackAnalyzer`, `PackValidator`, and `PackBuilder`). It requires no Composer installation and no ProcessWire database connection.
+
+## Command Summary (11 Commands)
+
+| Command | Arguments & Flags | Purpose |
+| --- | --- | --- |
+| `extract` | `[--wire=../wire]` | Extracts `en/wire--*.json` (hashes, line numbers, context, plural, comments) from ProcessWire `wire/` and refreshes `translations.json`. |
+| `status` | `[--json]` | Displays the repository release version, base ProcessWire version, and per-language coverage and version status. |
+| `diff` | `<lang> [--file=<td>] [--json]` | Compares `en/` against `<lang>/` for missing files or phrases, obsolete entries, and placeholder mismatches. |
+| `missing` | `<lang> [--file=<td>] [--limit=N] [--offset=N] [--format=table\|json\|ndjson]` | Exports an exact untranslated phrase worklist with line numbers, context, developer comments, and `glossary_matches`. |
+| `sync` | `<lang> [--carry-over] [--prune] [--mark-version[=X.Y.Z]] [--dry-run]` | Normalizes key order to `en/`, optionally carries over 100% unanimous exact matches, prunes obsolete keys, and updates `translations.json`. |
+| `apply` | `<lang> <batch.json> \| --stdin [--allow-parenthetical] [--mark-version] [--dry-run]` | Validates and atomically writes a batch of term-by-term translations into `<lang>/wire--*.json`. |
+| `init` | `<lang> --name="..." --native="..." --locale="..." [--direction=ltr\|rtl]` | Scaffolds a new target language folder and registers it in `translations.json`. |
+| `validate` | `[<lang>] [--strict] [--sync-check] [--json]` | Validates JSON syntax, pure `LanguageTranslator` schema, manifest sync, `glossary.json` locks, placeholders, HTML tags, and parenthetical echoes. |
+| `glossary` | `[<lang>] [--json]` | Prints canonical locked ProcessWire terminology and `do_not_translate` identifiers from `glossary.json`. |
+| `build` | `[<lang>] [--out=dist] [--with-base]` | Builds flat ProcessWire-ready `<lang>.zip` archives and `checksums.sha256` into `dist/`. |
+| `release-notes` | None | Generates Markdown release notes and the language coverage table from `translations.json`. |
+
+## Common Usage Examples
+
+### Inspect Repository Coverage
+
+```bash
+php bin/pw-translate status
+php bin/pw-translate status --json
+```
+
+### Extract Updated Strings After a ProcessWire Core Upgrade
+
+```bash
+php bin/pw-translate extract --wire=../wire
+php bin/pw-translate diff tr
+```
+
+### Export Untranslated Phrases in Focused Batches
+
+```bash
+php bin/pw-translate missing de --limit=50 --offset=0 --format=json
+php bin/pw-translate missing de --file=wire--core--admin-php --format=json
+```
+
+### Apply Validated Translations via `--stdin`
+
+`apply` rejects unknown hashes, empty translations, placeholder mismatches (`%s`, `%d`, `%1$s`), and parenthetical English echoes before modifying any file:
+
+```bash
+php bin/pw-translate apply tr --stdin <<'JSON'
+[
+  {
+    "textdomain": "wire--core--admin-php",
+    "hash": "4770143c60d97dbade93239ed205b417",
+    "text": "Lütfen /site/config.php dosyasındaki $config->httpHosts ayarını doldurun"
+  }
+]
+JSON
+```
+
+### Validate and Build Release Archives
+
+```bash
+php bin/pw-translate validate --sync-check
+php bin/pw-translate build
+```
+
+<NextSteps
+  items={[
+    { title: 'Glossary & Guidelines', href: '/pw-translations/glossary-and-guidelines/', description: 'Learn the mandatory translation standards enforced by validate and apply.' },
+    { title: 'Adding Languages & Releases', href: '/pw-translations/contributing-and-releases/', description: 'Scaffold a new language and publish automated GitHub Releases.' },
+  ]}
+/>
